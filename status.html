@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Croloft System Status</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & JetBrains Mono Fonts -->
+  <style>
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Sunflare'; src:url('fonts/Finlandica[wght].ttf') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:900; font-style:normal; font-display:swap; }
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Circular Std', sans-serif;
+}
+</style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBg: '#f4f4f4',
+            surface: '#ffffff',
+            surfaceElevated: '#fafafa',
+            borderSubtle: '#e5e5e5',
+            borderMedium: '#d4d4d4',
+            statusGreen: '#10b981',
+            statusYellow: '#f59e0b',
+            statusOrange: '#f97316',
+            statusRed: '#ef4444',
+          },
+          fontFamily: {
+            sans: ['Circular Std', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f4f4f4;
+      color: #171717;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom pulse animation for status beacon - strictly square */
+    @keyframes beacon-pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .status-beacon-green {
+      animation: beacon-pulse 2.5s infinite ease-in-out;
+    }
+    /* Custom scrollbar for modern subtle appearance */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f4f4f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #171717;
+      border-radius: 0px;
+    }
+    .sparkline-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: dash 1.5s ease-in-out forwards;
+    }
+    @keyframes dash {
+      to { stroke-dashoffset: 0; }
+    }
+    /* Strict 1px border radius utility override */
+    * {
+      border-radius: 1px !important;
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col justify-between antialiased selection:bg-neutral-900 selection:text-white">
+
+  <!-- MAIN WRAPPER -->
+  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    
+    <!-- HEADER SECTION -->
+    <header class="mb-8 border-b border-neutral-300 pb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        
+        <!-- Brand & Title -->
+        <div class="flex items-center space-x-3">
+          <div class="h-8 w-8 bg-neutral-900 text-white flex items-center justify-center font-bold font-mono text-base tracking-tighter">
+            C
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-lg font-bold tracking-tight text-neutral-900 uppercase">Croloft</span>
+              <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 bg-neutral-200 text-neutral-800 border border-neutral-300">SYSTEM STATUS</span>
+            </div>
+            <p class="text-xs text-neutral-500 font-mono mt-0.5">Global Infrastructure Availability & Real-time Metrics</p>
+          </div>
+        </div>
+
+        <!-- Clock -->
+        <div class="flex items-center space-x-2 text-xs font-mono text-neutral-700 bg-white border border-neutral-300 px-3 py-1.5 self-start sm:self-auto">
+          <span class="w-1.5 h-1.5 bg-neutral-900"></span>
+          <span id="liveClock">--:--:-- UTC</span>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- OVERALL SYSTEM STATUS BANNER -->
+    <section class="bg-white border border-neutral-300 p-6 mb-8 shadow-none">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-center space-x-4">
+          <div class="w-3.5 h-3.5 bg-emerald-600 shrink-0 status-beacon-green"></div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-neutral-900 uppercase font-mono" id="overallStatusText">
+              All Systems Operational
+            </h1>
+            <p class="text-xs text-neutral-600 mt-0.5">
+              All core API services, developer tools, storage clusters, and edge networks are performing within nominal parameters.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 text-xs font-mono border-t md:border-t-0 md:border-l border-neutral-200 pt-4 md:pt-0 md:pl-6 shrink-0">
+          <div>
+            <span class="text-neutral-400 block text-[9px] uppercase tracking-wider">System Uptime</span>
+            <span class="font-bold text-neutral-900 text-sm">99.98%</span>
+          </div>
+          <div>
+            <span class="text-neutral-400 block text-[9px] uppercase tracking-wider">Global Latency</span>
+            <span class="font-bold text-neutral-900 text-sm">18ms</span>
+          </div>
+          <div>
+            <span class="text-neutral-400 block text-[9px] uppercase tracking-wider">Active Regions</span>
+            <span class="font-bold text-neutral-900 text-sm">312/312</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEAT SERVICES STATUS TABLE -->
+    <section class="bg-white border border-neutral-300 mb-10">
+      
+      <!-- Table Header -->
+      <div class="px-5 py-3 border-b border-neutral-300 bg-neutral-100 flex items-center justify-between font-mono text-xs">
+        <span class="font-bold text-neutral-800 uppercase tracking-wider">System Services Matrix</span>
+        <span class="text-neutral-500 text-[11px]" id="serviceCountDisplay">9 Core Services Enrolled</span>
+      </div>
+
+      <!-- Table Headings Bar -->
+      <div class="hidden md:grid grid-cols-12 gap-4 px-5 py-2 border-b border-neutral-200 text-[10px] font-mono text-neutral-400 uppercase tracking-wider bg-neutral-50">
+        <div class="col-span-5">Service / Component</div>
+        <div class="col-span-2 text-right">90-Day Uptime</div>
+        <div class="col-span-2 text-right">Avg Latency</div>
+        <div class="col-span-3 text-right">Current Status</div>
+      </div>
+
+      <div class="divide-y divide-neutral-200 text-xs font-mono">
+
+        <!-- SERVICE 1: Croloft SDKs -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('sdk-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-emerald-600 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft SDKs</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">Python, JS, Go, Rust</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 99.99%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 16ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-neutral-100 text-neutral-900 border border-neutral-300 font-mono text-[10px] uppercase font-semibold">Operational</span>
+              <svg id="sdk-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="sdk-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#171717" stroke-width="1.5" d="M0,25 L30,22 L60,18 L90,28 L120,15 L150,20 L180,18 L210,24 L240,16 L270,19 L300,17" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-sdk"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 2: Croloft IDEs -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('ide-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-emerald-600 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft IDEs</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">VSCode & JetBrains Extensions</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 99.96%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 28ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-neutral-100 text-neutral-900 border border-neutral-300 font-mono text-[10px] uppercase font-semibold">Operational</span>
+              <svg id="ide-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="ide-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#171717" stroke-width="1.5" d="M0,30 L30,28 L60,20 L90,32 L120,22 L150,28 L180,24 L210,30 L240,22 L300,21" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-ide"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 3: Croloft CLIs -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('cli-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-emerald-600 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft CLIs</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">npm / homebrew binaries</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 100.0%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 11ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-neutral-100 text-neutral-900 border border-neutral-300 font-mono text-[10px] uppercase font-semibold">Operational</span>
+              <svg id="cli-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="cli-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#171717" stroke-width="1.5" d="M0,15 L30,14 L60,10 L90,18 L120,11 L150,13 L180,10 L210,16 L300,10" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-cli"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 4: Croloft Webhooks -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('webhooks-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-amber-500 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft Webhooks</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">Event Dispatch & Retries</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 99.84%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-amber-700 font-semibold">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 142ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 font-mono text-[10px] uppercase font-semibold">Degraded</span>
+              <svg id="webhooks-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="webhooks-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#d97706" stroke-width="1.5" d="M0,15 L30,16 L60,19 L90,22 L120,38 L150,35 L180,32 L210,34 L240,28 L300,33" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-webhooks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 5: Croloft Edge -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('edge-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-emerald-600 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft Edge</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">CDN & Serverless Runtime</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 99.99%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 8ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-neutral-100 text-neutral-900 border border-neutral-300 font-mono text-[10px] uppercase font-semibold">Operational</span>
+              <svg id="edge-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="edge-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#171717" stroke-width="1.5" d="M0,10 L30,9 L60,7 L90,11 L120,8 L150,9 L180,7 L210,10 L300,7" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-edge"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 6: Croloft Hosting -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('hosting-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-emerald-600 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft Hosting</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">Container Deployments & Routing</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 99.98%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 19ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-neutral-100 text-neutral-900 border border-neutral-300 font-mono text-[10px] uppercase font-semibold">Operational</span>
+              <svg id="hosting-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="hosting-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#171717" stroke-width="1.5" d="M0,20 L30,22 L60,18 L90,24 L120,19 L150,21 L180,18 L300,19" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-hosting"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 7: Croloft Storage -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('storage-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-emerald-600 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft Storage</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">Object Storage & Cache KV</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 99.97%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 22ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-neutral-100 text-neutral-900 border border-neutral-300 font-mono text-[10px] uppercase font-semibold">Operational</span>
+              <svg id="storage-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="storage-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#171717" stroke-width="1.5" d="M0,22 L30,24 L60,19 L90,26 L120,20 L150,22 L180,18 L300,19" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-storage"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 8: Croloft APIs -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('api-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-emerald-600 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft APIs</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">REST & GraphQL Gateways</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 99.99%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 14ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-neutral-100 text-neutral-900 border border-neutral-300 font-mono text-[10px] uppercase font-semibold">Operational</span>
+              <svg id="api-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="api-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#171717" stroke-width="1.5" d="M0,18 L30,16 L60,12 L90,20 L120,13 L150,15 L180,12 L300,13" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-api"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 9: Croloft App & Dashboard -->
+        <div class="service-row hover:bg-neutral-50 transition-colors">
+          <div class="px-5 py-4 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onclick="toggleAccordion('app-detail')">
+            <div class="md:col-span-5 flex items-center space-x-3">
+              <span class="w-2 h-2 bg-emerald-600 shrink-0"></span>
+              <div>
+                <span class="font-bold text-neutral-900 text-sm font-sans block sm:inline">Croloft App</span>
+                <span class="text-[10px] text-neutral-500 font-mono sm:ml-2">Web Console & Control Panel</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">90D Uptime:</span> 100.0%
+            </div>
+            <div class="md:col-span-2 flex md:justify-end items-center text-neutral-700">
+              <span class="text-neutral-400 md:hidden text-[10px] mr-2">Latency:</span> 24ms
+            </div>
+            <div class="md:col-span-3 flex justify-between md:justify-end items-center space-x-3">
+              <span class="px-2 py-0.5 bg-neutral-100 text-neutral-900 border border-neutral-300 font-mono text-[10px] uppercase font-semibold">Operational</span>
+              <svg id="app-detail-icon" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          <div id="app-detail" class="hidden px-5 py-4 border-t border-neutral-200 bg-neutral-50">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">Response Time (24h)</span>
+                <div class="h-10 w-full bg-white border border-neutral-300 p-1">
+                  <svg class="w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+                    <path class="sparkline-path" fill="none" stroke="#171717" stroke-width="1.5" d="M0,25 L30,22 L60,20 L90,26 L120,22 L150,24 L180,21 L300,23" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">90-Day Uptime Log</span>
+                <div class="grid grid-cols-[repeat(45,1fr)] gap-0.5" id="uptimeBars-app"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HISTORICAL INCIDENTS & TIMELINE -->
+    <section class="bg-white border border-neutral-300 p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-neutral-300">
+        <div>
+          <h2 class="text-base font-bold text-neutral-900 font-mono uppercase tracking-wide">Incident History</h2>
+          <p class="text-xs text-neutral-500 font-mono">Recorded service interruptions and maintenance events</p>
+        </div>
+
+        <!-- Incident Filter Tabs -->
+        <div class="flex items-center space-x-1 text-xs font-mono bg-neutral-100 p-1 border border-neutral-300">
+          <button onclick="filterIncidents('7')" class="incident-tab active bg-white text-neutral-900 font-bold px-3 py-1 border border-neutral-300 transition-all" data-days="7">7 DAYS</button>
+          <button onclick="filterIncidents('30')" class="incident-tab text-neutral-500 hover:text-neutral-900 px-3 py-1 transition-all" data-days="30">30 DAYS</button>
+          <button onclick="filterIncidents('all')" class="incident-tab text-neutral-500 hover:text-neutral-900 px-3 py-1 transition-all" data-days="all">ALL</button>
+        </div>
+      </div>
+
+      <!-- Incident Log Container -->
+      <div class="space-y-6" id="incidentsContainer">
+        
+        <!-- Incident Item 1 (Active/Ongoing) -->
+        <div class="incident-card border-l-2 border-amber-500 pl-4 py-1" data-age="1">
+          <div class="flex items-center justify-between mb-1 font-mono">
+            <span class="text-[10px] font-bold text-amber-900 bg-amber-100 px-1.5 py-0.5 border border-amber-300 uppercase">Active Monitoring</span>
+            <span class="text-[11px] text-neutral-400">Today - 08:42 UTC</span>
+          </div>
+          <h3 class="text-xs font-bold text-neutral-900 font-mono">Elevated Webhooks Queue Delivery Latency</h3>
+          <p class="text-xs text-neutral-600 mt-1">
+            Investigating outbound webhook dispatch delay in US-East. Event retries are processing with up to 2-minute latency. Core execution is operational.
+          </p>
+          <div class="mt-3 text-xs text-neutral-600 bg-neutral-50 p-3 border border-neutral-300 font-mono space-y-2">
+            <div class="flex items-start space-x-2">
+              <span class="text-neutral-400 shrink-0 text-[10px]">09:15 UTC</span>
+              <p><strong class="font-semibold text-neutral-900">PATCH APPLIED:</strong> Redis queue connection pool scaled up. Monitoring buffer drain rate.</p>
+            </div>
+            <div class="flex items-start space-x-2">
+              <span class="text-neutral-400 shrink-0 text-[10px]">08:42 UTC</span>
+              <p><strong class="font-semibold text-neutral-900">INVESTIGATING:</strong> Automated telemetry flagged queue saturation in Croloft Webhooks dispatch engine.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Incident Item 2 (Resolved) -->
+        <div class="incident-card border-l-2 border-neutral-400 pl-4 py-1" data-age="12">
+          <div class="flex items-center justify-between mb-1 font-mono">
+            <span class="text-[10px] font-bold text-neutral-800 bg-neutral-100 px-1.5 py-0.5 border border-neutral-300 uppercase">Resolved</span>
+            <span class="text-[11px] text-neutral-400">12 days ago - Nov 2, 2026</span>
+          </div>
+          <h3 class="text-xs font-bold text-neutral-900 font-mono">Croloft IDE Extension Sync Disruption</h3>
+          <p class="text-xs text-neutral-600 mt-1">
+            VSCode language server socket drops were resolved by rolling back an edge route configuration update. Downtime: 18 minutes.
+          </p>
+        </div>
+
+        <!-- Incident Item 3 (Resolved) -->
+        <div class="incident-card border-l-2 border-neutral-400 pl-4 py-1" data-age="24">
+          <div class="flex items-center justify-between mb-1 font-mono">
+            <span class="text-[10px] font-bold text-neutral-800 bg-neutral-100 px-1.5 py-0.5 border border-neutral-300 uppercase">Resolved</span>
+            <span class="text-[11px] text-neutral-400">24 days ago - Oct 21, 2026</span>
+          </div>
+          <h3 class="text-xs font-bold text-neutral-900 font-mono">Scheduled Database Cluster Maintenance</h3>
+          <p class="text-xs text-neutral-600 mt-1">
+            Engine updates deployed across EU region object storage & DB clusters. Zero client-facing downtime recorded.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- No Incident Placeholder for older views -->
+      <div id="noIncidentsMsg" class="hidden text-center py-8 text-neutral-400 text-xs font-mono">
+        NO INCIDENTS RECORDED IN THIS TIME WINDOW
+      </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="mt-10 pt-6 border-t border-neutral-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-500">
+      <div class="flex items-center space-x-2">
+        <span class="font-bold text-neutral-900">CROLOFT</span>
+        <span>&copy; 2026 Croloft Technologies Inc.</span>
+      </div>
+
+      <div class="flex items-center space-x-4 text-[11px]">
+        <a href="#" class="hover:text-neutral-900 transition-colors">PRIVACY</a>
+        <a href="#" class="hover:text-neutral-900 transition-colors">TERMS</a>
+        <a href="#" class="hover:text-neutral-900 transition-colors">SECURITY</a>
+        <a href="#" class="hover:text-neutral-900 transition-colors">RAW DATA JSON</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT INTERACTION LOGIC -->
+  <script>
+    // Live Clock UTC Updater
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getUTCHours()).padStart(2, '0');
+      const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+      const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+      const clockElem = document.getElementById('liveClock');
+      if (clockElem) {
+        clockElem.innerText = `${hours}:${minutes}:${seconds} UTC`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 90-Day Uptime Bars Generator (Strict 1px sharp blocks)
+    function generateUptimeBars(containerId, hasOutage = false) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+      
+      for (let i = 0; i < 45; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'h-4 transition-opacity hover:opacity-60 cursor-pointer';
+        
+        if (hasOutage && i === 38) {
+          bar.classList.add('bg-amber-500');
+          bar.title = `Day ${i*2+1}: Minor Performance Degradation`;
+        } else {
+          bar.classList.add('bg-neutral-800');
+          bar.title = `Day ${i*2+1}: 100% Operational`;
+        }
+
+        container.appendChild(bar);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ['sdk', 'ide', 'cli', 'webhooks', 'edge', 'hosting', 'storage', 'api', 'app'].forEach(id => {
+        generateUptimeBars(`uptimeBars-${id}`, id === 'webhooks');
+      });
+    });
+
+    // Accordion Toggle logic
+    function toggleAccordion(id) {
+      const target = document.getElementById(id);
+      const icon = document.getElementById(`${id}-icon`);
+      if (target) {
+        if (target.classList.contains('hidden')) {
+          target.classList.remove('hidden');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        } else {
+          target.classList.add('hidden');
+          if (icon) icon.style.transform = 'rotate(0deg)';
+        }
+      }
+    }
+
+    // Incident Timeline Filtering
+    function filterIncidents(days) {
+      const tabs = document.querySelectorAll('.incident-tab');
+      tabs.forEach(tab => {
+        if (tab.getAttribute('data-days') === days) {
+          tab.classList.add('bg-white', 'text-neutral-900', 'font-bold', 'border', 'border-neutral-300');
+          tab.classList.remove('text-neutral-500');
+        } else {
+          tab.classList.remove('bg-white', 'text-neutral-900', 'font-bold', 'border', 'border-neutral-300');
+          tab.classList.add('text-neutral-500');
+        }
+      });
+
+      const cards = document.querySelectorAll('.incident-card');
+      const noIncidentsMsg = document.getElementById('noIncidentsMsg');
+      let count = 0;
+
+      cards.forEach(card => {
+        const age = parseInt(card.getAttribute('data-age'), 10);
+        if (days === 'all' || (days === '7' && age <= 7) || (days === '30' && age <= 30)) {
+          card.style.display = 'block';
+          count++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (count === 0) {
+        noIncidentsMsg.classList.remove('hidden');
+      } else {
+        noIncidentsMsg.classList.add('hidden');
+      }
+    }
+  </script>
+
+</body>
+</html>

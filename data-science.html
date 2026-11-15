@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    
+    <title>Croloft</title>
+
+    <!-- WEB TAB ICON -->
+    <link rel="icon" type="image/png" href="thumbnails/top-2.png">
+
+    <script src="header.js" defer></script>
+    <script src="footer.js" defer></script> 
+
+
+<style>
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'S'; src:url('fonts/AttenNewRegular.otf') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:900; font-style:normal; font-display:swap; }
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Circular Std', sans-serif;
+}
+</style>
+
+</head>
+<body>
+
+  <cronos-header></cronos-header>
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runway Hero Component - Full Width Background</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       SCOPED STYLES: Strict namespacing to prevent leaks
+       ========================================================================== */
+
+    .rw-hero-component-root {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      width: 100%;
+      min-width: 100%;
+      box-sizing: border-box;
+      padding: 0; /* Guarantees at least 20px padding all around */
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .rw-hero-component-root *,
+    .rw-hero-component-root *::before,
+    .rw-hero-component-root *::after {
+      box-sizing: border-box;
+    }
+
+    /* Full-width container wrapper */
+    .rw-hero-full-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* Video Hero Box - 100% width, background video */
+    .rw-hero-media-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 480px;
+      max-height: 750px;
+      overflow: hidden;
+      background-color: #050b14;
+    }
+
+    /* Video element filling the background */
+    .rw-hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 0;
+    }
+
+    /* Dark Gradient Overlay for text readability*/ 
+    .rw-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.7) 0%,
+        rgba(0, 0, 0, 0.35) 50%,
+        rgba(0, 0, 0, 0.1) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Content Area constrained strictly to 1200px width inside the video */
+    .rw-hero-inner-container {
+      max-width: 1200px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .rw-hero-inner-container {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    .rw-hero-content {
+      max-width: 700px;
+      color: #ffffff;
+      padding-bottom: 1rem; text-align: center;
+    }
+
+    .rw-hero-title {
+      font-size: 4.5rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.25rem 0;
+      color: #fefefe;
+    }
+
+    @media (max-width: 768px) {
+      .rw-hero-title {
+        font-size: 2.25rem;
+      }
+
+      .rw-buttons {
+        flex-direction: column;
+      }
+    }
+
+    .rw-hero-description {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: #d3d3d3;
+      margin: 0 0 2rem 0;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .rw-buttons {
+      gap: 1.2rem; display: flex; align-items: center; justify-self: center;
+    }
+
+    /* Action Button */
+    .rw-hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #000000;
+      font-size: 0.95rem;
+      font-weight: 400;
+      background: #f4f4f4; border-radius: 50px; padding: 13px 25px;
+      text-decoration: none;
+    }
+
+    .rw-hero-cta-btn:hover {
+      background-color: #f1f1f1;
+      transform: translateY(-1px);
+    }
+
+    .rw-hero-btn-arrow {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .rw-hero-cta-btn-snd {
+      background: #004e97; color: #fff; border-radius: 50px; padding: 13px 25px;
+      text-decoration: none;
+    }
+
+    /* Logo Marquee Section - Constrained to 1200px container width */
+    .rw-hero-brands-section {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      padding: 3rem 0 5rem 0;
+    }
+
+    .rw-hero-brands-subtitle {
+      font-size: 1.2rem;
+      color: #71717a;
+      font-weight: 400;
+      margin-bottom: 3rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* Marquee Infinite Auto-Scroll Track */
+    .rw-hero-marquee-viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 1) 12%,
+        rgba(0, 0, 0, 1) 88%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 1) 12%,
+        rgba(0, 0, 0, 1) 88%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .rw-hero-marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      gap: 5rem;
+      animation: rw-marquee-scroll 25s linear infinite;
+    }
+
+    .rw-hero-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .rw-hero-logo-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+    }
+
+    .rw-hero-logo-item:hover {
+      opacity: 1;
+    }
+
+    .rw-hero-logo-svg {
+      height: 24px;
+      width: auto;
+      fill: #111111;
+    }
+
+    @keyframes rw-marquee-scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+     SCOPED COMPONENT ROOT (100% Width, Min 20px padding all around)
+     ========================================================================== -->
+  <div class="rw-hero-component-root">
+    <div class="rw-hero-full-wrapper">
+
+      <!-- Hero Video Background Section -->
+      <div class="rw-hero-media-wrapper">
+        <video 
+          class="rw-hero-video" 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          poster="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1600&auto=format&fit=crop"
+        >
+          <source src="videos/146944-790648611_medium.mp4" type="video/mp4">
+        </video>
+
+        <!-- Dark Gradient Overlay -->
+        <div class="rw-hero-overlay"></div>
+
+        <!-- 1200px Constrained Content Container inside the video -->
+        <div class="rw-hero-inner-container">
+          <div class="rw-hero-content">
+            <h1 class="rw-hero-title">Croloft, <br>Supercharged.</h1>
+            <p class="rw-hero-description">
+              Croloft is building foundational Real-World Intelligence that is changing how the world's top brands, companies, agencies and studios are able to tell their stories.
+            </p>
+            <div class="rw-buttons">
+            <a href="#" class="rw-hero-cta-btn">
+              <span>Learn about Croloft</span>
+              <span class="rw-hero-btn-arrow"><svg style="vertical-align: middle;" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+            <a href="#" class="rw-hero-cta-btn-snd">
+              <span>Try Croloft for free</span>
+            </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partner Brands Marquee Section (Constrained to 1200px) -->
+      <div class="rw-hero-brands-section">
+        <div class="rw-hero-brands-subtitle">
+          We partner with the world's leading organizations to advance their industries:
+        </div>
+
+        <div class="rw-hero-marquee-viewport">
+          <div class="rw-hero-marquee-track">
+            
+            <!-- LIST 1 -->
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 100 30" style="height:22px;"><text x="0" y="22" font-family="Inter" font-weight="700" font-size="22">amazon</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 24 24" style="height:26px;"><path d="M0 0h11.379v11.379H0zM12.621 0H24v11.379H12.621zM0 12.621h11.379V24H0zM12.621 12.621H24V24H12.621z"/></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 120 30" style="height:20px;"><text x="0" y="22" font-family="Inter" font-weight="700" font-size="20">Robinhood feather</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 130 30" style="height:20px;"><text x="0" y="22" font-family="Inter" font-weight="700" font-size="20">shutterstock</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 80 30" style="height:26px;"><text x="0" y="22" font-family="Inter" font-weight="800" font-size="24">D&G</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 90 30" style="height:22px;"><text x="0" y="14" font-family="Inter" font-weight="500" font-size="12">Wieden</text><text x="0" y="26" font-family="Inter" font-weight="500" font-size="12">Kennedy</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 100 30" style="height:22px;"><text x="0" y="22" font-family="Inter" font-weight="800" font-size="22">.monks</text></svg>
+            </div>
+
+            <!-- LIST 2 (Duplicate for smooth infinite marquee loop) -->
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 100 30" style="height:22px;"><text x="0" y="22" font-family="Inter" font-weight="700" font-size="22">amazon</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 24 24" style="height:26px;"><path d="M0 0h11.379v11.379H0zM12.621 0H24v11.379H12.621zM0 12.621h11.379V24H0zM12.621 12.621H24V24H12.621z"/></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 120 30" style="height:20px;"><text x="0" y="22" font-family="Inter" font-weight="700" font-size="20">Robinhood feather</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 130 30" style="height:20px;"><text x="0" y="22" font-family="Inter" font-weight="700" font-size="20">shutterstock</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 80 30" style="height:26px;"><text x="0" y="22" font-family="Inter" font-weight="800" font-size="24">D&G</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 90 30" style="height:22px;"><text x="0" y="14" font-family="Inter" font-weight="500" font-size="12">Wieden</text><text x="0" y="26" font-family="Inter" font-weight="500" font-size="12">Kennedy</text></svg>
+            </div>
+            <div class="rw-hero-logo-item">
+              <svg class="rw-hero-logo-svg" viewBox="0 0 100 30" style="height:22px;"><text x="0" y="22" font-family="Inter" font-weight="800" font-size="22">.monks</text></svg>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- STATS COMPONENT - SCOPED CODEBASE -->
+<div class="cst-stats-wrapper">
+
+  <div class="cst-hd">
+    <h2>Croloft supercharged, <span style="color: #8f8f8f;">we are on a mission to accelerate the world's digital transformation through innovative IT infrastructure and software.</span></h2>
+  </div>
+  <div class="cst-stats-grid">
+    <!-- Stat Item 1 -->
+    <div class="cst-stats-card">
+      <div class="cst-stats-number-group">
+        <span class="cst-stats-prefix">R</span>
+        <span class="cst-stats-value">43</span>
+        <span class="cst-stats-suffix">M</span>
+      </div>
+      <p class="cst-stats-label">
+        Revenue influenced<br />by our work
+      </p>
+    </div>
+
+    <!-- Stat Item 2 -->
+    <div class="cst-stats-card">
+      <div class="cst-stats-number-group">
+        <span class="cst-stats-value">87</span>
+        <span class="cst-stats-suffix cst-stats-suffix-small">K</span>
+      </div>
+      <p class="cst-stats-label">
+        Leads generated for<br />our clients
+      </p>
+    </div>
+
+    <!-- Stat Item 3 -->
+    <div class="cst-stats-card">
+      <div class="cst-stats-number-group">
+        <span class="cst-stats-value">268</span>
+      </div>
+      <p class="cst-stats-label">
+        Brands we've<br />partnered with
+      </p>
+    </div>
+  </div>
+
+  <!-- Divider Rule -->
+  <hr class="cst-stats-divider" />
+
+  <!-- Footnotes -->
+  <div class="cst-stats-footnotes">
+    <p>1 – Revenue figures are client-reported and reflect the total impact across all digital channels.</p>
+    <p>2 – Lead generation data is based on tracked campaigns and may vary by reporting tools and attribution models.</p>
+  </div>
+</div>
+
+<style>
+  /* Unique Namespace Scoping: cst-stats-* */
+  .cst-stats-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10rem 2rem 10rem;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #0b0b0b;
+    box-sizing: border-box;
+  }
+
+  .cst-stats-wrapper *, 
+  .cst-stats-wrapper *::before, 
+  .cst-stats-wrapper *::after {
+    box-sizing: border-box;
+  }
+
+  .cst-hd h2 {
+    font-size: 3.5rem;
+    font-weight: 400;
+    margin-bottom: 6rem;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  /* Grid Layout */
+  .cst-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    align-items: flex-start;
+  }
+
+  .cst-stats-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Numbers & Affixes Alignment */
+  .cst-stats-number-group {
+    display: inline-flex;
+    align-items: baseline;
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+
+  .cst-stats-prefix {
+    font-size: 3.5rem;
+    font-weight: 500;
+    line-height: 1;
+    margin-right: 0.15rem;
+    align-self: flex-start;
+    position: relative;
+    top: 0.35rem;
+  }
+
+  .cst-stats-value {
+    font-size: 8rem;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+   
+  }
+
+  .cst-stats-suffix {
+    font-size: 7.3rem;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+  }
+
+  .cst-stats-suffix-small {
+    font-size: 4.25rem;
+    font-weight: 500;
+    margin-left: 0.25rem;
+    align-self: flex-start;
+    position: relative;
+    top: 0.75rem;
+  }
+
+  /* Labels */
+  .cst-stats-label {
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1;
+    color: #111111;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  /* Divider */
+  .cst-stats-divider {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 3.5rem 0 1.5rem;
+  }
+
+  /* Footnote Text */
+  .cst-stats-footnotes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .cst-stats-footnotes p {
+    font-size: 0.85rem; 
+    line-height: 1.4;
+    color: #666666;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+
+  /* Mobile & Tablet Responsiveness */
+  @media (max-width: 1024px) {
+    .cst-stats-value,
+    .cst-stats-suffix {
+      font-size: 6rem;
+    }
+
+    .cst-stats-prefix {
+      font-size: 2.75rem;
+    }
+
+    .cst-stats-suffix-small {
+      font-size: 3.25rem;
+    }
+
+    .cst-stats-label {
+      font-size: 1.35rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cst-stats-wrapper {
+      padding: 2.5rem 1.5rem 2rem;
+    }
+
+    .cst-hd h2 {
+      font-size: 1.7rem;
+    }
+
+    .cst-stats-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .cst-stats-value,
+    .cst-stats-suffix {
+      font-size: 5.5rem;
+    }
+
+    .cst-stats-prefix {
+      font-size: 2.5rem;
+      top: 0.25rem;
+    }
+
+    .cst-stats-suffix-small {
+      font-size: 3rem;
+      top: 0.5rem;
+    }
+
+    .cst-stats-label {
+      font-size: 1.375rem;
+    }
+
+    .cst-stats-divider {
+      margin: 2.5rem 0 1.25rem;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+<!-- COMPARISON BREAKDOWN COMPONENT - SCOPED CODEBASE -->
+<div class="cst-comp-wrapper">
+  <div class="cst-comp-container">
+    
+    <!-- Main Heading -->
+    <h2 class="cst-comp-title">
+      Wallets vs. institutional custody:<br />how they compare
+    </h2>
+
+    <!-- 2-Column Comparison Grid -->
+    <div class="cst-comp-grid">
+      
+      <!-- Column 1: Wallets (WaaS) -->
+      <div class="cst-comp-card">
+        <h3 class="cst-comp-heading cst-comp-blue">Wallets (WaaS)</h3>
+        
+        <div class="cst-comp-rows">
+          <div class="cst-comp-row">
+            <span class="cst-comp-key">What it is:</span>
+            <span class="cst-comp-val">API-first wallet infrastructure, secured by MPC-TSS, with no root key.</span>
+          </div>
+
+          <div class="cst-comp-row">
+            <span class="cst-comp-key">How it runs:</span>
+            <span class="cst-comp-val">Cloud-native (AWS, Azure), with signing self-managed and key shards held in your own cloud.</span>
+          </div>
+
+          <div class="cst-comp-row">
+            <span class="cst-comp-key">How it fits your business:</span>
+            <span class="cst-comp-val">Branded entirely under your name, governed by a policy engine with configurable approval workflows.</span>
+          </div>
+
+          <div class="cst-comp-row">
+            <span class="cst-comp-key">How fast:</span>
+            <span class="cst-comp-val">Live in days, not months, via API and webhooks.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Institutional Custody (Vault) -->
+      <div class="cst-comp-card">
+        <h3 class="cst-comp-heading cst-comp-light-blue">Institutional Custody (Vault)</h3>
+        
+        <div class="cst-comp-rows">
+          <div class="cst-comp-row">
+            <span class="cst-comp-key">What it is:</span>
+            <span class="cst-comp-val">Institutional custody technology, secured by HSM (FIPS L3), with optional MPC wallets available.</span>
+          </div>
+
+          <div class="cst-comp-row">
+            <span class="cst-comp-key">How it runs:</span>
+            <span class="cst-comp-val">On-premise, cloud SaaS, or hybrid. Signing is HSM-governed with programmatic approvals.</span>
+          </div>
+
+          <div class="cst-comp-row">
+            <span class="cst-comp-key">How it fits your business:</span>
+            <span class="cst-comp-val">Operated by your institution, governed by programmatic controls built for regulated environments.</span>
+          </div>
+
+          <div class="cst-comp-row">
+            <span class="cst-comp-key">How fast:</span>
+            <span class="cst-comp-val">Timed to your bank's own review cycles, integrated via API into existing banking systems.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* 100% Full-Width Outer Wrapper */
+  .cst-comp-wrapper {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 6rem 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+  }
+
+  .cst-comp-wrapper *,
+  .cst-comp-wrapper *::before,
+  .cst-comp-wrapper *::after {
+    box-sizing: border-box;
+  }
+
+  /* 1200px Max-Width Content Container */
+  .cst-comp-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Title Styling */
+  .cst-comp-title {
+    font-size: 2.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 5rem 0;
+  }
+
+  /* 2-Column Grid Layout */
+  .cst-comp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+    align-items: flex-start;
+  }
+
+  .cst-comp-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Column Headings */
+  .cst-comp-heading {
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 2.5rem 0;
+    line-height: 1.2;
+  }
+
+  .cst-comp-blue {
+    color: #0284c7;
+  }
+
+  .cst-comp-light-blue {
+    color: #38bdf8;
+  }
+
+  /* Comparison Rows */
+  .cst-comp-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .cst-comp-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .cst-comp-key {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+
+  .cst-comp-val {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: #334155;
+    font-weight: 400;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 992px) {
+    .cst-comp-title {
+      font-size: 2.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .cst-comp-grid {
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+    }
+
+    .cst-comp-heading {
+      font-size: 1.75rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cst-comp-wrapper {
+      padding: 4rem 0;
+    }
+
+    .cst-comp-container {
+      padding: 0 1.25rem;
+    }
+
+    .cst-comp-title {
+      font-size: 1.85rem;
+    }
+    
+    .cst-comp-title br {
+      display: none;
+    }
+
+    .cst-comp-val {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+
+<cronos-footer></cronos-footer>

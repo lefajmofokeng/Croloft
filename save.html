@@ -66,8 +66,9 @@
     
     <!-- Section Header (Scrolls out of view) -->
     <header class="it-calc-header">
-      <p class="it-calc-subtitle"><span style="color: #0099ff; font-size: 7rem; font-weight: 700; line-height: 1; text-transform: uppercase;">Calculate Your Cost Savings.</span>
-        Select a service, infrastructure budget, SLA tier, and commitment term to estimate your return on investment. *
+      <h2 class="it-calc-title">Calculate Your Cost Savings</h2>
+      <p class="it-calc-subtitle">
+        Select a service, infrastructure budget, SLA tier, and commitment term to estimate your return on investment.
       </p>
     </header>
 
@@ -99,7 +100,7 @@
 
         <!-- Control 3: Tier Select -->
         <div class="it-calc-control-group">
-          <label class="it-calc-label">Service Tiers <span class="it-calc-info">ⓘ</span></label>
+          <label class="it-calc-label">Service Tiers</label>
           <div class="it-calc-select-wrap">
             <select id="itCalcTier" class="it-calc-select">
               <option value="1.0">Standard</option>
@@ -280,7 +281,7 @@
   }
 
   .it-calc-title {
-    font-size: 56px;
+    font-size: 45px;
     font-weight: 500;
     color: #ffffff;
     letter-spacing: -0.5px;
@@ -288,11 +289,12 @@
   }
 
   .it-calc-subtitle {
-    font-size: 32px;
+    font-size: 25px;
     color: #ced0d0;
-    max-width: 700px;
+    max-width: 1000px;
+    font-weight: 400;
     margin: 0 auto;
-    line-height: 1.4;
+    line-height: 1.4; 
   }
 
   /* STICKY CONTROL BAR ENCLOSURE */
@@ -311,7 +313,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+   /* box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);*/
   }
 
   .it-calc-control-group {
@@ -327,8 +329,8 @@
   }
 
   .it-calc-label {
-    font-size: 18px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 400;
     color: #94a3b8;
     letter-spacing: 0.5px;
     margin-bottom: 4px;
@@ -338,7 +340,7 @@
   }
 
   .it-calc-info {
-    font-size: 20px;
+    font-size: 13px;
     color: #64748b;
     cursor: help;
   }
@@ -360,8 +362,8 @@
     /*outline: 2px solid #64748b; border-radius: 8px;
     padding: 10px 12px;*/
     color: #ffffff;
-    font-size: 23px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 400;
     font-family: inherit;
     cursor: pointer;
     appearance: none;
@@ -640,6 +642,504 @@
     }
   });
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights & Research Grid Component</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Custom Scoped Component Styling without generic tag reliance */
+    :root {
+      --card-bg-light: #0d0b14;
+      --card-bg-dark: #05050d;
+      --text-dark: #0f0f14;
+      --text-light: #ffffff;
+      --tag-color-light: #a1a1aa;
+      --tag-color-dark: #a1a1aa;
+      --accent-purple: #3a6ded;
+    }
+
+    body {
+      background-color: #000000;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Tag Custom Styling Container */
+    insights-grid-section {
+      display: block;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #080d1b;
+      padding: 150px 1.5rem;
+      box-sizing: border-box;
+    }
+
+    .insights-card-heading h1 {
+      font-size: 3rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 3.5rem;
+    }
+
+    .insights-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Grid layout matching 4 columns */
+    .insights-card-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .insights-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .insights-card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Base Insight Card Web Component Tag Design */
+    insight-card {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      height: 440px;
+      overflow: hidden;
+      border-radius: 0px;
+      cursor: pointer;
+      background-color: #05020a;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+
+    /* Full background visual container */
+    .insight-card__visual {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    /* Full height artwork styling */
+    .insight-card__visual img,
+    .insight-card__visual svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* On card hover: image/graphic fades out and scales subtly */
+    insight-card:hover .insight-card__visual {
+      opacity: 0.12;
+      transform: scale(1.05);
+    }
+
+    /* Content Overlay Container */
+    .insight-card__content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 1.75rem;
+      box-sizing: border-box;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.847) 0%, rgba(2, 4, 10, 0.079) 50%, rgba(2, 4, 10, 0.266) 100%);
+      transition: background 0.4s ease;
+    }
+
+    insight-card:hover .insight-card__content {
+      background: rgba(2, 5, 10, 0.94);
+    }
+
+    .insight-card__header {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .insight-card__category {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      color: #a1a1aa;
+      transition: color 0.3s ease;
+    }
+
+    .insight-card__title {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    /* Description text - revealed smoothly on hover */
+    .insight-card__body-text {
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 400;
+      margin-top: 1rem;
+      color: #d1d5db;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease;
+    }
+
+    insight-card:hover .insight-card__body-text {
+      opacity: 1;
+      max-height: 180px;
+      transform: translateY(0);
+    }
+
+    /* Expand Action Button CTA */
+    .insight-card__action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 400;
+      font-size: 1rem;
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease, gap 0.2s ease, color 0.2s ease;
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    insight-card:hover .insight-card__action {
+      opacity: 1;
+      transform: translateY(0);
+      color: #2e8de5;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Main Scoped Web Component Container -->
+  <insights-grid-section>
+    <div class="insights-wrapper">
+      <div class="insights-card-heading">
+        <h1>Annual research reports</h1>
+      </div>
+      <div class="insights-card-grid">
+
+        <!-- CARD 1: CIO Pulse -->
+        <insight-card>
+          <div class="insight-card__visual">
+            <img 
+              src="thumbnails/pexels-alp-mmiy-2147670381-29822392.jpg" 
+              alt="Telstra Professional"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e293b/ffffff?text=Telstra+Case+Study';"
+            />
+          </div>
+          <div class="insight-card__content">
+            <header class="insight-card__header">
+              <span class="insight-card__category">RESEARCH REPORT</span>
+              <h3 class="insight-card__title">CIO Pulse: Global tech leaders on where enterprise AI needs to scale</h3>
+              <p class="insight-card__body-text">
+                Explore insights from over 1,000 technology executives on how generative AI integration is reshaping core enterprise architecture and data pipelines.
+              </p>
+            </header>
+            <div class="insight-card__action">
+              <span>Expand</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </insight-card>
+
+        <!-- CARD 2: Reinvention at Scale -->
+        <insight-card>
+          <div class="insight-card__visual">
+            <img 
+              src="thumbnails/pexels-ayush-kumar-907951968-23466423.jpg" 
+              alt="Telstra Professional"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e293b/ffffff?text=Telstra+Case+Study';"
+            />
+          </div>
+          <div class="insight-card__content">
+            <header class="insight-card__header">
+              <span class="insight-card__category">PERSPECTIVE</span>
+              <h3 class="insight-card__title">Reinvention at scale: The CEO’s new strategic mandate</h3>
+              <p class="insight-card__body-text">
+                Continuous reinvention is no longer optional. Learn how leading CEOs build organizational agility to thrive amidst macroeconomic disruption.
+              </p>
+            </header>
+            <div class="insight-card__action">
+              <span>Expand</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </insight-card>
+
+        <!-- CARD 3: Pulse of Change -->
+        <insight-card>
+          <div class="insight-card__visual">
+            <img 
+              src="thumbnails/pexels-efdal-yildiz-325089-917494.jpg" 
+              alt="Telstra Professional"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e293b/ffffff?text=Telstra+Case+Study';"
+            />
+          </div>
+          <div class="insight-card__content">
+            <header class="insight-card__header">
+              <span class="insight-card__category">RESEARCH REPORT</span>
+              <h3 class="insight-card__title">Pulse of Change: What’s top of mind for today’s leaders</h3>
+              <p class="insight-card__body-text">
+                An annual benchmark measuring C-suite sentiments on technological acceleration, workforce evolution, and sustainability priorities.
+              </p>
+            </header>
+            <div class="insight-card__action">
+              <span>Expand</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </insight-card>
+
+        <!-- CARD 4: Holiday Shopping -->
+        <insight-card>
+          <div class="insight-card__visual">
+            <img 
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" 
+              alt="Telstra Professional"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e293b/ffffff?text=Telstra+Case+Study';"
+            />
+          </div>
+          <div class="insight-card__content">
+            <header class="insight-card__header">
+              <span class="insight-card__category">RESEARCH REPORT</span>
+              <h3 class="insight-card__title">Holiday Shopping 2026</h3>
+              <p class="insight-card__body-text">
+                Consumer behavior trends revealing how personal budgets, social commerce, and AI recommendation engines impact holiday spend.
+              </p>
+            </header>
+            <div class="insight-card__action">
+              <span>Expand</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </insight-card>
+
+        <!-- CARD 5: Telstra Case Study -->
+        <insight-card>
+          <div class="insight-card__visual">
+            <img 
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" 
+              alt="Telstra Professional"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e293b/ffffff?text=Telstra+Case+Study';"
+            />
+          </div>
+          <div class="insight-card__content">
+            <header class="insight-card__header">
+              <span class="insight-card__category">CASE STUDY</span>
+              <h3 class="insight-card__title">Telstra connects faster to what’s next</h3>
+              <p class="insight-card__body-text">
+                Discover how Australia's telecommunications leader streamlined operational efficiency and upgraded customer touchpoints nationwide.
+              </p>
+            </header>
+            <div class="insight-card__action">
+              <span>Expand</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </insight-card>
+
+        <!-- CARD 6: Future of Work -->
+        <insight-card>
+          <div class="insight-card__visual">
+            <img 
+              src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop" 
+              alt="Future of Work"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/0f0923/ffffff?text=Future+of+Work';"
+            />
+          </div>
+          <div class="insight-card__content">
+            <header class="insight-card__header">
+              <span class="insight-card__category">RESEARCH REPORT</span>
+              <h3 class="insight-card__title">Future of work: Explore five trends shaping work that matters</h3>
+              <p class="insight-card__body-text">
+                Unpacking remote strategy, human-AI collaboration models, and skill-first talent retention architectures.
+              </p>
+            </header>
+            <div class="insight-card__action">
+              <span>Expand</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </insight-card>
+
+        <!-- CARD 7: Navigating Aerospace Growth -->
+        <insight-card>
+          <div class="insight-card__visual">
+            <img 
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" 
+              alt="Telstra Professional"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e293b/ffffff?text=Telstra+Case+Study';"
+            />
+          </div>
+          <div class="insight-card__content">
+            <header class="insight-card__header">
+              <span class="insight-card__category">RESEARCH REPORT</span>
+              <h3 class="insight-card__title">Navigating the next phase of aerospace growth</h3>
+              <p class="insight-card__body-text">
+                Commercial aerospace enters 2027 with strong growth momentum. Sustaining it will require stronger production, supply chain resilience, data and AI capabilities.
+              </p>
+            </header>
+            <div class="insight-card__action">
+              <span>Expand</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </insight-card>
+
+        <!-- CARD 8: AI Tokenomics -->
+        <insight-card>
+          <div class="insight-card__visual">
+            <img 
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" 
+              alt="Telstra Professional"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e293b/ffffff?text=Telstra+Case+Study';"
+            />
+          </div>
+          <div class="insight-card__content">
+            <header class="insight-card__header">
+              <span class="insight-card__category">RESEARCH REPORT</span>
+              <h3 class="insight-card__title">The CIO’s guide to AI tokenomics</h3>
+              <p class="insight-card__body-text">
+                Understand the economic dynamics of large-scale LLM token consumption, latency trade-offs, and cost optimization strategies.
+              </p>
+            </header>
+            <div class="insight-card__action">
+              <span>Expand</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </insight-card>
+
+      </div>
+    </div>
+  </insights-grid-section>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

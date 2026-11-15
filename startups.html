@@ -48,1064 +48,679 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Surface Hero Showcase</title>
-  <style>
-    /* ==========================================================================
-       SCOPED HERO CSS (Namespace: ms-hs-)
-       ========================================================================== */
-    .ms-hs-wrapper {
-      --ms-hs-font: "Circular Std", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      --ms-hs-white: #ffffff;
-      
-      font-family: var(--ms-hs-font);
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      min-height: 600px;
-      background-color: #030910;
-      overflow: hidden;
-      color: var(--ms-hs-white);
-      box-sizing: border-box;
-    }
-
-    .ms-hs-wrapper *,
-    .ms-hs-wrapper *::before,
-    .ms-hs-wrapper *::after {
-      box-sizing: border-box;
-    }
-
-    /* Video Background Layer */
-    .ms-hs-bg-container {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
-    .ms-hs-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Subtle darkening vignette overlay to guarantee high text readability */
-    .ms-hs-vignette {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.2) 0%,
-        rgba(0, 0, 0, 0.1) 40%,
-        rgba(0, 0, 0, 0.4) 100%
-      );
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    /* Foreground Content Layout Grid */
-    .ms-hs-interface {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 100%;
-      max-width: 1312px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end; /* Pushes layout naturally to bottom dock orientation */
-      padding-bottom: 56px;
-    }
-
-    /* Top-Right Control Button Placement */
-    .ms-hs-top-controls {
-      position: absolute;
-      top: 100px;
-      right: 50px;
-      z-index: 4;
-    }
-
-    .ms-hs-video-toggle {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .ms-hs-video-toggle:hover {
-      background: rgba(0, 0, 0, 0.5);
-      transform: scale(1.05);
-    }
-
-    .ms-hs-video-toggle svg {
-      width: 16px;
-      height: 16px;
-      fill: var(--ms-hs-white);
-    }
-
-    /* Left Aligned Copy Content Blocks */
-    .ms-hs-billboard {
-      max-width: 640px;
-      margin-bottom: 48px;
-    }
-
-    .ms-hs-tagline {
-      font-size: 1.125rem;
-      font-weight: 400;
-      margin: 0 0 16px 0;
-      letter-spacing: 0.02em;
-    }
-
-    .ms-hs-heading {
-      font-size: 3.5rem;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin: 0 0 24px 0;
-    }
-
-    .ms-hs-description {
-      font-size: 1.25rem;
-      line-height: 1.5;
-      font-weight: 400;
-      margin: 0;
-      color: #d6d6d6;
-    }
-
-    /* Glassmorphism Bottom Switcher Trays */
-    .ms-hs-navigation-dock {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .ms-hs-tab-panel {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      border-radius: 8px;
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-      text-align: left;
-    }
-
-    .ms-hs-tab-panel:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .ms-hs-tab-panel.ms-hs-active {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.4);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .ms-hs-tab-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .ms-hs-tab-context {
-      font-size: 0.8rem;
-      text-transform: capitalize;
-      opacity: 0.7;
-    }
-
-    .ms-hs-tab-title {
-      font-size: 1rem;
-      font-weight: 400;
-      margin: 0;
-    }
-
-    .ms-hs-tab-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.9;
-    }
-
-    .ms-hs-tab-icon svg {
-      width: 20px;
-      height: 20px;
-      fill: var(--ms-hs-white);
-    }
-
-    /* ==========================================================================
-       MOBILE RESPONSIVENESS OVERRIDES
-       ========================================================================== */
-    @media (max-width: 992px) {
-      .ms-hs-heading {
-        font-size: 2.75rem;
-      }
-      .ms-hs-navigation-dock {
-        gap: 12px;
-      }
-      .ms-hs-tab-panel {
-        padding: 16px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .ms-hs-wrapper {
-        height: auto;
-        min-height: 100vh;
-      }
-      .ms-hs-interface {
-        justify-content: flex-end;
-        padding-top: 120px;
-        padding-bottom: 32px;
-      }
-      .ms-hs-top-controls {
-        top: 70px;
-        right: 24px;
-      }
-      .ms-hs-heading {
-        font-size: 2.25rem;
-      }
-      .ms-hs-description {
-        font-size: 1.125rem;
-      }
-      .ms-hs-navigation-dock {
-        flex-direction: column;
-        gap: 8px;
-      }
-      .ms-hs-tab-panel {
-        padding: 14px 20px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-<div class="ms-hs-wrapper">
-  
-  <div class="ms-hs-bg-container">
-    <video class="ms-hs-video" id="msHsVideo" autoplay loop muted playsinline>
-      <source src="videos/s.mp4" type="video/mp4">
-    </video>
-    <div class="ms-hs-vignette"></div>
-  </div>
-
-  <div class="ms-hs-top-controls">
-    <button class="ms-hs-video-toggle" id="msHsVideoToggle" aria-label="Pause background cinematic loop">
-      <svg id="msHsToggleIcon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-    </button>
-  </div>
-
-  <div class="ms-hs-interface">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
     
-    <div class="ms-hs-billboard">
-      <p class="ms-hs-tagline">Meet Surface</p>
-      <h1 class="ms-hs-heading">Built for this world<br>to create the next</h1>
-      <p class="ms-hs-description">
-        Power and performance that keeps up with how you think, move, and make.
-      </p>
-    </div>
+    <title>Cronos</title>
 
-    <div class="ms-hs-navigation-dock">
-      
-      <div class="ms-hs-tab-panel ms-hs-active" data-video="#">
-        <div class="ms-hs-tab-meta">
-          <span class="ms-hs-tab-context">Introducing</span>
-          <h3 class="ms-hs-tab-title">Surface Laptop Ultra</h3>
-        </div>
-        <div class="ms-hs-tab-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 18H2v-2h20v2zm-4-4H6V5h12v9z"/></svg>
-        </div>
-      </div>
+    <!-- WEB TAB ICON -->
+    <link rel="icon" type="image/png" href="thumbnails/top-1.png">
 
-      <div class="ms-hs-tab-panel" data-video="https://assets.mixkit.co/videos/preview/mixkit-rotating-futuristic-globe-connection-interface-43227-large.mp4">
-        <div class="ms-hs-tab-meta">
-          <span class="ms-hs-tab-context">All-new</span>
-          <h3 class="ms-hs-tab-title">Surface Pro</h3>
-        </div>
-        <div class="ms-hs-tab-icon">
-          <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 17H7V5h10v14z"/></svg>
-        </div>
-      </div>
-
-      <div class="ms-hs-tab-panel" data-video="https://assets.mixkit.co/videos/preview/mixkit-glowing-lines-on-a-circuit-board-43231-large.mp4">
-        <div class="ms-hs-tab-meta">
-          <span class="ms-hs-tab-context">All-new</span>
-          <h3 class="ms-hs-tab-title">Surface Laptop</h3>
-        </div>
-        <div class="ms-hs-tab-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 18H2v-2h20v2zm-4-4H6V5h12v9z"/></svg>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
-<script>
-  // ==========================================================================
-  // VANILLA JS INTERACTIVE HERO SYSTEM
-  // ==========================================================================
-  document.addEventListener("DOMContentLoaded", () => {
-    const videoElement = document.getElementById("msHsVideo");
-    const toggleButton = document.getElementById("msHsVideoToggle");
-    const toggleIcon = document.getElementById("msHsToggleIcon");
-    const tabPanels = document.querySelectorAll(".ms-hs-tab-panel");
-
-    // 1. Playback Pause/Play Control Listener System
-    toggleButton.addEventListener("click", () => {
-      if (videoElement.paused) {
-        videoElement.play().catch(() => {});
-        toggleIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`; // Pause state vector path
-      } else {
-        videoElement.pause();
-        toggleIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`; // Play state vector path
-      }
-    });
-
-    // 2. Tab Panel Dynamic Background Swapping Array Mechanics
-    tabPanels.forEach(panel => {
-      panel.addEventListener("click", () => {
-        // Remove focus flags everywhere instantly
-        tabPanels.forEach(t => t.classList.remove("ms-hs-active"));
-        
-        // Target contextual flags
-        panel.classList.add("ms-hs-active");
-        
-        // Extract raw path strings linked to panel node attributes
-        const newVideoSrc = panel.getAttribute("data-video");
-        
-        if (newVideoSrc && videoElement.getAttribute("src") !== newVideoSrc) {
-          videoElement.src = newVideoSrc;
-          videoElement.load();
-          
-          // Re-trigger playback loop cleanly based on top container global states
-          videoElement.play().catch(() => {});
-          toggleIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
-        }
-      });
-    });
-  });
-</script>
-
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Surface Feature Slider</title>
-  <style>
-    /* ==========================================================================
-       SCOPED CSS RULES (Namespace: ms-pf-)
-       ========================================================================== */
-    .ms-pf-container {
-      --ms-font-family: "Circular Std", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      --ms-text-dark: #1b1b1b;
-      --ms-text-muted: #505050;
-      
-      font-family: var(--ms-font-family);
-      max-width: 100%;
-      margin: 0 auto;
-      padding: 200px 0;
-      color: var(--ms-text-dark);
-      box-sizing: border-box;
-      overflow: hidden;
-    }
-
-    .ms-pf-container *, 
-    .ms-pf-container *::before, 
-    .ms-pf-container *::after {
-      box-sizing: border-box;
-    }
-
-    .ms-pf-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 56px auto;
-      padding: 0 24px;
-    }
-
-    .ms-pf-title {
-      font-size: 2.8rem;
-      font-weight: 500;
-      margin: 0 0 16px 0;
-      letter-spacing: -0.02em;
-    }
-
-    .ms-pf-subtitle {
-      font-size: 1.2rem; font-weight: 400;
-      line-height: 1.5;
-      color: var(--ms-text-muted);
-      margin: 0;
-    }
-
-    /* Viewport structure configured for horizontal centering snap points */
-    .ms-pf-slider-viewport {
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      scroll-snap-type: x mandatory;
-      width: 100%;
-    }
-
-    .ms-pf-slider-viewport::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* Padding offsets adjacent cards to 50% view widths on big screens */
-    .ms-pf-slider-track {
-      display: flex;
-      gap: 32px;
-      width: max-content;
-      padding: 0 calc((100vw - 1200px) / 2); 
-    }
-
-    /* Huge Card structure initially restricted to 1200px desktop dimensions */
-    .ms-pf-card {
-      width: 550px;
-      display: flex;
-      flex-direction: column;
-      scroll-snap-align: center;
-    }
-
-    .ms-pf-media-container {
-      position: relative;
-      width: 100%;
-      height: 620px; 
-      border-radius: 16px;
-      overflow: hidden;
-      background-color: #000;
-    }
-
-    .ms-pf-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Individual Card Video Controls */
-    .ms-pf-card-pause {
-      position: absolute;
-      top: 24px;
-      right: 24px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 10;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .ms-pf-card-pause:hover {
-      background: rgba(0, 0, 0, 0.65);
-      transform: scale(1.05);
-    }
-
-    .ms-pf-card-pause svg {
-      width: 16px;
-      height: 16px;
-      fill: #fff;
-    }
-
-    /* Content Badges & Titles */
-    .ms-pf-overlay-badge {
-      position: absolute;
-      bottom: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 88px;
-      height: 88px;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .ms-pf-video-title {
-      position: absolute;
-      top: 40px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      color: #fff;
-      font-size: 2.8rem;
-      font-weight: 400;
-      pointer-events: none;
-    }
-
-    .ms-pf-card-content {
-      padding: 24px 30px 0 30px;
-    }
-
-    .ms-pf-card-title {
-      font-size: 1.8rem;
-      font-weight: 400;
-      margin: 0 0 12px 0;
-      letter-spacing: -0.02em;
-    }
-
-    .ms-pf-card-desc {
-      font-size: 1.2rem;
-      line-height: 1.2;
-      color: var(--ms-text-muted);
-      margin: 0;
-      width: 450px;
-      font-weight: 400;
-    }
-
-    /* Layout Controls Footer */
-    .ms-pf-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 48px;
-      gap: 12px;
-    }
-
-    .ms-pf-nav-btn, .ms-pf-global-pause {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background-color: #e9e9e9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-    }
-
-    .ms-pf-nav-btn:hover, .ms-pf-global-pause:hover {
-      background-color: #e5e5e5;
-    }
-
-    .ms-pf-nav-btn svg, .ms-pf-global-pause svg {
-      width: 22px;
-      height: 22px;
-      fill: var(--ms-text-dark);
-    }
-
-    .ms-pf-progress-bar {
-      width: 120px;
-      height: 2px;
-      background-color: #e0e0e0;
-      position: relative;
-      border-radius: 1px;
-      margin: 0 6px;
-    }
-
-    .ms-pf-progress-indicator {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: 0%; 
-      background-color: var(--ms-text-dark);
-      border-radius: 1px;
-    }
-
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS (Maintains 1 Center Card + 2 Halves Layout)
-       ========================================================================== */
-    @media (max-width: 1400px) {
-      .ms-pf-slider-track {
-        padding: 0 15vw; 
-        gap: 24px;
-      }
-      .ms-pf-card {
-        width: 70vw; 
-      }
-      .ms-pf-media-container {
-        height: 45vw;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .ms-pf-title {
-        font-size: 1.75rem;
-      }
-      .ms-pf-slider-track {
-        padding: 0 10vw;
-        gap: 16px;
-      }
-      .ms-pf-card {
-        width: 80vw;
-      }
-      .ms-pf-media-container {
-        height: 95vw;
-      }
-      .ms-pf-video-title {
-        font-size: 1.75rem;
-        top: 24px;
-      }
-      .ms-pf-card-pause {
-        top: 16px;
-        right: 16px;
-        width: 32px;
-        height: 32px;
-      }
-
-      .ms-pf-card-desc {width: 250px; font-size: 1rem;}
-    }
-  </style>
-</head>
-<body>
-
-<div class="ms-pf-container">
-  <header class="ms-pf-header">
-    <h2 class="ms-pf-title">Power your vision</h2>
-    <p class="ms-pf-subtitle">
-      From smooth multitasking to long-lasting efficiency, Surface is designed to perform consistently across work and play, with security built in from the moment you sign in.
-    </p>
-  </header>
-
-  <div class="ms-pf-slider-viewport" id="msPfViewport">
-    <div class="ms-pf-slider-track" id="msPfTrack">
-      
-      <div class="ms-pf-card">
-        <div class="ms-pf-media-container">
-          <video class="ms-pf-video" autoplay loop muted playsinline>
-            <source src="https://www.pexels.com/download/video/18124513/" type="video/mp4">
-          </video>
-          <button class="ms-pf-card-pause" aria-label="Pause background video">
-            <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          </button>
-          
-        </div>
-        <div class="ms-pf-card-content">
-          <h3 class="ms-pf-card-title">Secured from day one</h3>
-          <p class="ms-pf-card-desc">Surface comes protected by default, with built-in security that runs in the background and keeps your device up to date.</p>
-        </div>
-      </div>
-
-      <div class="ms-pf-card">
-        <div class="ms-pf-media-container">
-          <video class="ms-pf-video" autoplay loop muted playsinline>
-            <source src="https://www.pexels.com/download/video/18124513/" type="video/mp4">
-          </video>
-          <button class="ms-pf-card-pause" aria-label="Pause background video">
-            <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          </button>
-        </div>
-        <div class="ms-pf-card-content">
-          <h3 class="ms-pf-card-title">Stay unplugged</h3>
-          <p class="ms-pf-card-desc">Stay untethered through long workdays and movie nights with up to 16 hours on Surface Pro and up to 23 hours on Surface Laptop.<sup>2,3</sup></p>
-        </div>
-      </div>
-
-      <div class="ms-pf-card">
-        <div class="ms-pf-media-container">
-          <video class="ms-pf-video" autoplay loop muted playsinline>
-            <source src="https://www.pexels.com/download/video/18124513/" type="video/mp4">
-          </video>
-          <button class="ms-pf-card-pause" aria-label="Pause background video">
-            <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          </button>
-        </div>
-        <div class="ms-pf-card-content">
-          <h3 class="ms-pf-card-title">Built for speed</h3>
-          <p class="ms-pf-card-desc">Fast Snapdragon processors power intense multitasking, creative workflows, and heavy gaming sessions effortlessly.</p>
-        </div>
-      </div>
-
-      <div class="ms-pf-card">
-        <div class="ms-pf-media-container">
-          <video class="ms-pf-video" autoplay loop muted playsinline>
-            <source src="https://www.pexels.com/download/video/18124513/" type="video/mp4">
-          </video>
-          <button class="ms-pf-card-pause" aria-label="Pause background video">
-            <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          </button>
-        </div>
-        <div class="ms-pf-card-content">
-          <h3 class="ms-pf-card-title">Stunning PixelSense Display</h3>
-          <p class="ms-pf-card-desc">Experience vibrant colors, crisp contrast, and ultra-smooth adaptive refresh rates tailored perfectly for creators.</p>
-        </div>
-      </div>
-
-      <div class="ms-pf-card">
-        <div class="ms-pf-media-container">
-          <video class="ms-pf-video" autoplay loop muted playsinline>
-            <source src="https://www.pexels.com/download/video/18124513/" type="video/mp4">
-          </video>
-          <button class="ms-pf-card-pause" aria-label="Pause background video">
-            <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          </button>
-        </div>
-        <div class="ms-pf-card-content">
-          <h3 class="ms-pf-card-title">Next-gen AI capabilities</h3>
-          <p class="ms-pf-card-desc">Transform the way you work with local neural processing units designed for real-time live captions and creative assistance.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="ms-pf-controls">
-    <button class="ms-pf-nav-btn" id="msPfPrev" aria-label="Previous slide">
-      <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-    </button>
-    
-    <div class="ms-pf-progress-bar">
-      <div class="ms-pf-progress-indicator" id="msPfIndicator"></div>
-    </div>
-
-    <button class="ms-pf-nav-btn" id="msPfNext" aria-label="Next slide">
-      <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
-    </button>
-
-    <button class="ms-pf-global-pause" id="msPfGlobalPause" aria-label="Pause slideshow auto scroll">
-      <svg viewBox="0 0 24 24" id="msPfPauseIcon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-    </button>
-  </div>
-</div>
-
-<script>
-  // ==========================================================================
-  // VANILLA JS ENGINE (Auto Scroll + Linear Progress Fill + Card Controls)
-  // ==========================================================================
-  document.addEventListener("DOMContentLoaded", () => {
-    const viewport = document.getElementById("msPfViewport");
-    const track = document.getElementById("msPfTrack");
-    const prevBtn = document.getElementById("msPfPrev");
-    const nextBtn = document.getElementById("msPfNext");
-    const indicator = document.getElementById("msPfIndicator");
-    const globalPauseBtn = document.getElementById("msPfGlobalPause");
-    const pauseIcon = document.getElementById("msPfPauseIcon");
-    
-    let cards = Array.from(track.children);
-    let currentIndex = 0;
-    let autoScrollActive = true;
-    
-    let progress = 0;
-    let lastTime = null;
-    const duration = 5000; 
-    let animationFrameId = null;
-
-    const getScrollPosition = (index) => {
-      if (cards.length === 0) return 0;
-      const cardWidth = cards[0].clientWidth;
-      const computedGap = parseFloat(window.getComputedStyle(track).gap) || 32;
-      return (cardWidth + computedGap) * index;
-    };
-
-    const scrollToCard = (index) => {
-      if (index < 0) index = cards.length - 1;
-      if (index >= cards.length) index = 0;
-      
-      currentIndex = index;
-      viewport.scrollTo({
-        left: getScrollPosition(currentIndex),
-        behavior: "smooth"
-      });
-      progress = 0;
-    };
-
-    const tick = (timestamp) => {
-      if (!lastTime) lastTime = timestamp;
-      const delta = timestamp - lastTime;
-      lastTime = timestamp;
-
-      if (autoScrollActive) {
-        progress += delta;
-        const percentage = Math.min((progress / duration) * 100, 100);
-        indicator.style.width = `${percentage}%`;
-
-        if (progress >= duration) {
-          progress = 0;
-          scrollToCard(currentIndex + 1);
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(tick);
-    };
-
-    animationFrameId = requestAnimationFrame(tick);
-
-    // Nav Arrows
-    nextBtn.addEventListener("click", () => {
-      progress = 0;
-      scrollToCard(currentIndex + 1);
-    });
-
-    prevBtn.addEventListener("click", () => {
-      progress = 0;
-      scrollToCard(currentIndex - 1);
-    });
-
-    // Bottom Auto-Scroll Toggle Play/Pause
-    globalPauseBtn.addEventListener("click", () => {
-      autoScrollActive = !autoScrollActive;
-      if (autoScrollActive) {
-        pauseIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
-        lastTime = performance.now();
-      } else {
-        pauseIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
-      }
-    });
-
-    // Individual Corner Card Play/Pause Controls
-    track.querySelectorAll(".ms-pf-card").forEach(card => {
-      const cardVid = card.querySelector(".ms-pf-video");
-      const cardBtn = card.querySelector(".ms-pf-card-pause");
-      
-      if (cardBtn && cardVid) {
-        cardBtn.addEventListener("click", (e) => {
-          e.stopPropagation(); // Prevents manual clicks from throwing scroll positions off
-          
-          if (cardVid.paused) {
-            cardVid.play().catch(() => {});
-            cardBtn.querySelector("svg").innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
-          } else {
-            cardVid.pause();
-            cardBtn.querySelector("svg").innerHTML = `<path d="M8 5v14l11-7z"/>`;
-          }
-        });
-      }
-    });
-
-    // Detect User Manual Swipes/Scrolls to reset timeline smoothly
-    let scrollTimeout;
-    viewport.addEventListener("scroll", () => {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        const cardWidth = cards[0].clientWidth;
-        const computedGap = parseFloat(window.getComputedStyle(track).gap) || 32;
-        const step = cardWidth + computedGap;
-        
-        const estimatedIndex = Math.round(viewport.scrollLeft / step);
-        if (estimatedIndex !== currentIndex && estimatedIndex >= 0 && estimatedIndex < cards.length) {
-          currentIndex = estimatedIndex;
-          progress = 0;
-        }
-      }, 150);
-    });
-  });
-</script>
-
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <script src="header.js" defer></script>
+    <script src="footer.js" defer></script> 
 
 <style>
-    /* Scoped Container to prevent global style leakage */
-    .it-hero-wrapper {
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:800; font-style:normal; font-display:swap; }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Circular Std', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   STICKY SUB-NAVIGATION BAR (Accenture Theme)
+   ========================================================================== */
+.acc-subnav {
+  position: sticky;
+  top: 55px;
+  left: 0;
+  width: 100%;
+  height: 54px;
+  background-color: #002766;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 55px;
+  z-index: 500;
+
+}
+
+.acc-subnav-title {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.acc-subnav-links {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  list-style: none;
+  gap: 2rem;
+}
+
+.acc-subnav-link {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap; 
+}
+
+.acc-subnav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.acc-subnav-link.active {
+  color: #37adfc; 
+}
+
+@media (max-width: 900px) {
+  .acc-subnav {
+    padding-left: 16px;
+    overflow-x: auto;
+  }
+  .acc-subnav-title {
+    font-size: 0.95rem;
+    padding-right: 16px;
+  }
+  .acc-subnav-link {
+    padding: 0 16px;
+    font-size: 0.85rem;
+  }
+}
+</style>
+
+</head>
+<body>
+
+  <cronos-header></cronos-header>
+
+  <!-- STICKY SUB-NAVIGATION BAR -->
+  <nav class="acc-subnav" id="accSubnav">
+    <div class="acc-subnav-title">Digital Engineering & Manufacturing</div>
+    <ul class="acc-subnav-links">
+      <li><a href="#what-to-do" class="acc-subnav-link active">What to do</a></li>
+      <li><a href="#whats-trending" class="acc-subnav-link">What’s trending</a></li>
+      <li><a href="#awards" class="acc-subnav-link">Awards</a></li>
+      <li><a href="#leaders" class="acc-subnav-link">Leaders</a></li>
+      <li><a href="#careers" class="acc-subnav-link">Careers</a></li>
+    </ul>
+  </nav>
+
+  <!-- SECTION 1: WHAT TO DO (Surface Hero Showcase) -->
+  <section id="what-to-do">
+    <style>
+      .ms-hs-wrapper {
+        --ms-hs-font: "Circular Std", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        --ms-hs-white: #ffffff;
+        
+        font-family: var(--ms-hs-font);
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        min-height: 600px;
+        background-color: #030910;
+        overflow: hidden;
+        color: var(--ms-hs-white);
+        box-sizing: border-box;
+      }
+
+      .ms-hs-wrapper *,
+      .ms-hs-wrapper *::before,
+      .ms-hs-wrapper *::after {
+        box-sizing: border-box;
+      }
+
+      .ms-hs-bg-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .ms-hs-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .ms-hs-vignette {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.2) 0%,
+          rgba(0, 0, 0, 0.1) 40%,
+          rgba(0, 0, 0, 0.4) 100%
+        );
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .ms-hs-interface {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        max-width: 1312px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 56px;
+      }
+
+      .ms-hs-top-controls {
+        position: absolute;
+        top: 100px;
+        right: 50px;
+        z-index: 4;
+      }
+
+      .ms-hs-video-toggle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .ms-hs-video-toggle:hover {
+        background: rgba(0, 0, 0, 0.5);
+        transform: scale(1.05);
+      }
+
+      .ms-hs-video-toggle svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--ms-hs-white);
+      }
+
+      .ms-hs-billboard {
+        max-width: 640px;
+        margin-bottom: 48px;
+      }
+
+      .ms-hs-tagline {
+        font-size: 1.125rem;
+        font-weight: 400;
+        margin: 0 0 16px 0;
+        letter-spacing: 0.02em;
+      }
+
+      .ms-hs-heading {
+        font-size: 3.5rem;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin: 0 0 24px 0;
+      }
+
+      .ms-hs-description {
+        font-size: 1.25rem;
+        line-height: 1.5;
+        font-weight: 400;
+        margin: 0;
+        color: #d6d6d6;
+      }
+
+      .ms-hs-navigation-dock {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .ms-hs-tab-panel {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border-radius: 8px;
+        padding: 20px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+        text-align: left;
+      }
+
+      .ms-hs-tab-panel:hover {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .ms-hs-tab-panel.ms-hs-active {
+        background: rgba(255, 255, 255, 0.22);
+        border-color: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .ms-hs-tab-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .ms-hs-tab-context {
+        font-size: 0.8rem;
+        text-transform: capitalize;
+        opacity: 0.7;
+      }
+
+      .ms-hs-tab-title {
+        font-size: 1rem;
+        font-weight: 400;
+        margin: 0;
+      }
+
+      .ms-hs-tab-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.9;
+      }
+
+      .ms-hs-tab-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--ms-hs-white);
+      }
+
+      @media (max-width: 992px) {
+        .ms-hs-heading { font-size: 2.75rem; }
+        .ms-hs-navigation-dock { gap: 12px; }
+        .ms-hs-tab-panel { padding: 16px; }
+      }
+
+      @media (max-width: 768px) {
+        .ms-hs-wrapper { height: auto; min-height: 100vh; }
+        .ms-hs-interface { justify-content: flex-end; padding-top: 120px; padding-bottom: 32px; }
+        .ms-hs-top-controls { top: 70px; right: 24px; }
+        .ms-hs-heading { font-size: 2.25rem; }
+        .ms-hs-description { font-size: 1.125rem; }
+        .ms-hs-navigation-dock { flex-direction: column; gap: 8px; }
+        .ms-hs-tab-panel { padding: 14px 20px; }
+      }
+    </style>
+
+    <div class="ms-hs-wrapper">
+      <div class="ms-hs-bg-container">
+        <video class="ms-hs-video" id="msHsVideo" autoplay loop muted playsinline>
+          <source src="videos/s.mp4" type="video/mp4">
+        </video>
+        <div class="ms-hs-vignette"></div>
+      </div>
+
+      <div class="ms-hs-top-controls">
+        <button class="ms-hs-video-toggle" id="msHsVideoToggle" aria-label="Pause background cinematic loop">
+          <svg id="msHsToggleIcon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+      </div>
+
+      <div class="ms-hs-interface">
+        <div class="ms-hs-billboard">
+          <p class="ms-hs-tagline">Meet Surface</p>
+          <h1 class="ms-hs-heading">Built for this world<br>to create the next</h1>
+          <p class="ms-hs-description">
+            Power and performance that keeps up with how you think, move, and make.
+          </p>
+        </div>
+
+        <div class="ms-hs-navigation-dock">
+          <div class="ms-hs-tab-panel ms-hs-active" data-video="#">
+            <div class="ms-hs-tab-meta">
+              <span class="ms-hs-tab-context">Introducing</span>
+              <h3 class="ms-hs-tab-title">Surface Laptop Ultra</h3>
+            </div>
+            <div class="ms-hs-tab-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 18H2v-2h20v2zm-4-4H6V5h12v9z"/></svg>
+            </div>
+          </div>
+
+          <div class="ms-hs-tab-panel" data-video="https://assets.mixkit.co/videos/preview/mixkit-rotating-futuristic-globe-connection-interface-43227-large.mp4">
+            <div class="ms-hs-tab-meta">
+              <span class="ms-hs-tab-context">All-new</span>
+              <h3 class="ms-hs-tab-title">Surface Pro</h3>
+            </div>
+            <div class="ms-hs-tab-icon">
+              <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 17H7V5h10v14z"/></svg>
+            </div>
+          </div>
+
+          <div class="ms-hs-tab-panel" data-video="https://assets.mixkit.co/videos/preview/mixkit-glowing-lines-on-a-circuit-board-43231-large.mp4">
+            <div class="ms-hs-tab-meta">
+              <span class="ms-hs-tab-context">All-new</span>
+              <h3 class="ms-hs-tab-title">Surface Laptop</h3>
+            </div>
+            <div class="ms-hs-tab-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 18H2v-2h20v2zm-4-4H6V5h12v9z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WHAT'S TRENDING (Surface Feature Slider) -->
+  <section id="whats-trending">
+    <style>
+      .ms-pf-container {
+        --ms-font-family: "Circular Std", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        --ms-text-dark: #1b1b1b;
+        --ms-text-muted: #505050;
+        
+        font-family: var(--ms-font-family);
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 120px 0;
+        color: var(--ms-text-dark);
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+      .ms-pf-container *, 
+      .ms-pf-container *::before, 
+      .ms-pf-container *::after {
+        box-sizing: border-box;
+      }
+
+      .ms-pf-header {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 56px auto;
+        padding: 0 24px;
+      }
+
+      .ms-pf-title {
+        font-size: 2.8rem;
+        font-weight: 500;
+        margin: 0 0 16px 0;
+        letter-spacing: -0.02em;
+      }
+
+      .ms-pf-subtitle {
+        font-size: 1.2rem; font-weight: 400;
+        line-height: 1.5;
+        color: var(--ms-text-muted);
+        margin: 0;
+      }
+
+      .ms-pf-slider-viewport {
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+        width: 100%;
+      }
+
+      .ms-pf-slider-viewport::-webkit-scrollbar {
+        display: none;
+      }
+
+      .ms-pf-slider-track {
+        display: flex;
+        gap: 32px;
+        width: max-content;
+        padding: 0 calc((100vw - 1200px) / 2); 
+      }
+
+      .ms-pf-card {
+        width: 550px;
+        display: flex;
+        flex-direction: column;
+        scroll-snap-align: center;
+      }
+
+      .ms-pf-media-container {
+        position: relative;
+        width: 100%;
+        height: 620px; 
+        border-radius: 16px;
+        overflow: hidden;
+        background-color: #000;
+      }
+
+      .ms-pf-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .ms-pf-card-pause {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .ms-pf-card-pause:hover {
+        background: rgba(0, 0, 0, 0.65);
+        transform: scale(1.05);
+      }
+
+      .ms-pf-card-pause svg {
+        width: 16px;
+        height: 16px;
+        fill: #fff;
+      }
+
+      .ms-pf-card-content {
+        padding: 24px 30px 0 30px;
+      }
+
+      .ms-pf-card-title {
+        font-size: 1.8rem;
+        font-weight: 400;
+        margin: 0 0 12px 0;
+        letter-spacing: -0.02em;
+      }
+
+      .ms-pf-card-desc {
+        font-size: 1.2rem;
+        line-height: 1.2;
+        color: var(--ms-text-muted);
+        margin: 0;
+        width: 450px;
+        font-weight: 400;
+      }
+
+      .ms-pf-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 48px;
+        gap: 12px;
+      }
+
+      .ms-pf-nav-btn, .ms-pf-global-pause {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background-color: #e9e9e9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .ms-pf-nav-btn:hover, .ms-pf-global-pause:hover {
+        background-color: #e5e5e5;
+      }
+
+      .ms-pf-nav-btn svg, .ms-pf-global-pause svg {
+        width: 22px;
+        height: 22px;
+        fill: var(--ms-text-dark);
+      }
+
+      .ms-pf-progress-bar {
+        width: 120px;
+        height: 2px;
+        background-color: #e0e0e0;
+        position: relative;
+        border-radius: 1px;
+        margin: 0 6px;
+      }
+
+      .ms-pf-progress-indicator {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%; 
+        background-color: var(--ms-text-dark);
+        border-radius: 1px;
+      }
+
+      @media (max-width: 1400px) {
+        .ms-pf-slider-track { padding: 0 15vw; gap: 24px; }
+        .ms-pf-card { width: 70vw; }
+        .ms-pf-media-container { height: 45vw; }
+      }
+
+      @media (max-width: 768px) {
+        .ms-pf-title { font-size: 1.75rem; }
+        .ms-pf-slider-track { padding: 0 10vw; gap: 16px; }
+        .ms-pf-card { width: 80vw; }
+        .ms-pf-media-container { height: 95vw; }
+        .ms-pf-card-pause { top: 16px; right: 16px; width: 32px; height: 32px; }
+        .ms-pf-card-desc { width: 250px; font-size: 1rem; }
+      }
+    </style>
+
+    <div class="ms-pf-container">
+      <header class="ms-pf-header">
+        <h2 class="ms-pf-title">Power your vision</h2>
+        <p class="ms-pf-subtitle">
+          From smooth multitasking to long-lasting efficiency, Surface is designed to perform consistently across work and play, with security built in from the moment you sign in.
+        </p>
+      </header>
+
+      <div class="ms-pf-slider-viewport" id="msPfViewport">
+        <div class="ms-pf-slider-track" id="msPfTrack">
+          
+          <div class="ms-pf-card">
+            <div class="ms-pf-media-container">
+              <video class="ms-pf-video" autoplay loop muted playsinline>
+                <source src="https://www.pexels.com/download/video/18124513/" type="video/mp4">
+              </video>
+              <button class="ms-pf-card-pause" aria-label="Pause background video">
+                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+            </div>
+            <div class="ms-pf-card-content">
+              <h3 class="ms-pf-card-title">Secured from day one</h3>
+              <p class="ms-pf-card-desc">Surface comes protected by default, with built-in security that runs in the background and keeps your device up to date.</p>
+            </div>
+          </div>
+
+          <div class="ms-pf-card">
+            <div class="ms-pf-media-container">
+              <video class="ms-pf-video" autoplay loop muted playsinline>
+                <source src="https://www.pexels.com/download/video/18124513/" type="video/mp4">
+              </video>
+              <button class="ms-pf-card-pause" aria-label="Pause background video">
+                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+            </div>
+            <div class="ms-pf-card-content">
+              <h3 class="ms-pf-card-title">Stay unplugged</h3>
+              <p class="ms-pf-card-desc">Stay untethered through long workdays and movie nights with up to 16 hours on Surface Pro and up to 23 hours on Surface Laptop.<sup>2,3</sup></p>
+            </div>
+          </div>
+
+          <div class="ms-pf-card">
+            <div class="ms-pf-media-container">
+              <video class="ms-pf-video" autoplay loop muted playsinline>
+                <source src="https://www.pexels.com/download/video/18124513/" type="video/mp4">
+              </video>
+              <button class="ms-pf-card-pause" aria-label="Pause background video">
+                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+            </div>
+            <div class="ms-pf-card-content">
+              <h3 class="ms-pf-card-title">Built for speed</h3>
+              <p class="ms-pf-card-desc">Fast Snapdragon processors power intense multitasking, creative workflows, and heavy gaming sessions effortlessly.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="ms-pf-controls">
+        <button class="ms-pf-nav-btn" id="msPfPrev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        
+        <div class="ms-pf-progress-bar">
+          <div class="ms-pf-progress-indicator" id="msPfIndicator"></div>
+        </div>
+
+        <button class="ms-pf-nav-btn" id="msPfNext" aria-label="Next slide">
+          <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </button>
+
+        <button class="ms-pf-global-pause" id="msPfGlobalPause" aria-label="Pause slideshow auto scroll">
+          <svg viewBox="0 0 24 24" id="msPfPauseIcon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: AWARDS (Innovation Hero) -->
+  <section id="awards">
+    <style>
+      .it-hero-wrapper {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -1113,7 +728,7 @@
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        min-height: 800px;
+        min-height: 700px;
         width: 100%;
         background: linear-gradient(to right, rgba(0,0,0,0.8) 20%, rgba(0,0,0,0.1) 100%), 
                     url('thumbnails/pexels-altabena-10142683.jpg');
@@ -1123,271 +738,1064 @@
         padding-left: 10%;
         position: relative;
         overflow: hidden;
-    }
+      }
 
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    .it-hero-content {
+      .it-hero-content {
         max-width: 700px;
         z-index: 2;
-    }
+      }
 
-    .it-hero-headline {
+      .it-hero-headline {
         font-size: 3.5rem;
         line-height: 1.1;
         font-weight: 500;
         margin-bottom: 1rem;
         letter-spacing: -0.03em;
-    }
+      }
 
-    .it-hero-sub-headline {
+      .it-hero-sub-headline {
         font-size: 1.25rem;
         font-weight: 500;
         margin-bottom: 0.5rem;
         color: #f1f1f1;
-    }
+      }
 
-    .it-hero-footer-note {
+      .it-hero-footer-note {
         font-size: 1.2rem;
         font-weight: 400;
         color: #b0b8d1;
         margin-top: 1rem;
-    }
+      }
 
-    /* Responsive Adjustments */
-    @media (max-width: 768px) {
+      @media (max-width: 768px) {
         .it-hero-headline { font-size: 2.5rem; }
-        .it-hero-category { font-size: 1.5rem; }
         .it-hero-wrapper { padding-left: 5%; }
-    }
-</style>
+      }
+    </style>
 
-<section class="it-hero-wrapper">
-    <div class="it-hero-content">
-        
+    <div class="it-hero-wrapper">
+      <div class="it-hero-content">
         <h1 class="it-hero-headline">
-            Innovate your future.<br>
-            Build it when you're right.
+          Innovate your future.<br>
+          Build it when you're right.
         </h1>
-
         <p class="it-hero-sub-headline">Available throughout the US.</p>
-        
         <p class="it-hero-footer-note">
-            Currently only available in the United States.
+          Currently only available in the United States.
         </p>
+      </div>
     </div>
-</section>
+  </section>
 
+  <!-- SECTION 4: LEADERS (Impact Grid) -->
+  <section id="leaders">
+    <style>
+      .impact-grid-wrapper {
+        background-color: #0b0e11;
+        color: #ffffff;
+        font-family: "Circular Std", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        padding: 100px 40px;
+        box-sizing: border-box;
+        width: 100%;
+      }
 
+      .impact-grid-wrapper * {
+        box-sizing: border-box;
+      }
 
+      .impact-grid-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
 
+      .impact-grid-header {
+        margin-bottom: 80px;
+      }
 
+      .impact-grid-title {
+        font-size: 42px;
+        font-weight: 500;
+        line-height: 1.2;
+        margin: 0 0 20px 0;
+        letter-spacing: -0.5px;
+      }
 
+      .impact-grid-subtitle {
+        font-size: 20px;
+        color: #8b94a3;
+        margin: 0;
+        font-weight: 400;
+      }
 
+      .impact-grid-main {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 40px;
+        row-gap: 80px;
+      }
 
+      .impact-grid-item {
+        display: flex;
+        flex-direction: column;
+      }
 
+      .impact-grid-divider {
+        height: 1px;
+        background-color: #2d333a;
+        width: 100%;
+        margin-bottom: 30px;
+      }
 
+      .impact-grid-text {
+        font-size: 18px;
+        line-height: 1.6;
+        color: #8b94a3;
+        margin: 0;
+      }
 
+      .impact-grid-bold {
+        color: #ffffff;
+        font-weight: 500;
+      }
 
+      .impact-grid-muted {
+        color: #5c6570;
+      }
 
+      @media (max-width: 1024px) {
+        .impact-grid-main { grid-template-columns: repeat(2, 1fr); }
+        .impact-grid-title { font-size: 32px; }
+      }
 
+      @media (max-width: 600px) {
+        .impact-grid-main { grid-template-columns: 1fr; row-gap: 50px; }
+        .impact-grid-header { margin-bottom: 50px; }
+        .impact-grid-wrapper { padding: 60px 20px; }
+      }
+    </style>
 
+    <div class="impact-grid-wrapper">
+      <div class="impact-grid-container">
+        <div class="impact-grid-header">
+          <h2 class="impact-grid-title">
+            All-in-one infrastructure to drive<br>
+            your social impact capabilities
+          </h2>
+          <p class="impact-grid-subtitle">
+            Scale your mission-critical reach while we handle the technical overhead
+          </p>
+        </div>
 
+        <div class="impact-grid-main">
+          <div class="impact-grid-item">
+            <div class="impact-grid-divider"></div>
+            <p class="impact-grid-text">
+              <span class="impact-grid-bold">Seamless donation platforms.</span>
+              Integrate secure donation portals. Offer easy giving options with trusted social integration.
+            </p>
+          </div>
 
+          <div class="impact-grid-item">
+            <div class="impact-grid-divider"></div>
+            <p class="impact-grid-text">
+              <span class="impact-grid-bold">Impact data analytics.</span>
+              <span class="impact-grid-muted">Measure and visualize.</span> 
+              Gain insights into program effectiveness and community engagement.
+            </p>
+          </div>
 
+          <div class="impact-grid-item">
+            <div class="impact-grid-divider"></div>
+            <p class="impact-grid-text">
+              <span class="impact-grid-bold">Volunteer engagement tools.</span>
+              <span class="impact-grid-muted">Efficiently manage.</span> 
+              Match skills with needs, track hours, and coordinate social initiatives.
+            </p>
+          </div>
 
+          <div class="impact-grid-item">
+            <div class="impact-grid-divider"></div>
+            <p class="impact-grid-text">
+              <span class="impact-grid-bold">Open-source community.</span>
+              Collaborative development. Foster transparency and share code for peer-reviewed social solutions.
+            </p>
+          </div>
 
+          <div class="impact-grid-item">
+            <div class="impact-grid-divider"></div>
+            <p class="impact-grid-text">
+              <span class="impact-grid-bold">Impact-focused hackathons.</span>
+              Offer coding rewards while your clients' assets are held in secure custody for social good.
+            </p>
+          </div>
 
+          <div class="impact-grid-item">
+            <div class="impact-grid-divider"></div>
+            <p class="impact-grid-text">
+              <span class="impact-grid-bold">Non-profit tech training.</span>
+              Safeguard digital infrastructure with battle-tested storage, trusted for years by NGOs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- SECTION 5: CAREERS -->
+  <section id="careers" style="background-color: #030910; color: #ffffff; padding: 100px 40px; text-align: center;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Join Our Engineering Team</h2>
+    <p style="color: #a0a0a0; max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6;">
+      Explore opportunities in digital engineering, cloud architecture, and industrial AI.
+    </p>
+  </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="impact-grid-wrapper">
-  <div class="impact-grid-container">
     
-    <div class="impact-grid-header">
-      <h2 class="impact-grid-title">
-        All-in-one infrastructure to drive<br>
-        your social impact capabilities
-      </h2>
-      <p class="impact-grid-subtitle">
-        Scale your mission-critical reach while we handle the technical overhead
-      </p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Expert Hero Section</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Reset & Fonts --- */
+        .it-hero-body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9fafb;
+        }
+
+        /* --- Full-Screen Container --- */
+        .it-hero-container {
+            width: 100%;
+            height: 120vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative; /* Needed for absolute positioning of text overlays */
+        }
+
+        /* --- Image/Background Area (The Consultant) --- */
+        .it-hero-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #e0e0e0; /* Match the gray background */
+            background-size: cover;
+            background-position: center 20%; /* Center the person higher in the frame */
+            background-repeat: no-repeat;
+            z-index: 1;
+            /* Using a placeholder image similar to the original */
+            background-image: url('thumbnails/pexels-googledeepmind-17484975.jpg');
+        }
+
+        /* --- Custom Styles for the Placeholder Image to Match the Look --- */
+        .it-hero-image-overlay {
+            /* For the sake of replication, the placeholder needs to simulate the actual image look */
+            background-image: url('thumbnails/pexels-googledeepmind-17484975.jpg');
+            /* Due to placeholder limitations, we rely on the gray background color */
+        }
+        
+        /* Fallback for the image. Use a specific image if available. */
+        /* For a slightly better visual, we can use a mock image of a consultant */
+        .it-hero-image-overlay {
+            background-image: url('thumbnails/pexels-divinetechygirl-1181318.jpg');
+        }
+
+        /* --- Content Overlays --- */
+        .it-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Large Left Headline --- */
+        .it-hero-headline {
+            position: absolute;
+            top: 5%; /* Vertically aligned with the image */
+            left: 5%;
+            font-size: 21px; /* Fluid size for responsiveness */
+            font-weight: 400;
+            line-height: 1;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            max-width: 40%;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            /* Ensure text is clearly visible on the image */
+            mix-blend-mode: overlay;
+        }
+
+        .it-hero-link {
+          text-decoration: none;
+          color: #309afe;
+        }
+
+        .it-hero-link:hover {
+          text-decoration: underline;
+        }
+
+        /* --- Small Right Label --- */
+        .it-hero-label {
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            font-size: 21px;
+            font-weight: 400;
+            color: #f4f4f4; /* Red/Coral color from the image */
+        }
+
+        /* --- Mobile Adjustments --- */
+        @media (max-width: 768px) {
+            .it-hero-headline {
+                font-size: 1.2rem;
+                top: 10%;
+                left: 5%;
+                max-width: 90%;
+            }
+
+            .it-hero-label {
+                top: 2%;
+                right: 5%;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body class="it-hero-body">
+
+    <div class="it-hero-container"  id="careers">
+
+        <!-- Background Image/Overlay -->
+        <div class="it-hero-image-overlay"></div>
+
+        <!-- Text Content -->
+        <div class="it-hero-content">
+
+            <!-- Top Left Headline -->
+            <h1 class="it-hero-headline">
+               Launched in 2025, Croloft leverages 5+ years of expertise to enable secure, strategic digital transformation. Brought to you by Croloft Computing Inc. Learn more <a href="about.html" class="it-hero-link">about us</a>.
+            </h1>
+
+            <!-- Top Right Label -->
+            <div class="it-hero-label">
+                The ROI-First Technology Partner
+            </div>
+
+        </div>
     </div>
 
-    <div class="impact-grid-main">
+</body>
+</html>
+  <!-- JAVASCRIPT ENGINE FOR INTERACTIVITY & SCROLL-SPY -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. SCROLL-SPY NAVIGATION LOGIC
+      const navLinks = document.querySelectorAll(".acc-subnav-link");
+      const sections = document.querySelectorAll("section[id]");
+
+      const onScroll = () => {
+        let scrollPos = window.scrollY + 100;
+
+        sections.forEach(section => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          const id = section.getAttribute("id");
+
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach(link => {
+              link.classList.remove("active");
+              if (link.getAttribute("href") === "#" + id) {
+                link.classList.add("active");
+              }
+            });
+          }
+        });
+      };
+
+      window.addEventListener("scroll", onScroll);
+
+      // 2. HERO SLIDER JS
+      const videoElement = document.getElementById("msHsVideo");
+      const toggleButton = document.getElementById("msHsVideoToggle");
+      const toggleIcon = document.getElementById("msHsToggleIcon");
+      const tabPanels = document.querySelectorAll(".ms-hs-tab-panel");
+
+      if (toggleButton && videoElement) {
+        toggleButton.addEventListener("click", () => {
+          if (videoElement.paused) {
+            videoElement.play().catch(() => {});
+            toggleIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
+          } else {
+            videoElement.pause();
+            toggleIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+          }
+        });
+      }
+
+      tabPanels.forEach(panel => {
+        panel.addEventListener("click", () => {
+          tabPanels.forEach(t => t.classList.remove("ms-hs-active"));
+          panel.classList.add("ms-hs-active");
+          const newVideoSrc = panel.getAttribute("data-video");
+          if (newVideoSrc && videoElement && videoElement.getAttribute("src") !== newVideoSrc) {
+            videoElement.src = newVideoSrc;
+            videoElement.load();
+            videoElement.play().catch(() => {});
+            if (toggleIcon) toggleIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
+          }
+        });
+      });
+
+      // 3. FEATURE SLIDER JS
+      const viewport = document.getElementById("msPfViewport");
+      const track = document.getElementById("msPfTrack");
+      const prevBtn = document.getElementById("msPfPrev");
+      const nextBtn = document.getElementById("msPfNext");
+      const indicator = document.getElementById("msPfIndicator");
+      const globalPauseBtn = document.getElementById("msPfGlobalPause");
+      const pauseIcon = document.getElementById("msPfPauseIcon");
+
+      if (track && viewport) {
+        let cards = Array.from(track.children);
+        let currentIndex = 0;
+        let autoScrollActive = true;
+        let progress = 0;
+        let lastTime = null;
+        const duration = 5000;
+
+        const getScrollPosition = (index) => {
+          if (cards.length === 0) return 0;
+          const cardWidth = cards[0].clientWidth;
+          const computedGap = parseFloat(window.getComputedStyle(track).gap) || 32;
+          return (cardWidth + computedGap) * index;
+        };
+
+        const scrollToCard = (index) => {
+          if (index < 0) index = cards.length - 1;
+          if (index >= cards.length) index = 0;
+          currentIndex = index;
+          viewport.scrollTo({
+            left: getScrollPosition(currentIndex),
+            behavior: "smooth"
+          });
+          progress = 0;
+        };
+
+        const tick = (timestamp) => {
+          if (!lastTime) lastTime = timestamp;
+          const delta = timestamp - lastTime;
+          lastTime = timestamp;
+
+          if (autoScrollActive) {
+            progress += delta;
+            const percentage = Math.min((progress / duration) * 100, 100);
+            if (indicator) indicator.style.width = `${percentage}%`;
+
+            if (progress >= duration) {
+              progress = 0;
+              scrollToCard(currentIndex + 1);
+            }
+          }
+          requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            progress = 0;
+            scrollToCard(currentIndex + 1);
+          });
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener("click", () => {
+            progress = 0;
+            scrollToCard(currentIndex - 1);
+          });
+        }
+
+        if (globalPauseBtn) {
+          globalPauseBtn.addEventListener("click", () => {
+            autoScrollActive = !autoScrollActive;
+            if (autoScrollActive) {
+              if (pauseIcon) pauseIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
+              lastTime = performance.now();
+            } else {
+              if (pauseIcon) pauseIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+            }
+          });
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Footer Component</title>
+  <style>
+    @font-face { 
+      font-family: 'Circular Std'; 
+      src: url('fonts/CircularStd-Book.woff2') format('woff2'); 
+      font-weight: 400; 
+    }
+    @font-face { 
+      font-family: 'Circular Std'; 
+      src: url('fonts/CircularStd-Medium.woff2') format('woff2'); 
+      font-weight: 500; 
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       ANTIGRAVITY FOOTER WEB COMPONENT STYLES
+       ========================================================================== */
+    antigravity-footer {
+      display: block;
+      width: 100%;
+      background-color: #f8f9fa;
+      color: #1a1a1a;
+      position: relative;
+      border-top: 1px solid #eaeaea;
+    }
+
+    .ag-footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 64px 48px 0 48px;
+      position: relative;
+    }
+
+    /* Top Section: Tagline & Navigation Columns */
+    .ag-footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 60px;
+    }
+
+    .ag-footer-headline {
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #111111;
+    }
+
+    .ag-footer-nav {
+      display: flex;
+      gap: 120px;
+      padding-right: 48px;
+    }
+
+    .ag-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ag-footer-col-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #707070;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ag-accordion-icon {
+      display: none;
+      width: 12px;
+      height: 12px;
+      fill: #707070;
+      transition: transform 0.3s ease;
+    }
+
+    .ag-footer-col-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Nested Sub-Accordion Style (Desktop: normal flow, Mobile: accordion) */
+    .ag-footer-subgroup {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 50px;
+    }
+
+    .ag-footer-subgroup-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #707070;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ag-footer-subgroup-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ag-footer-link {
+      color: #111111;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 400;
+      transition: opacity 0.2s ease;
+    }
+
+    .ag-footer-link:hover {
+      opacity: 0.6;
+    }
+
+    /* Top-Right Back to Top Scroll Button */
+    .ag-back-to-top {
+      position: absolute;
+      top: 64px;
+      right: 48px;
+      background: #f2f2f2;
+      border: none;
+      cursor: pointer;
+      padding: 15px;
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .ag-back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    .ag-back-to-top svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* Massive Typography Branding Section */
+    .ag-footer-branding {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0.82;
+      user-select: none;
+      margin-bottom: 24px;
+    }
+
+    .ag-big-logo {
+      font-size: clamp(6rem, 16.5vw, 22rem);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      color: #0f1012;
+      display: block;
+      width: 100%;
+      text-align: justify;
+      margin: 0;
+      transform: scaleY(1.02);
+      padding: 2rem 0;
+    }
+
+    /* Sub-footer Bottom Bar */
+    .ag-footer-bottom {
+      border-top: 1px solid #eeeeee;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ag-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .ag-google-logo {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    .ag-legal-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .ag-legal-link {
+      color: #4a4a4a;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s ease;
+    }
+
+    .ag-legal-link:hover {
+      color: #000000;
+    }
+
+    .ag-social-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ag-social-icon {
+      color: #4a4a4a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+    }
+
+    .ag-social-icon:hover {
+      color: #000000;
+    }
+
+    .ag-social-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .ag-footer-top {
+        flex-direction: column;
+        gap: 40px;
+      }
+      .ag-footer-nav {
+        gap: 60px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ag-footer-container {
+        padding: 40px 24px 0 24px;
+      }
+      .ag-footer-nav {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        padding-right: 0;
+      }
+      .ag-footer-col {
+        border-bottom: 1px solid #eaeaea;
+        padding: 16px 0;
+        gap: 0;
+      }
+      .ag-footer-col-title {
+        cursor: pointer;
+        margin-bottom: 0;
+        font-size: 1rem;
+        user-select: none;
+      }
+      .ag-accordion-icon {
+        display: inline-block;
+      }
+      .ag-footer-col-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+        padding-top: 0;
+        gap: 12px;
+      }
+      .ag-footer-col.active .ag-footer-col-content {
+        max-height: 600px;
+        padding-top: 14px;
+      }
+      .ag-footer-col.active > .ag-footer-col-title .ag-accordion-icon {
+        transform: rotate(180deg);
+      }
+
+      /* Mobile sub-accordion styles for Community */
+      .ag-footer-subgroup {
+        border-top: 1px solid #f2f2f2;
+        padding-top: 12px;
+        margin-top: 12px;
+        gap: 0;
+      }
+      .ag-footer-subgroup-title {
+        cursor: pointer;
+        margin-bottom: 0;
+        user-select: none;
+      }
+      .ag-footer-subgroup-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+        padding-top: 0;
+        gap: 12px;
+      }
+      .ag-footer-subgroup.active .ag-footer-subgroup-content {
+        max-height: 300px;
+        padding-top: 10px;
+      }
+      .ag-footer-subgroup.active .ag-accordion-icon {
+        transform: rotate(180deg);
+      }
+
+      .ag-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 24px;
+      }
+      .ag-bottom-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM ANTIGRAVITY FOOTER WEB COMPONENT -->
+  <antigravity-footer>
+    <div class="ag-footer-container">
       
-      <div class="impact-grid-item">
-        <div class="impact-grid-divider"></div>
-        <p class="impact-grid-text">
-          <span class="impact-grid-bold">Seamless donation platforms.</span>
-          Integrate secure donation portals. Offer easy giving options with trusted social integration.
-        </p>
+      <!-- Top Section -->
+      <div class="ag-footer-top">
+        <h2 class="ag-footer-headline">Experience liftoff</h2>
+
+        <nav class="ag-footer-nav">
+          <!-- News & Media Column -->
+          <div class="ag-footer-col">
+            <span class="ag-footer-col-title">
+              News & Media
+              <svg class="ag-accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+            </span>
+            <div class="ag-footer-col-content">
+              <a href="#" class="ag-footer-link">Company News</a>
+              <a href="#" class="ag-footer-link">Product News</a>
+              <a href="#" class="ag-footer-link">Press</a>
+            </div>
+          </div>
+
+          <!-- Developers Column -->
+          <div class="ag-footer-col">
+            <span class="ag-footer-col-title">
+              Developers
+              <svg class="ag-accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+            </span>
+            <div class="ag-footer-col-content">
+              <a href="#" class="ag-footer-link">Docs</a>
+              <a href="#" class="ag-footer-link">Croloft App</a>
+              <a href="#" class="ag-footer-link">Croloft APIs</a>
+              <a href="#" class="ag-footer-link">Croloft SDKs</a>
+              <a href="#" class="ag-footer-link">Croloft CLIs</a>
+              <a href="#" class="ag-footer-link">Croloft IDE</a>
+              <a href="#" class="ag-footer-link">Croloft Extensions</a>
+              <a href="#" class="ag-footer-link">Croloft Plugins</a>
+              <a href="#" class="ag-footer-link">Croloft Webhooks</a>
+              <a href="#" class="ag-footer-link">Croloft Hosting</a>
+              <a href="#" class="ag-footer-link">Croloft Storage</a>
+              <a href="#" class="ag-footer-link">Python on Croloft</a>
+              <a href="#" class="ag-footer-link">JavaScript on Croloft</a>
+              <a href="#" class="ag-footer-link">Croloft Edge</a>
+            </div>
+          </div>
+
+          <!-- Updates Column (with Community nested underneath) -->
+          <div class="ag-footer-col">
+            <span class="ag-footer-col-title">
+              Updates
+              <svg class="ag-accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+            </span>
+            <div class="ag-footer-col-content">
+              <a href="#" class="ag-footer-link">X</a>
+              <a href="#" class="ag-footer-link">What's Trending?</a>
+              <a href="#" class="ag-footer-link">Facebook</a>
+              <a href="#" class="ag-footer-link">YouTube</a>
+              <a href="#" class="ag-footer-link">Instagram</a>
+
+              <!-- Nested Community Sub-group (acts as accordion on mobile) -->
+              <div class="ag-footer-subgroup">
+                <span class="ag-footer-subgroup-title">
+                  Community
+                  <svg class="ag-accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+                </span>
+                <div class="ag-footer-subgroup-content">
+                  <a href="#" class="ag-footer-link">Discord Server</a>
+                  <a href="#" class="ag-footer-link">Developer Forum</a>
+                  <a href="#" class="ag-footer-link">Open Source</a>
+                  <a href="#" class="ag-footer-link">User Groups</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Discover Column -->
+          <div class="ag-footer-col">
+            <span class="ag-footer-col-title">
+              Discover
+              <svg class="ag-accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+            </span>
+            <div class="ag-footer-col-content">
+              <a href="#" class="ag-footer-link">About Us</a>
+              <a href="#" class="ag-footer-link">Why Croloft?</a>
+              <a href="#" class="ag-footer-link">Roadmap</a>
+              <a href="#" class="ag-footer-link">Careers</a>
+              <a href="#" class="ag-footer-link">Events</a>
+              <a href="#" class="ag-footer-link">Partner with Croloft</a>
+              <a href="#" class="ag-footer-link">Licenses & Registrations</a>
+              <a href="#" class="ag-footer-link">Global Reach</a>
+              <a href="#" class="ag-footer-link">Capital</a>
+              <a href="#" class="ag-footer-link">Security</a>
+              <a href="#" class="ag-footer-link">Verify</a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Back To Top Caret Button -->
+        <button class="ag-back-to-top" id="agBackToTop" aria-label="Scroll to top">
+          <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+        </button>
       </div>
 
-      <div class="impact-grid-item">
-        <div class="impact-grid-divider"></div>
-        <p class="impact-grid-text">
-          <span class="impact-grid-bold">Impact data analytics.</span>
-          <span class="impact-grid-muted">Measure and visualize.</span> 
-          Gain insights into program effectiveness and community engagement.
-        </p>
-      </div>
-
-      <div class="impact-grid-item">
-        <div class="impact-grid-divider"></div>
-        <p class="impact-grid-text">
-          <span class="impact-grid-bold">Volunteer engagement tools.</span>
-          <span class="impact-grid-muted">Efficiently manage.</span> 
-          Match skills with needs, track hours, and coordinate social initiatives.
-        </p>
-      </div>
-
-      <div class="impact-grid-item">
-        <div class="impact-grid-divider"></div>
-        <p class="impact-grid-text">
-          <span class="impact-grid-bold">Open-source community.</span>
-          Collaborative development. Foster transparency and share code for peer-reviewed social solutions.
-        </p>
-      </div>
-
-      <div class="impact-grid-item">
-        <div class="impact-grid-divider"></div>
-        <p class="impact-grid-text">
-          <span class="impact-grid-bold">Impact-focused hackathons.</span>
-          Offer coding rewards while your clients' assets are held in secure custody for social good.
-        </p>
-      </div>
-
-      <div class="impact-grid-item">
-        <div class="impact-grid-divider"></div>
-        <p class="impact-grid-text">
-          <span class="impact-grid-bold">Non-profit tech training.</span>
-          Safeguard digital infrastructure with battle-tested storage, trusted for years by NGOs.
-        </p>
+      <!-- Main Logo Banner -->
+      <div class="ag-footer-branding">
+        <h1 class="ag-big-logo">Croloft</h1>
       </div>
 
     </div>
-  </div>
-</div>
 
-<style>
-  /* Base Wrapper */
-  .impact-grid-wrapper {
-    background-color: #0b0e11; /* Deep black-gray match */
-    color: #ffffff;
-    font-family: "Circular Std", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding: 100px 40px;
-    box-sizing: border-box;
-    width: 100%;
-  }
+    <!-- Sub-footer Bar -->
+    <div class="ag-footer-bottom">
+      <div class="ag-bottom-left">
+        <!-- SVG Google Brand Wordmark -->
+        <svg class="ag-google-logo" viewBox="0 0 74 24">
+          <path fill="#4285F4" d="M9.24 10.87v3.21h7.45c-.29 1.94-2.19 5.67-7.45 5.67-4.49 0-8.16-3.71-8.16-8.28s3.67-8.28 8.16-8.28c2.56 0 4.27 1.09 5.25 2.03l2.54-2.45C15.42 1.34 12.63 0 9.24 0 4.14 0 0 4.14 0 9.24s4.14 9.24 9.24 9.24c5.33 0 8.87-3.75 8.87-9.03 0-.61-.06-1.07-.14-1.57H9.24z"/>
+          <path fill="#EA4335" d="M24.71 6.55c-3.83 0-6.55 2.94-6.55 6.57s2.72 6.57 6.55 6.57c3.83 0 6.55-2.94 6.55-6.57s-2.72-6.57-6.55-6.57zm0 10.6c-2.09 0-3.92-1.72-3.92-4.03 0-2.33 1.83-4.03 3.92-4.03 2.09 0 3.92 1.7 3.92 4.03 0 2.31-1.83 4.03-3.92 4.03z"/>
+          <path fill="#FBBC05" d="M39.11 6.55c-3.83 0-6.55 2.94-6.55 6.57s2.72 6.57 6.55 6.57c3.83 0 6.55-2.94 6.55-6.57s-2.72-6.57-6.55-6.57zm0 10.6c-2.09 0-3.92-1.72-3.92-4.03 0-2.33 1.83-4.03 3.92-4.03 2.09 0 3.92 1.7 3.92 4.03 0 2.31-1.83 4.03-3.92 4.03z"/>
+          <path fill="#4285F4" d="M53.11 6.55c-3.71 0-6.55 2.91-6.55 6.57 0 3.63 2.84 6.57 6.55 6.57 2.15 0 3.59-.87 4.39-1.84v1.51c0 2.53-1.36 3.88-3.53 3.88-1.77 0-2.88-1.27-3.32-2.35l-2.84 1.18c.82 1.97 2.99 4.14 6.16 4.14 3.58 0 6.61-2.11 6.61-6.86V6.92h-2.94v1.27c-.82-1.02-2.28-1.64-4.53-1.64zm.44 10.6c-2.09 0-3.78-1.72-3.78-4.03 0-2.33 1.69-4.03 3.78-4.03 2.06 0 3.75 1.7 3.75 4.03 0 2.31-1.69 4.03-3.75 4.03z"/>
+          <path fill="#34A853" d="M62.13 0h3.21v19.34h-3.21z"/>
+          <path fill="#EA4335" d="M70.93 15.35c-1.57 0-2.66-.72-3.38-2.14l9.16-3.79-.31-.76c-.57-1.54-2.32-4.11-5.83-4.11-3.48 0-6.38 2.76-6.38 6.57 0 3.58 2.87 6.57 6.74 6.57 3.12 0 4.93-1.91 5.68-3.03l-2.6-1.73c-.85 1.25-1.99 2.42-3.08 2.42zm-.22-6.5c1.02 0 1.89.52 2.18 1.27l-6.13 2.54c0-2.5 1.83-3.81 3.95-3.81z"/>
+        </svg>
 
-  .impact-grid-wrapper * {
-    box-sizing: border-box;
-  }
+        <ul class="ag-legal-links">
+          <li><p class="ag-legal-link">&copy; 2026 Croloft</p></li>
+          <li><a href="#" class="ag-legal-link">About Google</a></li>
+          <li><a href="#" class="ag-legal-link">Google Products</a></li>
+          <li><a href="#" class="ag-legal-link">Privacy</a></li>
+          <li><a href="#" class="ag-legal-link">Terms</a></li>
+        </ul>
+      </div>
 
-  .impact-grid-container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+      <!-- Social Media Icons (X, LinkedIn, YouTube) -->
+      <div class="ag-social-links">
+        <a href="#" class="ag-social-icon" aria-label="X (formerly Twitter)">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" class="ag-social-icon" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="#" class="ag-social-icon" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+  </antigravity-footer>
 
-  /* Typography */
-  .impact-grid-header {
-    margin-bottom: 80px;
-  }
+  <!-- JAVASCRIPT FOR BACK-TO-TOP & ACCORDION -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Back to top logic
+      const backToTopBtn = document.getElementById('agBackToTop');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+      }
 
-  .impact-grid-title {
-    font-size: 42px;
-    font-weight: 500;
-    line-height: 1.2;
-    margin: 0 0 20px 0;
-    letter-spacing: -0.5px;
-  }
+      // Main Column Accordion Logic
+      const colTitles = document.querySelectorAll('.ag-footer-col-title');
+      colTitles.forEach(title => {
+        title.addEventListener('click', () => {
+          if (window.innerWidth <= 640) {
+            const col = title.parentElement;
+            const isActive = col.classList.contains('active');
+            
+            document.querySelectorAll('.ag-footer-col').forEach(c => c.classList.remove('active'));
+            
+            if (!isActive) {
+              col.classList.add('active');
+            }
+          }
+        });
+      });
 
-  .impact-grid-subtitle {
-    font-size: 20px;
-    color: #8b94a3; /* Muted gray-blue */
-    margin: 0;
-    font-weight: 400;
-  }
-
-  /* Grid System */
-  .impact-grid-main {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 40px;
-    row-gap: 80px;
-  }
-
-  .impact-grid-item {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .impact-grid-divider {
-    height: 1px;
-    background-color: #2d333a; /* Exact divider color from image */
-    width: 100%;
-    margin-bottom: 30px;
-  }
-
-  .impact-grid-text {
-    font-size: 18px;
-    line-height: 1.6;
-    color: #8b94a3;
-    margin: 0;
-  }
-
-  .impact-grid-bold {
-    color: #ffffff;
-    font-weight: 500;
-  }
-
-  .impact-grid-muted {
-    color: #5c6570; /* Darker muted text for secondary headings */
-  }
-
-  /* Responsive Design */
-  @media (max-width: 1024px) {
-    .impact-grid-main {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .impact-grid-title {
-      font-size: 32px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .impact-grid-main {
-      grid-template-columns: 1fr;
-      row-gap: 50px;
-    }
-    .impact-grid-header {
-      margin-bottom: 50px;
-    }
-    .impact-grid-wrapper {
-      padding: 60px 20px;
-    }
-  }
-</style>
+      // Sub-group Accordion Logic (Community)
+      const subgroupTitles = document.querySelectorAll('.ag-footer-subgroup-title');
+      subgroupTitles.forEach(title => {
+        title.addEventListener('click', (e) => {
+          if (window.innerWidth <= 640) {
+            e.stopPropagation(); // Prevent triggering parent column toggle
+            const subgroup = title.parentElement;
+            subgroup.classList.toggle('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
