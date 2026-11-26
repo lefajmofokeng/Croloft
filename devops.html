@@ -62,6 +62,385 @@
 
 
 
+<style>
+  /* Unique class names to prevent conflicts */
+  .defcon-hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: #06273e; font-family: 'Circular Std', sans-serif;
+  }
+  
+  .defcon-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0.4;
+    background: url('thumbnails/pexels-divinetechygirl-1181318.jpg') center/cover no-repeat;
+  }
+  
+  .defcon-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 50%;
+    padding: 40px 170px;
+    color: #ffffff;
+    text-align: left;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .defcon-hero-content.visible {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  
+  .defcon-hero-headline {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .defcon-hero-subhead {
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    line-height: 1.4;
+    margin-bottom: 30px;
+    color: #e5e5e5;
+    font-weight: 400;
+    max-width: 600px;
+    
+  }
+  
+  .defcon-highlight-text {
+    color: #0091ff;
+    font-weight: 600;
+  }
+  
+  
+  @keyframes defcon-bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+    40% {transform: translateY(-20px) translateX(-50%);}
+    60% {transform: translateY(-10px) translateX(-50%);}
+  }
+  
+  /* Particle effect for premium feel */
+  .defcon-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 992px) {
+    .defcon-hero-content {
+      width: 70%;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .defcon-hero-section {
+      justify-content: center;
+      text-align: center;
+    }
+    
+    .defcon-hero-content {
+      width: 90%;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .defcon-hero-subhead {
+      margin-left: 0;
+      margin-right: auto;
+    }
+  }
+</style>
+
+<div class="defcon-hero-section">
+  <div class="defcon-hero-bg"></div>
+  
+  <div class="defcon-particles" id="defconParticles"></div>
+  
+  <div class="defcon-hero-content">
+    <h1 class="defcon-hero-headline">
+      Elevating Digital <span class="defcon-highlight-text">Experiences</span>
+    </h1>
+    
+    <p class="defcon-hero-subhead">
+      We craft premium digital solutions that transform businesses and captivate audiences. Our innovative approach combines cutting-edge technology with elegant design.
+    </p>
+  </div>
+  
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Animate content on load
+    const heroContent = document.querySelector('.defcon-hero-content');
+    setTimeout(() => {
+      heroContent.classList.add('visible');
+    }, 300);
+    
+    // Initialize particle effect if needed
+    initParticles();
+    
+    // Intersection observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    
+    observer.observe(heroContent);
+  });
+  
+  function initParticles() {
+    // This is a placeholder for a particle effect library
+    // In production, you might use tsParticles.js or similar
+    console.log('Particle effect would initialize here');
+    
+    // For a real implementation, you would add:
+    // tsParticles.load("defconParticles", { /* config */ });
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="nft-corp-wrapper">
+  <div class="nft-corp-container">
+    <div class="nft-corp-image-panel">
+      <img src="thumbnails/pexels-divinetechygirl-1181318.jpg" alt="Web3 Team Collaboration" class="nft-corp-image">
+    </div>
+
+    <div class="nft-corp-text-panel">
+      <h2 class="nft-corp-heading">Development Operations Supercharged</h2>
+      <p class="nft-corp-subheading">Together, we create access to the blockchain and build decentralized products for everyone. Want to be a Web3 builder? Find your team.</p>
+      
+      <a href="#" class="nft-corp-action-card">
+       Croloft Technology Alliance Program
+      </a>
+      <a href="#" class="nft-corp-action-card">
+        Development Kit
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* Base reset restricted to this component to prevent leaks */
+  .nft-corp-wrapper {
+    font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, sans-serif;
+    box-sizing: border-box;
+    padding: 90px 20px;
+    display: flex;
+    justify-content: center;
+    background-color: #ffffff; /* Page background to match the image cutout */
+  }
+
+  .nft-corp-wrapper *,
+  .nft-corp-wrapper *::before,
+  .nft-corp-wrapper *::after {
+    box-sizing: inherit;
+  }
+
+  /* Main Container */
+  .nft-corp-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 1200px;
+    background-color: #e5e5e5;
+    border-radius: 15px;
+    position: relative;
+    /* Ensure the FAB mask works properly */
+    z-index: 1; 
+  }
+
+  /* Image Panel */
+  .nft-corp-image-panel {
+    flex: 0 0 50%; /* Takes up roughly half */
+    position: relative; 
+  }
+
+  .nft-corp-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 15px; /* Slightly smaller than container to fit inside border perfectly */
+    border-bottom-left-radius: 15px;
+  }
+
+  /* Text Panel */
+  .nft-corp-text-panel {
+    flex: 1;
+    padding: 80px 60px 100px 60px; /* Generous padding matching the design */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .nft-corp-heading {
+    font-size: 40px;
+    font-weight: 500;
+    color: #202124;
+    margin: 0 0 20px 0;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .nft-corp-subheading {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #5f6368;
+    margin: 0 0 40px 0;
+    max-width: 95%;
+  }
+
+  /* Blue Action Card inside the panel */
+  .nft-corp-action-card {
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+    border-bottom: 2px solid #000000;
+    text-decoration: none;
+    color: #000000;
+   
+    width: fit-content; 
+    margin-bottom: 0.8rem;
+  }
+
+  /* --- Imprinted Neon Rainbow Shadow Animation --- */
+  @keyframes awslm-vibrant-rainbow {
+    0% { box-shadow: 0 8px 30px rgb(236, 72, 154), 0 0 15px rgb(138, 92, 246); }
+    33% { box-shadow: 0 8px 30px rgb(59, 131, 246), 0 0 15px rgb(6, 181, 212); }
+    66% { box-shadow: 0 8px 30px rgb(245, 159, 11), 0 0 15px rgb(236, 72, 154); }
+    100% { box-shadow: 0 8px 30px rgb(236, 72, 154), 0 0 15px rgba(138, 92, 246, 0.933); }
+  }
+
+  .nft-corp-container {
+    animation: awslm-vibrant-rainbow 3s linear infinite;
+  }
+
+  .nft-corp-action-card:hover {
+    background-color: #e4eaf1;
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 900px) {
+    .nft-corp-container {
+      flex-direction: column;
+    }
+    
+    .nft-corp-image-panel {
+      height: 350px; /* Fixed height for mobile image */
+    }
+
+    .nft-corp-image {
+      border-top-left-radius: 23px;
+      border-top-right-radius: 23px;
+      border-bottom-left-radius: 0;
+    }
+
+    .nft-corp-text-panel {
+      padding: 40px 30px 80px 30px;
+    }
+
+    .nft-corp-heading {
+      font-size: 40px;
+    }
+
+  }
+
+  @media (max-width: 500px) {
+    .nft-corp-action-card {
+      padding: 20px;
+    }
+    .nft-corp-text-panel {
+      padding: 30px 20px 70px 20px;
+    }
+
+    .nft-corp-heading {
+      font-size: 1.7rem;
+    }
+
+    .nft-corp-action-card {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -709,7 +1088,9 @@
   .cst-car-wrapper-container {
     width: 100%;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0;
+
+    /* Alternatively use padding: 0 2rem;*/
   }
 
   /* Centered Section Title */
@@ -729,7 +1110,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 1px;
     background-color: #f1f5f9;
   }
 
@@ -781,9 +1162,9 @@
   }
 
   .cst-car-title {
-    font-size: 1.4rem;
-    font-weight: 500;
-    line-height: 1.2;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
     letter-spacing: -0.02em;
     color: #0f172a;
     margin: 0 0 1rem 0;

@@ -509,7 +509,7 @@
   /* Section Heading pulled tightly into the card deck flow */
   .lfm-showcase-root .lfm-showcase-main-title {
     font-size: 3.2rem;
-    font-weight: 300;
+    font-weight: 400;
     color: #ffffff;
     letter-spacing: -0.01em;
     line-height: 1.15;
@@ -1026,437 +1026,145 @@
 
 
 
-
+    
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strategic Excellence Component</title>
-    
+    <title>IT Expert Hero Section</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* --- Reset & Base Styles --- */
-        * {
-            box-sizing: border-box;
+        /* --- General Reset & Fonts --- */
+        .it-hero-body {
+            font-family: 'Inter', sans-serif;
             margin: 0;
-            padding: 0;  font-family: 'Google Sans', sans-serif;
+            padding: 0;
+            background-color: #f9fafb;
         }
 
-        #body-sv {
-            font-family: 'Google Sans', sans-serif;
-            background-color: #ffffff;
-            color: #111;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-            display: flex;
-            justify-content: center;
-            padding: 60px 20px;
-        }
-
-        /* --- Main Container --- */
-        .se-container {
+        /* --- Full-Screen Container --- */
+        .it-hero-container {
             width: 100%;
-            max-width: 1200px;
-            margin: 0 auto; padding: 150px 20px;
-        }
-
-        /* --- Header Section --- */
-        .se-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 60px;
-        }
-
-        .se-title-wrapper {
-            font-size: 56px;
-            line-height: 1.1;
-            color: #000;
-        }
-
-        .se-title-sans {
-            font-weight: 500; /* Medium weight Inter */
-        }
-
-        .se-title-serif {
-            font-family: 'Circular Std', serif;
-            font-weight: 500;
-            margin-left: 8px;
-        }
-
-        /* --- Contact Button --- */
-        .se-btn {
-            background-color: #0084e3; /* Vibrant blue/purple from image */
-            color: #fff;
-            padding: 4px 4px 4px 28px;
-            border-radius: 100px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 16px;
-            font-size: 16px;
-            font-weight: 400;
-            transition: background-color 0.2s ease;
-        }
-
-        .se-btn:hover {
-            background-color: #0084e3;
-        }
-
-        .se-btn-icon-circle {
-            width: 36px;
-            height: 36px;
-            background-color: #fff;
-            border-radius: 50%;
+            height: 120vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #0084e3;
-        }
-
-        /* --- Main Content Grid --- */
-        .se-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: flex-start;
-        }
-
-        /* --- Left Side: Accordion --- */
-        .se-accordion {
-            display: flex;
-            flex-direction: column;
-            border-top: 1px solid #e5e5e5;
-        }
-
-        .se-acc-item {
-            border-bottom: 1px solid #e5e5e5;
             overflow: hidden;
+            position: relative; /* Needed for absolute positioning of text overlays */
         }
 
-        .se-acc-header {
-            padding: 32px 0;
-            display: flex;
-            align-items: baseline;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .se-acc-header:hover {
-            opacity: 0.7;
-        }
-
-        .se-acc-number {
-            font-size: 20px;
-            font-weight: 500;
-            margin-right: 24px;
-            font-feature-settings: "tnum";
-            color: #000;
-        }
-
-        .se-acc-title {
-            font-size: 26px;
-            font-weight: 500;
-            color: #000;
-            letter-spacing: -0.5px;
-        }
-
-        /* Content Area */
-        .se-acc-content {
-            height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-        }
-
-        .se-acc-item.active .se-acc-content {
-            height: auto;
-            opacity: 1;
-            padding-bottom: 32px;
-        }
-
-        .se-acc-description {
-            padding-left: 60px; /* Align with title (number width + margin) */
-            max-width: 480px;
-        }
-
-        .se-text {
-            color: #666;
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
-
-        .se-list {
-            list-style: none;
-        }
-
-        .se-list-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 12px;
-            font-size: 16px;
-            font-weight: 400;
-            color: #111;
-        }
-
-        .se-checkmark {
-            margin-right: 12px;
-            width: 20px;
-            height: 20px;
-        }
-
-        /* --- Right Side: Image --- */
-        .se-image-wrapper {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #f0f0f0;
-            height: 600px; /* Fixed height to match layout */
-        }
-
-        .se-image {
+        /* --- Image/Background Area (The Consultant) --- */
+        .it-hero-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            display: block;
+            background-color: #e0e0e0; /* Match the gray background */
+            background-size: cover;
+            background-position: center 20%; /* Center the person higher in the frame */
+            background-repeat: no-repeat;
+            z-index: 1;
+            /* Using a placeholder image similar to the original */
+            background-image: url('thumbnails/pexels-googledeepmind-17484975.jpg');
         }
 
-        /* --- Responsive Design --- */
-        @media (max-width: 1024px) {
-            .se-title-wrapper {
-                font-size: 42px;
-            }
-            
-            .se-grid {
-                gap: 40px;
-            }
+        /* --- Custom Styles for the Placeholder Image to Match the Look --- */
+        .it-hero-image-overlay {
+            /* For the sake of replication, the placeholder needs to simulate the actual image look */
+            background-image: url('thumbnails/pexels-googledeepmind-17484975.jpg');
+            /* Due to placeholder limitations, we rely on the gray background color */
+        }
+        
+        /* Fallback for the image. Use a specific image if available. */
+        /* For a slightly better visual, we can use a mock image of a consultant */
+        .it-hero-image-overlay {
+            background-image: url('thumbnails/pexels-divinetechygirl-1181318.jpg');
         }
 
-        @media (max-width: 900px) {
-            .se-grid {
-                grid-template-columns: 1fr;
+        /* --- Content Overlays --- */
+        .it-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Large Left Headline --- */
+        .it-hero-headline {
+            position: absolute;
+            top: 5%; /* Vertically aligned with the image */
+            left: 5%;
+            font-size: 21px; /* Fluid size for responsiveness */
+            font-weight: 400;
+            line-height: 1;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            max-width: 40%;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            /* Ensure text is clearly visible on the image */
+            mix-blend-mode: overlay;
+        }
+
+        .it-hero-link {
+          text-decoration: none;
+          color: #309afe;
+        }
+
+        .it-hero-link:hover {
+          text-decoration: underline;
+        }
+
+        /* --- Small Right Label --- */
+        .it-hero-label {
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            font-size: 21px;
+            font-weight: 400;
+            color: #f4f4f4; /* Red/Coral color from the image */
+        }
+
+        /* --- Mobile Adjustments --- */
+        @media (max-width: 768px) {
+            .it-hero-headline {
+                font-size: 1.2rem;
+                top: 10%;
+                left: 5%;
+                max-width: 90%;
             }
 
-            .se-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 24px;
-            }
-
-            .se-image-wrapper {
-                height: 400px;
-                order: -1; /* Move image to top on mobile if desired, or keep at bottom */
+            .it-hero-label {
+                top: 2%;
+                right: 5%;
+                font-size: 1.1rem;
             }
         }
     </style>
 </head>
-<body-sv>
+<body class="it-hero-body">
 
-    <section class="se-container">
-        <!-- Header -->
-        <header class="se-header">
-            <h1 class="se-title-wrapper">
-                <span class="se-title-sans">Strategic</span>
-                <span class="se-title-serif">Excellence</span>
+    <div class="it-hero-container"  id="careers">
+
+        <!-- Background Image/Overlay -->
+        <div class="it-hero-image-overlay"></div>
+
+        <!-- Text Content -->
+        <div class="it-hero-content">
+
+            <!-- Top Left Headline -->
+            <h1 class="it-hero-headline">
+               Launched in 2025, Croloft leverages 5+ years of expertise to enable secure, strategic digital transformation. Brought to you by Croloft Computing Inc. Learn more <a href="about.html" class="it-hero-link">about us</a>.
             </h1>
-            
-            <a href="#" class="se-btn">
-                Contact Us
-                <span class="se-btn-icon-circle">
-                    <!-- Arrow Up Right Icon -->
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                </span>
-            </a>
-        </header>
 
-        <!-- Content Grid -->
-        <div class="se-grid">
-            
-            <!-- Left: Accordion -->
-            <div class="se-accordion">
-                
-                <!-- Item 1 (Active by default) -->
-                <div class="se-acc-item active">
-                    <div class="se-acc-header" onclick="toggleAccordion(this)">
-                        <span class="se-acc-number">[01]</span>
-                        <h3 class="se-acc-title">Strategy Consulting</h3>
-                    </div>
-                    <div class="se-acc-content">
-                        <div class="se-acc-description">
-                            <p class="se-text">
-                                Guiding individuals and businesses with smart financial planning, investment advice, and long-term wealth strategies.
-                            </p>
-                            <ul class="se-list">
-                                <li class="se-list-item">
-                                    <!-- Checkmark Icon -->
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Personalized Financial Planning
-                                </li>
-                                <li class="se-list-item">
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Investment & Portfolio Guidance
-                                </li>
-                                <li class="se-list-item">
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Risk Management & Wealth Protection
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 2 -->
-                <div class="se-acc-item">
-                    <div class="se-acc-header" onclick="toggleAccordion(this)">
-                        <span class="se-acc-number">[02]</span>
-                        <h3 class="se-acc-title">Market Insights and Analysis</h3>
-                    </div>
-                    <div class="se-acc-content">
-                        <div class="se-acc-description">
-                            <p class="se-text">
-                                Deep dive analysis into market trends to position your business ahead of the curve.
-                            </p>
-                            <ul class="se-list">
-                                <li class="se-list-item">
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Competitor Analysis
-                                </li>
-                                <li class="se-list-item">
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Trend Forecasting
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="se-acc-item">
-                    <div class="se-acc-header" onclick="toggleAccordion(this)">
-                        <span class="se-acc-number">[03]</span>
-                        <h3 class="se-acc-title">Wealth & Finance Advisory</h3>
-                    </div>
-                    <div class="se-acc-content">
-                        <div class="se-acc-description">
-                            <p class="se-text">
-                                Expert advice on managing assets and optimizing financial growth for long-term stability.
-                            </p>
-                            <ul class="se-list">
-                                <li class="se-list-item">
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Asset Allocation
-                                </li>
-                                <li class="se-list-item">
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Tax Optimization
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 4 -->
-                <div class="se-acc-item">
-                    <div class="se-acc-header" onclick="toggleAccordion(this)">
-                        <span class="se-acc-number">[04]</span>
-                        <h3 class="se-acc-title">Digital Transformation</h3>
-                    </div>
-                    <div class="se-acc-content">
-                        <div class="se-acc-description">
-                            <p class="se-text">
-                                Leveraging modern technology to streamline operations and enhance digital presence.
-                            </p>
-                            <ul class="se-list">
-                                <li class="se-list-item">
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Process Automation
-                                </li>
-                                <li class="se-list-item">
-                                    <svg class="se-checkmark" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    Digital Strategy Implementation
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Right: Image -->
-            <div class="se-image-wrapper">
-                <!-- Sourced a professional "man in suit with tablet" image to match context -->
-                <img src="https://images.pexels.com/photos/17485820/pexels-photo-17485820.png" alt="Strategic Consultant" class="se-image">
+            <!-- Top Right Label -->
+            <div class="it-hero-label">
+                The ROI-First Technology Partner
             </div>
 
         </div>
-    </section>
-
-    <script>
-        function toggleAccordion(headerElement) {
-            const item = headerElement.parentElement;
-            const content = item.querySelector('.se-acc-content');
-            const allItems = document.querySelectorAll('.se-acc-item');
-
-            // If this item is already active, close it
-            if (item.classList.contains('active')) {
-                // Optional: Allow collapsing all items. 
-                // To force one always open, comment out the line below.
-                // item.classList.remove('active');
-                // content.style.height = '0';
-                return; // Do nothing if clicking already active one (standard accordion behavior often keeps one open)
-            }
-
-            // Close all other items
-            allItems.forEach(otherItem => {
-                if (otherItem !== item) {
-                    otherItem.classList.remove('active');
-                    const otherContent = otherItem.querySelector('.se-acc-content');
-                    if(otherContent) otherContent.style.height = '0';
-                }
-            });
-
-            // Open clicked item
-            item.classList.add('active');
-            
-            // Set height to scrollHeight to animate to full height
-            content.style.height = content.scrollHeight + 'px';
-        }
-
-        // Initialize: Set height for the default active item
-        document.addEventListener('DOMContentLoaded', () => {
-            const activeItem = document.querySelector('.se-acc-item.active');
-            if (activeItem) {
-                const content = activeItem.querySelector('.se-acc-content');
-                content.style.height = content.scrollHeight + 'px';
-            }
-        });
-    </script>
-</body-sv>
-</html>
-
-
+    </div>
 
 
 

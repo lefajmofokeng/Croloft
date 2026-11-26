@@ -35,12 +35,22 @@
         { label: 'Learn',                     href: 'learn.html' },
         { label: 'Research',                  href: 'research.html' },
         { label: 'For SMEs',                  href: 'proof.html' },
+        { label: 'Technology',                  href: 'tech-stack.html' },
+        { label: 'Get Started',                  href: 'get-started.html' },
+        { label: 'Research',                  href: 'research.html' },
+        { label: 'Developer Support',                  href: 'developer-support.html' },
+        { label: 'Technical Support',                  href: 'technical-support.html' },
+        { label: 'Billing Support',                  href: 'billing-support.html' },
+        { label: 'Sales form',                  href: 'coding.html' },
+        { label: 'Blueprint',                  href: 'blueprint.html' },
+
       ]
     },
     {
       heading: 'Discover',
       links: [
         { label: 'About Us',                  href: 'about.html' },
+        { label: 'Croloft',                   href: 'croloft.html' },
         { label: 'Why Croloft?',              href: 'why-croloft.html' },
         { label: 'Roadmap',                   href: 'roadmap.html' },
         { label: 'Innovations',               href: 'innovations.html' },
@@ -463,7 +473,7 @@
     <section class="bottom-bar">
       <div class="brand-block">
         <div class="logo-placeholder">
-          <img src="thumbnails/mock.png" alt="Cronos IT"/>
+          <img src="thumbnails/mock3.png" alt="Cronos IT"/>
         </div>
         <p class="brand-tagline">
           Croloft is a leader in enterprise technology solutions and digital transformation.

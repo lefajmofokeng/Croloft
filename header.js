@@ -101,7 +101,7 @@ class CronosHeader extends HTMLElement {
                 ]},
             ]},
             { label: 'Solutions', i18nKey: 'nav-solutions', href: 'page.html', megamenu: [
-                { heading: 'Software Development', tagline: 'Custom apps & platforms', icon: 'thumbnails/04 (2).png', mobileBtn: 'Learn more', mobileBtnHref: 'index.html', links: [
+                { heading: 'Software Development', tagline: 'Custom apps & platforms', icon: 'thumbnails/05.png', mobileBtn: 'Learn more', mobileBtnHref: 'index.html', links: [
                     { label: 'Artificial Intelligence & Automation',         href: 'ai.html' },
                     { label: 'Web & App Development',                 href: 'web-applications.html' },
                     { label: 'Blockchain',                      href: 'blockchain-and-web3.html' },
@@ -109,8 +109,8 @@ class CronosHeader extends HTMLElement {
                     { label: 'Data Science',                       href: 'data-science.html' },
                     { label: 'DevOps',                       href: 'devops.html' },
                 ]},
-                { heading: 'IT Services & Infrastructure', tagline: 'Reliable systems & support', icon: 'thumbnails/04 (2).png', mobileBtn: 'Learn more', mobileBtnHref: 'index.html', links: [
-                    { label: 'Managed IT Services',   href: 'managed-it-services.html' },
+                { heading: 'IT Services & Infrastructure', tagline: 'Reliable systems & support', icon: 'thumbnails/05.png', mobileBtn: 'Learn more', mobileBtnHref: 'index.html', links: [
+                    { label: 'Managed IT Infrastructure & Support',   href: 'managed-it-services.html' },
                     { label: 'IT Consulting',                    href: 'it-consulting.html' },
                     { label: 'Networking',                    href: 'networking.html' },
                     { label: 'Cybersecurity',                    href: 'cybersecurity.html' },
@@ -125,7 +125,7 @@ class CronosHeader extends HTMLElement {
                     { label: 'Content Management',  href: 'content-management.html' },              
                 ]}
             ]},
-            { label: 'Web Apps', i18nKey: 'nav-web-apps', specialMegamenu: 'web-apps' },
+            // { label: 'Web Apps', i18nKey: 'nav-web-apps', specialMegamenu: 'web-apps' },
             { label: 'Discover', i18nKey: 'nav-discover', megamenu: [
                 { heading: 'Croloft', links: [
                     { label: 'About Us',                href: 'about.html' },
@@ -573,10 +573,10 @@ class CronosHeader extends HTMLElement {
 
         .cronos-qr-dropdown-trigger {
             position: relative; margin-left: 10px; width: 40px; height: 40px;
-            border-radius: 50%; background-color: transparent; display: flex;
+            border-radius: 50%; background-color: transparent; display: none;
             align-items: center; justify-content: center; cursor: pointer;
             transition: background-color 0.2s; color: var(--cronos-color-text-light);
-            border: 2px solid rgb(35, 43, 57)
+            border: 2px solid rgb(35, 43, 57);
         }
         .cronos-qr-dropdown-trigger:hover { background-color: #2b294a; }
         .cronos-qr-dropdown-trigger svg { width: 25px; height: 25px; }
@@ -1065,7 +1065,7 @@ class CronosHeader extends HTMLElement {
                                 <p class="cronos-profile-desc" data-i18n="profile-desc">${this._getMsg('profile-desc', 'Your profile helps improve your interactions with select Cronos experiences.')}</p>
                                 <div class="cronos-profile-actions">
                                     <a href="login.html" class="cronos-profile-btn-login" data-i18n="btn-login">${this._getMsg('btn-login', 'Log in')}</a>
-                                    <a href="register.html" class="cronos-profile-btn-create" data-i18n="profile-create">${this._getMsg('profile-create', 'Create account')}</a>
+                                    <a href="register.html" class="cronos-profile-btn-create" data-i18n="profile-create">${this._getMsg('profile-create', 'Sign Up')}</a>
                                 </div>
                             </div>
 

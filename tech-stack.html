@@ -1,10 +1,37 @@
 <!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    
+    <title>Cronos</title>
+
+    <!-- WEB TAB ICON -->
+    <link rel="icon" type="image/png" href="thumbnails/top-1.png">
+
+    <style>
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:800; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:900; font-style:normal; font-display:swap; }
+    </style>
+</head>
+
+
+
+
+
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Affiliate</title>
-    <!-- WEB TAB ICON -->
-    <link rel="icon" type="image/png" href="thumbnails/top-1.png">
+    <title>My Website</title>
+    
     <script src="header.js" defer></script>
     <script src="footer.js" defer></script> 
 </head>
@@ -33,6 +60,184 @@
 
 
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croloft - Link Everything</title>
+
+    <style>
+        :root {
+            --inter: 'Circular Std', sans-serif;
+            --brand-blue: #0047FF;
+            --brand-yellow: #0c79ff;
+            
+            /* --- PRECISION VARIABLES --- */
+            /* We use a larger height to ensure letters like 'g' don't get cut off */
+            --item-height: 100px; 
+            /* This ensures the visual baseline of "LINK" matches the scrolling words */
+            --baseline-offset: 0; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--inter);
+            background-color: var(--brand-blue);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #050710 0%, #020913 100%);
+        }
+
+        .hero-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px; /* Space between LINK and the words */
+        }
+
+        .static-link {
+            font-size: 80px;
+            font-weight: 400;
+            letter-spacing: -2px;
+            
+            /* Geometry enforcement for alignment */
+            height: var(--item-height);
+            line-height: var(--item-height);
+            display: flex;
+            align-items: center;
+            padding-bottom: var(--baseline-offset); /* Slight lift to match optical baseline */
+        }
+
+        .window {
+            /* We show exactly 3 items: top (faded), center (active), bottom (faded) */
+            height: calc(var(--item-height) * 5); 
+            overflow: hidden;
+            display: block;
+            position: relative;
+            
+            /* Gradient mask for the fade effect */
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 30%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 65%, transparent 100%);
+        }
+
+        .track {
+            display: flex;
+            flex-direction: column;
+            /* 15s total for 5 steps = 3s per word */
+            animation: slideItems 10s cubic-bezier(0.85, 0, 0.15, 1) infinite;
+        }
+
+        .word {
+            height: var(--item-height);
+            font-size: 80px;
+            font-weight: 400;
+            letter-spacing: -2px;
+            display: flex;
+            align-items: center; /* Vertically centers text in the box */
+            padding-bottom: var(--baseline-offset);
+            
+            /* Default State: Faded Blue-ish White */
+            color: rgba(255, 255, 255, 0.3);
+            
+            /* Smooth transition for the color snap */
+            transition: color 0.3s ease-out;
+            white-space: nowrap;
+        }
+
+        /* The class Javascript will add */
+        .word.active-word {
+            color: var(--brand-yellow) !important;
+            text-shadow: 0 0 30px rgba(0, 136, 255, 0.3); /* Subtle glow */
+        }
+
+        /* --- ANIMATION LOGIC --- */
+        /* Moves the strip up one unit at a time */
+        @keyframes slideItems {
+            0%, 16%   { transform: translateY(calc(var(--item-height) * -1)); } /* Item 1 Center */
+            20%, 36%  { transform: translateY(calc(var(--item-height) * -2)); } /* Item 2 Center */
+            40%, 56%  { transform: translateY(calc(var(--item-height) * -3)); } /* Item 3 Center */
+            60%, 76%  { transform: translateY(calc(var(--item-height) * -4)); } /* Item 4 Center */
+            80%, 96%  { transform: translateY(calc(var(--item-height) * -5)); } /* Item 5 Center */
+            100%      { transform: translateY(calc(var(--item-height) * -6)); } /* Reset Loop */
+        }
+        
+        /* The loop reset logic requires cloning the first items to the end.
+           0% starts at index 1 because index 0 is a buffer for the top fade. 
+        */
+
+        @media (max-width: 768px) {
+            .static-link, .word { font-size: 40px; }
+            .hero-wrap { flex-direction: column; gap: 0; }
+            .window { height: calc(var(--item-height) * 3); }
+            :root { --item-height: 60px; }
+            .header { padding: 0 20px; }
+            .nav-links, .search-container { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-wrap">
+            <div class="static-link">LINK</div>
+
+            <div class="window" id="scrollWindow">
+                <div class="track">
+                    <div class="word">Blockchains</div>
+                    
+                    <div class="word">Everything</div>
+                    <div class="word">Stocks</div>
+                    <div class="word">Treasuries</div>
+                    <div class="word">Banks</div>
+                    <div class="word">Blockchains</div>
+
+                    <div class="word">Everything</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer configuration
+            // This creates a "trigger line" exactly in the middle of the window
+            const observerOptions = {
+                root: document.querySelector('#scrollWindow'),
+                rootMargin: "-50% 0px -50% 0px", // Slices off top 50% and bottom 50% so only the exact center pixel triggers
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // When it hits the center line, make it yellow
+                        entry.target.classList.add('active-word');
+                    } else {
+                        // When it leaves the center line, make it grey
+                        entry.target.classList.remove('active-word');
+                    }
+                });
+            }, observerOptions);
+
+            // Start observing all words
+            document.querySelectorAll('.word').forEach(word => {
+                observer.observe(word);
+            });
+        });
+    </script>
+
+</body>
+</html>
 
 
 

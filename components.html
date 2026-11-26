@@ -15794,3 +15794,1532 @@ document.addEventListener("DOMContentLoaded", function() {
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Us – IT Firm</title>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/circular-std');
+
+        /* ── Namespace: it-firm-v6 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        .it-firm-v6-wrapper {
+            --bg-page:   #080d1b;
+            --font-main: 'Circular Std', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            background-color: var(--bg-page);
+            padding: 200px 0 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: var(--font-main);
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .it-firm-v6-headline {
+            font-size: clamp(28px, 4.5vw, 52px);
+            font-weight: 400;
+            margin-bottom: 80px;
+            text-align: center;
+            letter-spacing: -0.5px;
+            padding: 0 20px;
+        }
+
+        .it-firm-v6-cta {
+            background: #ffffff;
+            color: #000000;
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-weight: 400;
+            text-decoration: none;
+            margin-bottom: 70px;
+            font-size: 16px;
+            font-family: var(--font-main);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+        }
+        .it-firm-v6-cta:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 24px rgba(255,255,255,0.18);
+        }
+
+        /* ── Stage: clips the cards ── */
+        .it-firm-v6-stage {
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 20px;
+            position: relative;
+            /* enough height to contain the tallest card + scale */
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Track: holds all 5 cards in a row ── */
+        .it-firm-v6-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Cards ── */
+        .it-firm-v6-card {
+            position: absolute;
+            width: 300px;
+            height: 340px;
+            border-radius: 24px;
+            padding: 30px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            /* transition: all properties smoothly */
+            transition:
+                transform 0.85s cubic-bezier(0.76, 0, 0.24, 1),
+                opacity   0.85s cubic-bezier(0.76, 0, 0.24, 1),
+                filter    0.85s cubic-bezier(0.76, 0, 0.24, 1),
+                z-index   0s linear 0s;
+            will-change: transform, opacity, filter;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* gradient: light grey-blue on top → deep black at bottom */
+        .it-firm-v6-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(
+                170deg,
+                #8a93a4 0%,
+                #3e4351 38%,
+                #060e1d 68%,
+                #020712 100%
+            );
+            z-index: 0;
+        }
+
+        /* sheen overlay */
+        .it-firm-v6-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 55%);
+            z-index: 1;
+        }
+
+        .it-firm-v6-card > * { position: relative; z-index: 2; }
+
+        /* thin border */
+        .it-firm-v6-card-border {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.10);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* ── Position states ── */
+
+        /* far-left: hidden off screen */
+        .it-firm-v6-card[data-pos="-2"] {
+            transform: translateX(-580px) scale(0.78);
+            opacity: 0;
+            filter: blur(4px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* left */
+        .it-firm-v6-card[data-pos="-1"] {
+            transform: translateX(-310px) scale(0.88);
+            opacity: 0.55;
+            filter: blur(1.5px);
+            z-index: 1;
+        }
+
+        /* center (active) */
+        .it-firm-v6-card[data-pos="0"] {
+            transform: translateX(0) scale(1.10);
+            opacity: 1;
+            filter: blur(0px);
+            z-index: 3;
+        }
+
+        /* right */
+        .it-firm-v6-card[data-pos="1"] {
+            transform: translateX(310px) scale(0.88);
+            opacity: 0.55;
+            filter: blur(1.5px);
+            z-index: 1;
+        }
+
+        /* far-right: hidden off screen */
+        .it-firm-v6-card[data-pos="2"] {
+            transform: translateX(580px) scale(0.78);
+            opacity: 0;
+            filter: blur(4px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── Card internals ── */
+        .it-firm-v6-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .it-firm-v6-desc {
+            font-size: 18px;
+            line-height: 1.4;
+            font-weight: 400;
+            color: rgba(255,255,255,0.88);
+        }
+
+        .it-firm-v6-tc {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            display: block;
+            margin-top: 6px;
+        }
+
+        .it-firm-v6-big-num {
+            font-size: clamp(72px, 10vw, 110px);
+            font-weight: 300;
+            line-height: 0.9;
+            letter-spacing: -0.1em;
+            color: #ffffff;
+            display: block;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            /* gradient fade on the number */
+            background: linear-gradient(180deg, #ffffff 40%, rgba(11, 11, 11, 0.745) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; font-family: 'Inter', sans-serif;
+        }
+
+        /* ── Progress dots ── */
+        .it-firm-v6-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 44px;
+            align-items: center;
+        }
+
+        .it-firm-v6-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            transition: background 0.4s ease, transform 0.4s ease;
+        }
+
+        .it-firm-v6-dot.active {
+            background: #ffffff;
+            transform: scale(1.4);
+        }
+
+        /* ── Progress bar ── */
+        .it-firm-v6-progress-wrap {
+            width: 220px;
+            height: 2px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 99px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .it-firm-v6-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: rgba(255,255,255,0.7);
+            border-radius: 99px;
+            transition: width 0.1s linear;
+        }
+
+        /* ── Nav arrows ── */
+        .it-firm-v6-nav {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px; 
+        }
+
+        .it-firm-v6-arrow {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+        }
+        .it-firm-v6-arrow:hover {
+            transform: scale(1.08);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 700px) {
+            .it-firm-v6-stage { height: 360px; }
+
+            .it-firm-v6-card { width: 260px; height: 300px; }
+
+            .it-firm-v6-card[data-pos="-1"] { transform: translateX(-220px) scale(0.82); }
+            .it-firm-v6-card[data-pos="1"]  { transform: translateX(220px)  scale(0.82); }
+            .it-firm-v6-card[data-pos="-2"] { transform: translateX(-440px) scale(0.7); }
+            .it-firm-v6-card[data-pos="2"]  { transform: translateX(440px)  scale(0.7); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="it-firm-v6-wrapper">
+    <h2 class="it-firm-v6-headline">So, why Croloft?</h2>
+    <a href="#" class="it-firm-v6-cta">Pick your project &amp; get started</a>
+
+    <div class="it-firm-v6-stage">
+        <div class="it-firm-v6-track" id="itTrack">
+
+            <!-- Card 0 -->
+            <div class="it-firm-v6-card" data-index="0">
+                <div>
+                    <span class="it-firm-v6-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="#ffffff"><path fill="#ffffff" d="M16 19v-4.808h3V19h-3Zm-5.5 0V5h3v14h-3ZM5 19V9.808h3V19H5Z"/></svg>
+                    </span>
+                    <p class="it-firm-v6-desc">Optimize systems and boost ROI with proven IT strategy.</p>
+                    <span class="it-firm-v6-tc">T&amp;Cs apply</span>
+                </div>
+                <div>
+                    <span class="it-firm-v6-big-num" data-target="19" data-suffix="%">0%</span>
+                </div>
+                <div class="it-firm-v6-card-border"></div>
+            </div>
+
+            <!-- Card 1 -->
+            <div class="it-firm-v6-card" data-index="1">
+                <div>
+                    <span class="it-firm-v6-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="#ffffff"><path fill="#ffffff" d="m9.154 20.885l1-6.885h-4.25l7.48-10.788h.462L12.866 11h5l-8.25 9.885h-.462Z"/></svg>
+                    </span>
+                    <p class="it-firm-v6-desc">Flawless execution with near-zero latency on premium tiers.</p>
+                </div>
+                <div>
+                    <span class="it-firm-v6-big-num" data-target="0" data-suffix="%">0%</span>
+                </div>
+                <div class="it-firm-v6-card-border"></div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="it-firm-v6-card" data-index="2">
+                <div>
+                    <span class="it-firm-v6-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="#ffffff" d="M7.361 16.596q-.857.721-1.793.646t-1.612-.64t-.913-1.482q-.235-.916.336-1.866l1.952-3.235q-.606-.453-.969-1.152Q4 8.17 4 7.347q0-1.4.973-2.374Q5.946 4 7.346 4t2.373.973t.973 2.373T9.72 9.72t-2.373.973q-.302 0-.584-.044t-.54-.152L4.24 13.785q-.352.585-.214 1.148t.56.914t1.006.4q.584.046 1.125-.4l9.942-8.448q.838-.721 1.758-.653q.919.068 1.615.634q.696.565.948 1.481t-.338 1.886L18.669 14q.606.454.969 1.142T20 16.654q0 1.4-.983 2.373q-.982.973-2.383.973q-1.38 0-2.353-.983t-.973-2.363t.973-2.363t2.353-.983q.302 0 .592.054t.547.161l1.989-3.307q.351-.585.222-1.148t-.55-.914q-.42-.352-1.005-.409t-1.125.409z"/></svg>
+                    </span>
+                    <p class="it-firm-v6-desc">Millions of digital assets managed daily across our platform.</p>
+                </div>
+                <div>
+                    <span class="it-firm-v6-big-num" data-target="60" data-suffix="M">0M</span>
+                </div>
+                <div class="it-firm-v6-card-border"></div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="it-firm-v6-card" data-index="3">
+                <div>
+                    <span class="it-firm-v6-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="#ffffff" d="m12 21.77l-6.354-4.766q-.298-.217-.472-.566Q5 16.09 5 15.712V4.615q0-.69.463-1.152Q5.925 3 6.615 3h10.77q.69 0 1.152.463q.463.462.463 1.152v11.097q0 .378-.174.726q-.174.349-.472.566L12 21.769Zm-1.05-7.462l4.958-4.958l-.708-.72l-4.25 4.25l-2.138-2.138l-.72.708l2.858 2.858Z"/></svg>
+                    </span>
+                    <p class="it-firm-v6-desc">Enterprise-grade security protecting your infrastructure 24/7.</p>
+                </div>
+                <div>
+                    <span class="it-firm-v6-big-num" data-target="99" data-suffix="%">0%</span>
+                </div>
+                <div class="it-firm-v6-card-border"></div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="it-firm-v6-card" data-index="4">
+                <div>
+                    <span class="it-firm-v6-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="#ffffff" d="M16.749 2h4.554l.1.014l.099.028l.06.026c.08.034.153.085.219.15l.04.044l.044.057l.054.09l.039.09l.019.064l.014.064l.009.095v4.532a.75.75 0 0 1-1.493.102l-.007-.102V4.559l-6.44 6.44a.75.75 0 0 1-.976.073L13 11L9.97 8.09l-5.69 5.689a.75.75 0 0 1-1.133-.977l.073-.084l6.22-6.22a.75.75 0 0 1 .976-.072l.084.072l3.03 2.91L19.438 3.5h-2.69a.75.75 0 0 1-.742-.648l-.007-.102a.75.75 0 0 1 .648-.743L16.75 2ZM3.75 17a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5a.75.75 0 0 1 .75-.75Zm5.75-3.25a.75.75 0 0 0-1.5 0v7.5a.75.75 0 0 0 1.5 0v-7.5ZM13.75 15a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0v-5.5a.75.75 0 0 1 .75-.75Zm5.75-4.25a.75.75 0 0 0-1.5 0v10.5a.75.75 0 0 0 1.5 0v-10.5Z"/></svg>
+                    </span>
+                    <p class="it-firm-v6-desc">Projects deployed faster with our agile delivery framework.</p>
+                    <span class="it-firm-v6-tc">Average across all sectors</span>
+                </div>
+                <div>
+                    <span class="it-firm-v6-big-num" data-target="3" data-suffix="x">0x</span>
+                </div>
+                <div class="it-firm-v6-card-border"></div>
+            </div>
+
+        </div><!-- /track -->
+    </div><!-- /stage -->
+
+    <!-- dots -->
+    <div class="it-firm-v6-dots" id="itDots">
+        <div class="it-firm-v6-dot"></div>
+        <div class="it-firm-v6-dot"></div>
+        <div class="it-firm-v6-dot"></div>
+        <div class="it-firm-v6-dot"></div>
+        <div class="it-firm-v6-dot"></div>
+    </div>
+
+    <!-- progress bar -->
+    <div class="it-firm-v6-progress-wrap">
+        <div class="it-firm-v6-progress-bar" id="itProgressBar"></div>
+    </div>
+
+    <!-- arrows -->
+    <div class="it-firm-v6-nav">
+        <button class="it-firm-v6-arrow" id="itPrev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" class="lfm-hero-icon"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>
+        </button>
+        <button class="it-firm-v6-arrow" id="itNext" aria-label="Next">
+           <svg viewBox="0 0 24 24" class="lfm-hero-icon"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg>
+        </button>
+    </div>
+</div>
+<!-- /wrapper -->
+
+<script>
+(function () {
+    const TOTAL      = 5;
+    const INTERVAL   = 6000;   // ms each card stays centred
+    const ANIM_DUR   = 1800;   // count-up duration ms
+
+    const cards   = Array.from(document.querySelectorAll('.it-firm-v6-card'));
+    const dots    = Array.from(document.querySelectorAll('.it-firm-v6-dot'));
+    const bar     = document.getElementById('itProgressBar');
+    const btnPrev = document.getElementById('itPrev');
+    const btnNext = document.getElementById('itNext');
+
+    let current        = 0;
+    let autoTimer      = null;
+    let progressTimer  = null;
+    let animated       = new Set();   // tracks which cards have had count-up already
+
+    /* ── position helper ── */
+    // pos is relative: -2 | -1 | 0 | 1 | 2
+    function posFor(cardIndex) {
+        let diff = cardIndex - current;
+        // wrap around
+        if (diff > 2)  diff -= TOTAL;
+        if (diff < -2) diff += TOTAL;
+        return diff;
+    }
+
+    /* ── render positions ── */
+    function render() {
+        cards.forEach((card, i) => {
+            const pos = posFor(i);
+            // clamp to ±2 for the attribute (handles any extra cards if ever extended)
+            const clampedPos = Math.max(-2, Math.min(2, pos));
+            card.setAttribute('data-pos', clampedPos);
+        });
+
+        dots.forEach((d, i) => {
+            d.classList.toggle('active', i === current);
+        });
+
+        // trigger count-up for the newly centred card
+        if (!animated.has(current)) {
+            animated.add(current);
+            countUp(cards[current]);
+        }
+    }
+
+    /* ── count-up ── */
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function countUp(card) {
+        const el     = card.querySelector('.it-firm-v6-big-num');
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+
+        if (target === 0) { el.textContent = '0' + suffix; return; }
+
+        const start = performance.now();
+        (function step(now) {
+            const t   = Math.min((now - start) / ANIM_DUR, 1);
+            const val = Math.floor(easeOut(t) * target);
+            el.textContent = val + suffix;
+            if (t < 1) requestAnimationFrame(step);
+            else el.textContent = target + suffix;
+        })(start);
+    }
+
+    /* ── progress bar ── */
+    function startProgress() {
+        clearInterval(progressTimer);
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        // force reflow
+        void bar.offsetWidth;
+        bar.style.transition = `width ${INTERVAL}ms linear`;
+        bar.style.width = '100%';
+    }
+
+    /* ── advance ── */
+    function goTo(index) {
+        current = ((index % TOTAL) + TOTAL) % TOTAL;
+        render();
+        startProgress();
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    /* ── auto-play ── */
+    function startAuto() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(next, INTERVAL);
+    }
+
+    function resetAuto() {
+        startAuto();
+        startProgress();
+    }
+
+    /* ── click on side cards ── */
+    cards.forEach((card, i) => {
+        card.addEventListener('click', () => {
+            const pos = posFor(i);
+            if (pos === -1) { prev(); resetAuto(); }
+            if (pos ===  1) { next(); resetAuto(); }
+        });
+    });
+
+    /* ── arrow buttons ── */
+    btnPrev.addEventListener('click', () => { prev(); resetAuto(); });
+    btnNext.addEventListener('click', () => { next(); resetAuto(); });
+
+    /* ── keyboard ── */
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft')  { prev(); resetAuto(); }
+        if (e.key === 'ArrowRight') { next(); resetAuto(); }
+    });
+
+    /* ── init ── */
+    render();
+    startAuto();
+    startProgress();
+
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Premium Showcase Section -->
+<section class="defcon-premium-showcase">
+  
+  <!-- New Header Section -->
+  <div class="defcon-header-container-hd">
+    <h2 class="defcon-main-heading">Build, Deploy, <br> Scale.</h2>
+    
+    
+    <!-- Feature List Section -->
+    <div class="defcon-feature-list-hd">
+      <ul class="defcon-feature-items-hd">
+        <li class="defcon-feature-item-hd">
+          <div class="defcon-feature-icon-hd">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6L9 17L4 12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Over <span class="defcon-highlight">120+ clients</span> supported nationwide</span>
+        </li>
+
+        <li class="defcon-feature-item-hd">
+          <div class="defcon-feature-icon-hd">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6L9 17L4 12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Providing <span class="defcon-highlight">24/7 monitoring</span> and real-time alerts</span>
+        </li>
+
+        <li class="defcon-feature-item-hd">
+          <div class="defcon-feature-icon-hd"></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6L9 17L4 12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span style="text-align: left;">Achieving <span class="defcon-highlight">zero security breaches</span> in managed environments</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  <!-- New Crypto CTA Button -->
+  <button class="defcon-crypto-cta">
+    <span class="defcon-crypto-text">Discover the Blueprint</span>
+    <span class="defcon-crypto-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </button>
+
+</section>
+
+<style>
+
+/* Base Styles */
+.defcon-premium-showcase {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient( rgba(6, 39, 62, 0.648), rgba(6, 39, 62, 0.297)), url('thumbnails/pexels-divinetechygirl-1181318.jpg') no-repeat center center/cover;
+  box-sizing: border-box;
+}
+
+.defcon-header-container-hd {
+  align-items: center;
+  justify-content: center;
+  max-width: fit-content;
+  text-align: center; 
+  margin-top: 8rem;
+  animation: defconFadeInUp 1s ease-out forwards;
+}
+
+.defcon-header-container-hd h2 {
+  font-size: 80px;
+  font-weight: 400;
+  line-height: 1; 
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: white;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.defcon-subheading {
+  font-size: 1.2rem;
+  color: #b8c2d8;
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+/* Feature List Styles */
+.defcon-feature-list-hd {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 30px auto;
+  z-index: 2;
+  align-items: center;
+  justify-items: center;
+  padding-top: 2rem;
+}
+
+.defcon-feature-items-hd {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.defcon-feature-item-hd {
+  display: flex;
+  vertical-align: middle;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1.19rem;
+  color: #d1d0d1;
+  line-height: 1;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.defcon-feature-icon-hd {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  background: rgb(0, 145, 255);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.defcon-feature-item-hd span {
+    font-weight: 400;
+    font-size: 1.4rem;
+}
+
+.defcon-highlight {
+  color: #0091ff;
+  font-weight: 500;
+  background: #0091ff;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.defcon-crypto-cta {
+  display: inline-flex;
+  align-items: center;
+  background: #d8d8d8;
+  color: #06273e;
+  border: none;
+  padding: 5px;
+  padding-left: 24px;
+  padding-right: 5px;
+  font-size: 1.1rem;
+  font-weight: 400;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 4rem;
+  margin-top: 1rem;
+}
+
+.defcon-crypto-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 145, 255, 0.4);
+}
+
+.defcon-crypto-cta:active {
+  transform: translateY(1px);
+}
+
+.defcon-crypto-text {
+  margin-right: 15px;
+}
+
+.defcon-crypto-icon {
+  width: 35px;
+  height: 35px;
+  background: #0056b3;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.defcon-crypto-cta:hover .defcon-crypto-icon {
+  background: #0066ff;
+  transform: translateX(3px);
+}
+
+.defcon-showcase-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  z-index: 2;
+    margin-bottom: 5rem;
+}
+
+  @media (max-width: 768px) {
+    .defcon-live-stats-container {
+      flex-direction: column;
+      gap: 28px;
+      padding: 24px 10px;
+    }
+    .defcon-live-stat {
+      min-width: 0;
+    }
+    .defcon-live-stat-number {
+      font-size: 2rem;
+    }
+  }
+
+/* Responsive Adjustments */
+@media (min-width: 768px) {
+  .defcon-showcase-container {
+    flex-direction: row;
+    gap: 60px;
+  }
+
+  /* .defcon-video-container { flex: 1; } -- removed */
+  
+  .defcon-content-area {
+    flex: 1;
+  }
+  
+  .defcon-showcase-heading {
+    font-size: 2rem;
+  }
+  
+  .defcon-main-heading {
+    font-size: 3rem;
+  }
+  
+  .defcon-subheading {
+    font-size: 1.4rem;
+  }
+
+  .defcon-feature-item {
+    font-size: 1rem;
+    gap: 15px;
+  }
+
+  .defcon-feature-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .defcon-premium-showcase {
+    padding: 40px 5%;
+  }
+
+  .defcon-header-container-hd h2 {
+    font-size: 3rem;
+    width: fit-content;
+  }
+
+  .defcon-feature-item-hd span {
+    text-align: left;
+    font-size: 1.2rem;
+  }
+  
+  .defcon-showcase-heading {
+    font-size: 1.8rem;
+  }
+  
+  .defcon-showcase-description {
+    font-size: 1rem;
+  }
+  
+  .defcon-cta-button {
+    padding: 12px 24px;
+  }
+  
+  .defcon-glass-morphism {
+    padding: 20px;
+  }
+  
+  .defcon-main-heading {
+    font-size: 2rem;
+  }
+  
+  .defcon-subheading {
+    font-size: 1rem;
+  }
+  
+  .defcon-crypto-cta {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+
+  .defcon-feature-item {
+    font-size: 1rem;
+    gap: 10px;
+  }
+
+  .defcon-feature-icon {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Footer Component</title>
+  <style>
+    @font-face { 
+      font-family: 'Circular Std'; 
+      src: url('fonts/CircularStd-Book.woff2') format('woff2'); 
+      font-weight: 400; 
+    }
+    @font-face { 
+      font-family: 'Circular Std'; 
+      src: url('fonts/CircularStd-Medium.woff2') format('woff2'); 
+      font-weight: 500; 
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       ANTIGRAVITY FOOTER WEB COMPONENT STYLES
+       ========================================================================== */
+    antigravity-footer {
+      display: block;
+      width: 100%;
+      background-color: #f8f9fa;
+      color: #1a1a1a;
+      position: relative;
+      border-top: 1px solid #eaeaea;
+    }
+
+    .ag-footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 64px 48px 0 48px;
+      position: relative;
+    }
+
+    /* Top Section: Tagline & Navigation Columns */
+    .ag-footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 60px;
+    }
+
+    .ag-footer-headline {
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #111111;
+    }
+
+    .ag-footer-nav {
+      display: flex;
+      gap: 120px;
+      padding-right: 48px;
+    }
+
+    .ag-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ag-footer-col-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #707070;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ag-accordion-icon {
+      display: none;
+      width: 12px;
+      height: 12px;
+      fill: #707070;
+      transition: transform 0.3s ease;
+    }
+
+    .ag-footer-col-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Nested Sub-Accordion Style (Desktop: normal flow, Mobile: accordion) */
+    .ag-footer-subgroup {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 50px;
+    }
+
+    .ag-footer-subgroup-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #707070;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ag-footer-subgroup-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ag-footer-link {
+      color: #111111;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 400;
+      transition: opacity 0.2s ease;
+    }
+
+    .ag-footer-link:hover {
+      opacity: 0.6;
+    }
+
+    /* Top-Right Back to Top Scroll Button */
+    .ag-back-to-top {
+      position: absolute;
+      top: 64px;
+      right: 48px;
+      background: #f2f2f2;
+      border: none;
+      cursor: pointer;
+      padding: 15px;
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .ag-back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    .ag-back-to-top svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* Massive Typography Branding Section */
+    .ag-footer-branding {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0.82;
+      user-select: none;
+      margin-bottom: 24px;
+    }
+
+    .ag-big-logo {
+      font-size: clamp(6rem, 16.5vw, 22rem);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      color: #0f1012;
+      display: block;
+      width: 100%;
+      text-align: justify;
+      margin: 0;
+      transform: scaleY(1.02);
+      padding: 2rem 0;
+    }
+
+    /* Sub-footer Bottom Bar */
+    .ag-footer-bottom {
+      border-top: 1px solid #d6d6d6;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ag-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .ag-google-logo {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    .ag-legal-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .ag-legal-link {
+      color: #4a4a4a;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s ease;
+    }
+
+    .ag-legal-link:hover {
+      color: #000000;
+    }
+
+    .ag-social-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ag-social-icon {
+      color: #4a4a4a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+    }
+
+    .ag-social-icon:hover {
+      color: #000000;
+    }
+
+    .ag-social-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .ag-footer-top {
+        flex-direction: column;
+        gap: 40px;
+      }
+      .ag-footer-nav {
+        gap: 60px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ag-footer-container {
+        padding: 40px 24px 0 24px;
+      }
+      .ag-footer-nav {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        padding-right: 0;
+      }
+      .ag-footer-col {
+        border-bottom: 1px solid #eaeaea;
+        padding: 16px 0;
+        gap: 0;
+      }
+      .ag-footer-col-title {
+        cursor: pointer;
+        margin-bottom: 0;
+        font-size: 1rem;
+        user-select: none;
+      }
+      .ag-accordion-icon {
+        display: inline-block;
+      }
+      .ag-footer-col-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+        padding-top: 0;
+        gap: 12px;
+      }
+      .ag-footer-col.active .ag-footer-col-content {
+        max-height: 600px;
+        padding-top: 14px;
+      }
+      .ag-footer-col.active > .ag-footer-col-title .ag-accordion-icon {
+        transform: rotate(45deg);
+      }
+
+      /* Mobile sub-accordion styles for Community */
+      .ag-footer-subgroup {
+        border-top: 1px solid #f2f2f2;
+        padding-top: 12px;
+        margin-top: 12px;
+        gap: 0;
+      }
+      .ag-footer-subgroup-title {
+        cursor: pointer;
+        margin-bottom: 0;
+        user-select: none;
+      }
+      .ag-footer-subgroup-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+        padding-top: 0;
+        gap: 12px;
+      }
+      .ag-footer-subgroup.active .ag-footer-subgroup-content {
+        max-height: 300px;
+        padding-top: 10px;
+      }
+      .ag-footer-subgroup.active .ag-accordion-icon {
+        transform: rotate(180deg);
+      }
+
+      .ag-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 24px;
+      }
+      .ag-bottom-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <antigravity-footer>
+    <div class="ag-footer-container">
+      
+      <!-- Top Section -->
+      <div class="ag-footer-top">
+        <h2 class="ag-footer-headline">Experience liftoff</h2>
+
+        <nav class="ag-footer-nav">
+          <!-- News & Media Column -->
+          <div class="ag-footer-col">
+            <span class="ag-footer-col-title">
+              News & Media
+              <span class="ag-accordion-icon">+</span>
+            </span>
+            <div class="ag-footer-col-content">
+              <a href="#" class="ag-footer-link">Company News</a>
+              <a href="#" class="ag-footer-link">Product News</a>
+              <a href="#" class="ag-footer-link">Press</a>
+            </div>
+          </div>
+
+          <!-- Developers Column -->
+          <div class="ag-footer-col">
+            <span class="ag-footer-col-title">
+              Developers
+              <span class="ag-accordion-icon">+</span>
+            </span>
+            <div class="ag-footer-col-content">
+              <a href="#" class="ag-footer-link">Docs</a>
+              <a href="#" class="ag-footer-link">Croloft App</a>
+              <a href="#" class="ag-footer-link">Croloft APIs</a>
+              <a href="#" class="ag-footer-link">Croloft SDKs</a>
+              <a href="#" class="ag-footer-link">Croloft CLIs</a>
+              <a href="#" class="ag-footer-link">Croloft IDE</a>
+              <a href="#" class="ag-footer-link">Croloft Extensions</a>
+              <a href="#" class="ag-footer-link">Croloft Plugins</a>
+              <a href="#" class="ag-footer-link">Croloft Webhooks</a>
+              <a href="#" class="ag-footer-link">Croloft Hosting</a>
+              <a href="#" class="ag-footer-link">Croloft Storage</a>
+              <a href="#" class="ag-footer-link">Python on Croloft</a>
+              <a href="#" class="ag-footer-link">JavaScript on Croloft</a>
+              <a href="#" class="ag-footer-link">Croloft Edge</a>
+            </div>
+          </div>
+
+          <!-- Updates Column (with Community nested underneath) -->
+          <div class="ag-footer-col">
+            <span class="ag-footer-col-title">
+              Updates
+              <span class="ag-accordion-icon">+</span>
+            </span>
+            <div class="ag-footer-col-content">
+              <a href="#" class="ag-footer-link">X</a>
+              <a href="#" class="ag-footer-link">What's Trending?</a>
+              <a href="#" class="ag-footer-link">Facebook</a>
+              <a href="#" class="ag-footer-link">YouTube</a>
+              <a href="#" class="ag-footer-link">Instagram</a>
+
+              <!-- Nested Community Sub-group (acts as accordion on mobile) -->
+              <div class="ag-footer-subgroup">
+                <span class="ag-footer-subgroup-title">
+                  Community
+                  <span class="ag-accordion-icon">+</span>
+                </span>
+                <div class="ag-footer-subgroup-content">
+                  <a href="#" class="ag-footer-link">Discord Server</a>
+                  <a href="#" class="ag-footer-link">Developer Forum</a>
+                  <a href="#" class="ag-footer-link">Open Source</a>
+                  <a href="#" class="ag-footer-link">User Groups</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Discover Column -->
+          <div class="ag-footer-col">
+            <span class="ag-footer-col-title">
+              Discover
+              <span class="ag-accordion-icon">+</span>
+            </span>
+            <div class="ag-footer-col-content">
+              <a href="#" class="ag-footer-link">About Us</a>
+              <a href="#" class="ag-footer-link">Why Croloft?</a>
+              <a href="#" class="ag-footer-link">Roadmap</a>
+              <a href="#" class="ag-footer-link">Careers</a>
+              <a href="#" class="ag-footer-link">Events</a>
+              <a href="#" class="ag-footer-link">Partner with Croloft</a>
+              <a href="#" class="ag-footer-link">Licenses & Registrations</a>
+              <a href="#" class="ag-footer-link">Global Reach</a>
+              <a href="#" class="ag-footer-link">Capital</a>
+              <a href="#" class="ag-footer-link">Security</a>
+              <a href="#" class="ag-footer-link">Verify</a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Back To Top Caret Button -->
+        <button class="ag-back-to-top" id="agBackToTop" aria-label="Scroll to top">
+          <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+        </button>
+      </div>
+
+      <!-- Main Logo Banner
+      <div class="ag-footer-branding">
+        <h1 class="ag-big-logo">Automic</h1>
+      </div>
+      -->
+    </div>
+
+    <!-- Sub-footer Bar -->
+    <div class="ag-footer-bottom">
+      <div class="ag-bottom-left">
+        <!-- SVG Google Brand Wordmark -->
+        <img class="ag-google-logo" src="thumbnails/top-2.png" style="height: 35px;">
+
+        <ul class="ag-legal-links">
+          <li><p class="ag-legal-link">&copy; 2026 Croloft</p></li>
+          <li><a href="#" class="ag-legal-link">About Google</a></li>
+          <li><a href="#" class="ag-legal-link">Google Products</a></li>
+          <li><a href="#" class="ag-legal-link">Privacy</a></li>
+          <li><a href="#" class="ag-legal-link">Terms</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media Icons (X, LinkedIn, YouTube) -->
+      <div class="ag-social-links">
+        <a href="#" class="ag-social-icon" aria-label="X (formerly Twitter)">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" class="ag-social-icon" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="#" class="ag-social-icon" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+  </antigravity-footer>
+
+  <!-- JAVASCRIPT FOR BACK-TO-TOP & ACCORDION -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Back to top logic
+      const backToTopBtn = document.getElementById('agBackToTop');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+      }
+
+      // Main Column Accordion Logic
+      const colTitles = document.querySelectorAll('.ag-footer-col-title');
+      colTitles.forEach(title => {
+        title.addEventListener('click', () => {
+          if (window.innerWidth <= 640) {
+            const col = title.parentElement;
+            const isActive = col.classList.contains('active');
+            
+            document.querySelectorAll('.ag-footer-col').forEach(c => c.classList.remove('active'));
+            
+            if (!isActive) {
+              col.classList.add('active');
+            }
+          }
+        });
+      });
+
+      // Sub-group Accordion Logic (Community)
+      const subgroupTitles = document.querySelectorAll('.ag-footer-subgroup-title');
+      subgroupTitles.forEach(title => {
+        title.addEventListener('click', (e) => {
+          if (window.innerWidth <= 640) {
+            e.stopPropagation(); // Prevent triggering parent column toggle
+            const subgroup = title.parentElement;
+            subgroup.classList.toggle('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
