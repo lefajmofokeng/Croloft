@@ -551,8 +551,7 @@ class CronosHeader extends HTMLElement {
         
         .cronos-dots-dropdown-container {
             position: absolute; top: calc(100% + 13px); right: 0; width: 240px;
-            background-color: #0d1527; border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            background-color: #0d1527; 
             border-radius: 15px; padding: 12px; visibility: hidden; opacity: 0;
             transform: translateY(-10px); transition: visibility 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
             z-index: 1150;
@@ -651,14 +650,14 @@ class CronosHeader extends HTMLElement {
             background-color: #62b8fa32;
             color: #95d1ff;
             border: none;
-            padding: 6px 12px;
+            padding: 7px 17px;
             border-radius: 50px;
             font-weight: 400;
-            font-size: 13.5px;
+            font-size: 15px;
             text-decoration: none;
             font-family: inherit;
             white-space: nowrap;
-            cursor: pointer;
+            cursor: pointer; margin-right: -10px;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
         .cronos-mobile-top-login-btn:hover {
@@ -693,11 +692,11 @@ class CronosHeader extends HTMLElement {
         }
         
         .cronos-mobile-header-search-icon-trigger {
-            background: transparent; border: none; padding: 4px; margin: 0;
+            background: transparent; border: none; padding: 7px; margin: 0;
             color: var(--cronos-color-text-light); display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
+            cursor: pointer;  border: 2px solid rgb(35, 43, 57); border-radius: 50px;
         }
-        .cronos-mobile-header-search-icon-trigger svg { width: 21px; height: 21px; color: #fff; }
+        .cronos-mobile-header-search-icon-trigger svg { width: 18px; height: 18px; color: #afb4d1; }
 
         .cronos-mobile-toggle {
             background: none; border: none; width: 24px; height: 24px;
