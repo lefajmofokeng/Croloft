@@ -845,10 +845,10 @@ class CronosHeader extends HTMLElement {
                 max-height: 80vh;
                 overflow-y: auto;
                 background-color: #0d1527;
-                border: 1px solid rgba(255, 255, 255, 0.08);
+                border: none;
                 border-radius: 25px;
                 padding: 14px 16px 16px 16px;
-                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+               
                 z-index: 2500;
                 visibility: hidden;
                 pointer-events: none;
@@ -865,7 +865,7 @@ class CronosHeader extends HTMLElement {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: 2px 4px 12px 6px;
+                padding: 2px 4px 12px 12px;
                 margin-bottom: 6px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             }
