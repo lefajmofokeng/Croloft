@@ -1004,9 +1004,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1042,35 +1039,40 @@ document.addEventListener("DOMContentLoaded", function() {
                 return [
                     {
                         category: 'Enterprise AI',
-                        brandText: 'CROLOFT',
+                        logoSrc: 'thumbnails/mock3.png',
+                        logoAlt: 'Croloft logo',
                         title: 'Croloft is the end-to-end platform for enterprises to build AI agents',
                         href: '#story-croloft',
                         image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85'
                     },
                     {
                         category: 'Higher Education',
-                        brandText: 'MALUTI TVET',
+                        logoSrc: '',
+                        logoAlt: 'Maluti TVET logo',
                         title: 'Modernizing academic portals and campus operations across eight campuses',
                         href: '#story-maluti',
                         image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85'
                     },
                     {
                         category: 'Logistics & Mobility',
-                        brandText: 'DOORDASH',
+                        logoSrc: '',
+                        logoAlt: 'DoorDash logo',
                         title: 'DoorDash optimizes physical AI on AWS to deliver your local orders',
                         href: '#story-doordash',
                         image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=85'
                     },
                     {
                         category: 'Fintech & Data',
-                        brandText: 'CRONOS PAY',
+                        logoSrc: '',
+                        logoAlt: 'Cronos Pay logo',
                         title: 'Real-time payment routing and live settlement telemetry at high scale',
                         href: '#story-cronos-pay',
                         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85'
                     },
                     {
                         category: 'Cloud Architecture',
-                        brandText: 'INFRA LABS',
+                        logoSrc: '',
+                        logoAlt: 'Infra Labs logo',
                         title: 'Zero-downtime multi-region deployments built for mission-critical teams',
                         href: '#story-infra-labs',
                         image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85'
@@ -1235,7 +1237,14 @@ document.addEventListener("DOMContentLoaded", function() {
                                 <span class="cronos-sr-tag">${story.category}</span>
 
                                 <div class="cronos-sr-overlay">
-                                    <div class="cronos-sr-brand">${story.brandText}</div>
+                                    <div class="cronos-sr-logo">
+                                        <img
+                                            class="cronos-sr-logo-img"
+                                            src="${story.logoSrc}"
+                                            alt="${story.logoAlt}"
+                                            loading="lazy"
+                                        >
+                                    </div>
                                     <h3 class="cronos-sr-story-title">${story.title}</h3>
 
                                     <span class="cronos-sr-cta" aria-label="View the story">
@@ -1315,7 +1324,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         max-width: 860px;
                         font-size: clamp(1.85rem, 3.4vw, 2.7rem);
                         font-weight: 500;
-                        line-height: 1;
+                        line-height: 1.16;
                         letter-spacing: -0.025em;
                         color: #ffffff;
                     }
@@ -1418,13 +1427,17 @@ document.addEventListener("DOMContentLoaded", function() {
                         text-align: left;
                     }
 
-                    .cronos-sr-brand {
-                        margin-bottom: 14px;
-                        font-size: 1.2rem;
-                        font-weight: 700;
-                        letter-spacing: 0.14em;
-                        text-transform: uppercase;
-                        color: #ffffff;
+                    .cronos-sr-logo {
+                        display: inline-flex;
+                        align-items: center;
+                        margin-bottom: 16px;
+                    }
+
+                    .cronos-sr-logo-img {
+                        display: block;
+                        height: 28px;
+                        width: auto;
+                        object-fit: contain;
                     }
 
                     .cronos-sr-story-title {
@@ -1527,9 +1540,9 @@ document.addEventListener("DOMContentLoaded", function() {
                     }
 
                     .cronos-sr-counter {
-                        min-width: 30px;
+                        min-width: 45px;
                         text-align: center;
-                        font-size: 0.82rem;
+                        font-size: 0.95rem;
                         font-weight: 500;
                         color: #111827;
                         font-variant-numeric: tabular-nums;
@@ -1573,11 +1586,11 @@ document.addEventListener("DOMContentLoaded", function() {
                 <section class="cronos-sr-root" aria-label="Featured customer stories">
                     <div class="cronos-sr-header">
                         <h2 class="cronos-sr-heading">
-                            From startups to enterprise teams, builders ship reliable systems with Croloft
+                            From startups to enterprise teams, builders ship reliable systems with Cronos
                         </h2>
                         <div class="cronos-sr-subrow">
                             <p class="cronos-sr-subcopy">
-                                Join the teams who trust Croloft to turn complex ideas into production software, from custom web platforms to automated workflows and tailored cloud setups.
+                                Join the teams who trust Cronos to turn complex ideas into production software, from custom web platforms to automated workflows and tailored cloud setups.
                             </p>
                             <a class="cronos-sr-more-link" href="#all-stories">View more stories</a>
                         </div>
@@ -1611,11 +1624,6 @@ document.addEventListener("DOMContentLoaded", function() {
     </script>
 </body>
 </html>
-
-
-
-
-
 
 
 
@@ -1793,7 +1801,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     .cronos-nl-heading {
                         margin: 0 0 12px 0;
                         font-size: clamp(1.75rem, 3vw, 2.35rem);
-                        font-weight: 600;
+                        font-weight: 500;
                         line-height: 1.18;
                         letter-spacing: -0.025em;
                         color: #ffffff;
@@ -1857,7 +1865,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     .cronos-nl-card-title {
                         margin: 0 0 8px 0;
                         font-size: clamp(1.12rem, 1.5vw, 1.28rem);
-                        font-weight: 600;
+                        font-weight: 500;
                         line-height: 1.3;
                         letter-spacing: -0.015em;
                         color: #ffffff;
@@ -3063,6 +3071,1974 @@ document.addEventListener("DOMContentLoaded", function() {
 </html>
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Upgrade Feature Section</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #6b2d9c;
+        }
+    </style>
+</head>
+<body>
+    <cronos-upgrade-banner></cronos-upgrade-banner>
+
+    <script>
+        class CronosUpgradeBanner extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            get CONTENT() {
+                return {
+                    heading: 'Thank you,\nnext upgrade.',
+                    paragraphs: [
+                        "We'll reach out to let you know once you're eligible to upgrade to a new device at the end of your lease term. But you can check your upgrade status at any time. Or upgrade early by paying the remainder of your monthly payments plus applicable taxes.",
+                        "Once you receive your upgrade, you'll need to return your current device in good working condition. You can use the prepaid return kit we provide, or just drop it off at an Apple Store."
+                    ],
+                    ctaLabel: 'Learn how to upgrade',
+                    ctaHref: '#learn-upgrade',
+                    // Insert your phone mockup image URL/path here
+                    deviceImageSrc: 'thumbnails/cell.png',
+                    deviceImageAlt: 'Smartphone upgrade notification preview'
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            render() {
+                const {
+                    heading,
+                    paragraphs,
+                    ctaLabel,
+                    ctaHref,
+                    deviceImageSrc,
+                    deviceImageAlt
+                } = this.CONTENT;
+
+                const formattedHeading = heading.replace(/\n/g, '<br>');
+                const paragraphsHtml = paragraphs
+                    .map(text => `<p class="cronos-ub-copy">${text}</p>`)
+                    .join('');
+
+                const deviceMediaHtml = deviceImageSrc
+                    ? `<img class="cronos-ub-device-img" src="${deviceImageSrc}" alt="${deviceImageAlt}" loading="lazy">`
+                    : `<div class="cronos-ub-device-placeholder" aria-label="${deviceImageAlt}">
+                           <span>Insert Phone Image</span>
+                       </div>`;
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-ub-root,
+                    .cronos-ub-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-ub-root {
+                        width: 100%;
+                        background: linear-gradient(112deg, #87219b 0%, #7530a8 46%, #5f3eb8 100%);
+                        color: #ffffff;
+                        padding-top: 96px;
+                        overflow: hidden;
+                    }
+
+                    .cronos-ub-container {
+                        width: 100%;
+                        max-width: 1120px;
+                        margin: 0 auto;
+                        padding: 0 32px;
+                        display: grid;
+                        grid-template-columns: minmax(280px, 340px) minmax(0, 480px);
+                        align-items: end;
+                        justify-content: center;
+                        gap: clamp(48px, 8vw, 118px);
+                    }
+
+                    /* Left Column: Cellphone Shape Container */
+                    .cronos-ub-media-col {
+                        display: flex;
+                        justify-content: center;
+                        align-items: flex-end;
+                    }
+
+                    .cronos-ub-phone-frame {
+                        position: relative;
+                        width: 100%;
+                        max-width: 316px;
+                        height: 410px;
+                        border-radius: 48px 48px 0 0;
+                        background-color: #16181d;
+                        padding: 12px 12px 0 12px;
+                        box-shadow:
+                            0 24px 60px rgba(15, 8, 32, 0.38),
+                            inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+                        overflow: hidden;
+                    }
+
+                    .cronos-ub-device-img {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: top center;
+                        border-radius: 38px 38px 0 0;
+                    }
+
+                    .cronos-ub-device-placeholder {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 38px 38px 0 0;
+                        background: rgba(255, 255, 255, 0.08);
+                        border: 1.5px dashed rgba(255, 255, 255, 0.35);
+                        border-bottom: none;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        padding: 24px;
+                        color: rgba(255, 255, 255, 0.8);
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        letter-spacing: 0.01em;
+                    }
+
+                    /* Right Column: Text & Outline Pill Button */
+                    .cronos-ub-text-col {
+                        padding-bottom: 92px;
+                        text-align: left;
+                    }
+
+                    .cronos-ub-heading {
+                        margin: 0 0 22px 0;
+                        font-size: clamp(2.15rem, 3.6vw, 2.85rem);
+                        font-weight: 600;
+                        line-height: 1.08;
+                        letter-spacing: -0.025em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-ub-copy {
+                        margin: 0 0 20px 0;
+                        font-size: 0.96rem;
+                        font-weight: 400;
+                        line-height: 1.54;
+                        color: rgba(255, 255, 255, 0.92);
+                    }
+
+                    .cronos-ub-copy:last-of-type {
+                        margin-bottom: 28px;
+                    }
+
+                    .cronos-ub-cta {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 10px 22px;
+                        border-radius: 999px;
+                        border: 1.5px solid rgba(255, 255, 255, 0.88);
+                        background-color: transparent;
+                        color: #ffffff;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        line-height: 1.2;
+                        text-decoration: none;
+                        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+                    }
+
+                    .cronos-ub-cta:hover,
+                    .cronos-ub-cta:focus-visible {
+                        background-color: #ffffff;
+                        color: #5f3eb8;
+                        border-color: #ffffff;
+                    }
+
+                    @media (max-width: 820px) {
+                        .cronos-ub-root {
+                            padding-top: 64px;
+                        }
+
+                        .cronos-ub-container {
+                            grid-template-columns: 1fr;
+                            gap: 44px;
+                            padding: 0 24px;
+                        }
+
+                        .cronos-ub-text-col {
+                            order: 1;
+                            padding-bottom: 0;
+                            max-width: 520px;
+                            margin: 0 auto;
+                        }
+
+                        .cronos-ub-media-col {
+                            order: 2;
+                        }
+
+                        .cronos-ub-phone-frame {
+                            max-width: 290px;
+                            height: 360px;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-ub-root" aria-label="Device upgrade information">
+                    <div class="cronos-ub-container">
+                        <div class="cronos-ub-media-col">
+                            <div class="cronos-ub-phone-frame">
+                                ${deviceMediaHtml}
+                            </div>
+                        </div>
+
+                        <div class="cronos-ub-text-col">
+                            <h2 class="cronos-ub-heading">${formattedHeading}</h2>
+                            ${paragraphsHtml}
+                            <a class="cronos-ub-cta" href="${ctaHref}">${ctaLabel}</a>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-upgrade-banner')) {
+            customElements.define('cronos-upgrade-banner', CronosUpgradeBanner);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Ease in Lease Section</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0d10;
+        }
+    </style>
+</head>
+<body>
+    <cronos-lease-hero></cronos-lease-hero>
+
+    <script>
+        class CronosLeaseHero extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            get CONTENT() {
+                return {
+                    heading: "We've put the\nease in lease.",
+                    paragraphs: [
+                        "The first-ever way to lease Apple products makes it so simple to get the devices you love, and to enjoy them on your terms. Make easy-to-manage, low monthly payments. Choose a 12 or 24 month lease for iPhone and Apple Watch. Or choose a 24 or 36 month lease for iPad and Mac.",
+                        "Want to make a good thing even better? Trade in when you first enroll for even lower payments on your initial lease."
+                    ],
+                    footnote: "Leasing provided by Klarna.",
+                    backgroundImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
+                    backgroundAlt: "Person relaxing on a couch with a laptop and phone"
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            render() {
+                const {
+                    heading,
+                    paragraphs,
+                    footnote,
+                    backgroundImage,
+                    backgroundAlt
+                } = this.CONTENT;
+
+                const formattedHeading = heading.replace(/\n/g, '<br>');
+                const paragraphsHtml = paragraphs
+                    .map(text => `<p class="cronos-lh-copy">${text}</p>`)
+                    .join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-lh-root,
+                    .cronos-lh-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-lh-root {
+                        position: relative;
+                        width: 100%;
+                        min-height: clamp(500px, 50vw, 680px);
+                        background-color: #0b0d10;
+                        color: #ffffff;
+                        display: flex;
+                        align-items: center;
+                        overflow: hidden;
+                    }
+
+                    .cronos-lh-bg {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: center;
+                        z-index: 0;
+                    }
+
+                    /* Directional dark scrim on left + subtle bottom blend to match reference */
+                    .cronos-lh-scrim {
+                        position: absolute;
+                        inset: 0;
+                        background:
+                            linear-gradient(90deg, rgba(10, 12, 15, 0.78) 0%, rgba(10, 12, 15, 0.56) 44%, rgba(10, 12, 15, 0.16) 100%),
+                            linear-gradient(180deg, rgba(10, 12, 15, 0.14) 0%, rgba(10, 12, 15, 0.08) 65%, rgba(10, 12, 15, 0.55) 100%);
+                        z-index: 1;
+                    }
+
+                    .cronos-lh-container {
+                        position: relative;
+                        z-index: 2;
+                        width: 100%;
+                        max-width: 1120px;
+                        margin: 0 auto;
+                        padding: 84px 32px;
+                    }
+
+                    .cronos-lh-content {
+                        max-width: 455px;
+                        text-align: left;
+                    }
+
+                    .cronos-lh-heading {
+                        margin: 0 0 22px 0;
+                        font-size: clamp(2.15rem, 3.6vw, 2.85rem);
+                        font-weight: 600;
+                        line-height: 1.08;
+                        letter-spacing: -0.025em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-lh-copy {
+                        margin: 0 0 18px 0;
+                        font-size: 0.94rem;
+                        font-weight: 400;
+                        line-height: 1.5;
+                        color: rgba(255, 255, 255, 0.92);
+                    }
+
+                    .cronos-lh-footnote {
+                        margin: 22px 0 0 0;
+                        font-size: 0.9rem;
+                        font-weight: 400;
+                        line-height: 1.45;
+                        color: rgba(255, 255, 255, 0.88);
+                    }
+
+                    @media (max-width: 768px) {
+                        .cronos-lh-root {
+                            min-height: 540px;
+                            align-items: flex-end;
+                        }
+
+                        .cronos-lh-scrim {
+                            background: linear-gradient(180deg, rgba(10, 12, 15, 0.22) 0%, rgba(10, 12, 15, 0.72) 45%, rgba(10, 12, 15, 0.9) 100%);
+                        }
+
+                        .cronos-lh-container {
+                            padding: 56px 24px;
+                        }
+
+                        .cronos-lh-content {
+                            max-width: 100%;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-lh-root" aria-label="Lease overview">
+                    <img class="cronos-lh-bg" src="${backgroundImage}" alt="${backgroundAlt}" loading="lazy">
+                    <div class="cronos-lh-scrim" aria-hidden="true"></div>
+
+                    <div class="cronos-lh-container">
+                        <div class="cronos-lh-content">
+                            <h2 class="cronos-lh-heading">${formattedHeading}</h2>
+                            ${paragraphsHtml}
+                            <p class="cronos-lh-footnote">${footnote}</p>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-lease-hero')) {
+            customElements.define('cronos-lease-hero', CronosLeaseHero);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Coverage Feature Section</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3f3f4;
+        }
+    </style>
+</head>
+<body>
+    <cronos-coverage-feature></cronos-coverage-feature>
+
+    <script>
+        class CronosCoverageFeature extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            get CONTENT() {
+                return {
+                    heading: "Add AppleCare.\nStay covered from\nevery angle.",
+                    copy: "Protect your new products from accidents like drops and spills. Add AppleCare coverage when you enroll, and your return will be much easier.",
+                    // Insert your combined devices & badge image URL/path here
+                    artworkImageSrc: "thumbnails/pexels-googledeepmind-17484975.jpg",
+                    artworkImageAlt: "Laptop, tablet, watch, smartphone, and coverage badge"
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            render() {
+                const {
+                    heading,
+                    copy,
+                    artworkImageSrc,
+                    artworkImageAlt
+                } = this.CONTENT;
+
+                const formattedHeading = heading.replace(/\n/g, '<br>');
+
+                const artworkHtml = artworkImageSrc
+                    ? `<img class="cronos-cf-img" src="${artworkImageSrc}" alt="${artworkImageAlt}" loading="lazy">`
+                    : `<div class="cronos-cf-placeholder" aria-label="${artworkImageAlt}">
+                           <span>Insert Devices Artwork Image</span>
+                       </div>`;
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-cf-root,
+                    .cronos-cf-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-cf-root {
+                        width: 100%;
+                        background-color: #f3f3f4;
+                        color: #16171a;
+                        padding: clamp(72px, 9vw, 128px) 32px;
+                    }
+
+                    .cronos-cf-container {
+                        width: 100%;
+                        max-width: 1120px;
+                        margin: 0 auto;
+                        display: grid;
+                        grid-template-columns: minmax(280px, 440px) minmax(0, 420px);
+                        align-items: center;
+                        justify-content: center;
+                        gap: clamp(40px, 7vw, 104px);
+                    }
+
+                    /* Left Column: Device Artwork Container */
+                    .cronos-cf-media-col {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .cronos-cf-artwork-box {
+                        position: relative;
+                        width: 100%;
+                        max-width: 480px;
+                        aspect-ratio: 4 / 3;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .cronos-cf-img {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: contain;
+                    }
+
+                    .cronos-cf-placeholder {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 16px;
+                        background-color: rgba(22, 23, 26, 0.04);
+                        border: 1.5px dashed rgba(22, 23, 26, 0.22);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        padding: 24px;
+                        color: #4b5058;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                    }
+
+                    /* Right Column: Editorial Copy */
+                    .cronos-cf-text-col {
+                        text-align: left;
+                    }
+
+                    .cronos-cf-heading {
+                        margin: 0 0 18px 0;
+                        font-size: clamp(2.1rem, 3.5vw, 2.8rem);
+                        font-weight: 600;
+                        line-height: 1.08;
+                        letter-spacing: -0.025em;
+                        color: #16171a;
+                    }
+
+                    .cronos-cf-copy {
+                        margin: 0;
+                        max-width: 390px;
+                        font-size: 0.94rem;
+                        font-weight: 400;
+                        line-height: 1.52;
+                        color: #3a3d42;
+                    }
+
+                    @media (max-width: 820px) {
+                        .cronos-cf-root {
+                            padding: 64px 24px;
+                        }
+
+                        .cronos-cf-container {
+                            grid-template-columns: 1fr;
+                            gap: 36px;
+                        }
+
+                        .cronos-cf-artwork-box {
+                            max-width: 340px;
+                        }
+
+                        .cronos-cf-text-col {
+                            max-width: 460px;
+                            margin: 0 auto;
+                        }
+
+                        .cronos-cf-copy {
+                            max-width: 100%;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-cf-root" aria-label="Device coverage">
+                    <div class="cronos-cf-container">
+                        <div class="cronos-cf-media-col">
+                            <div class="cronos-cf-artwork-box">
+                                ${artworkHtml}
+                            </div>
+                        </div>
+
+                        <div class="cronos-cf-text-col">
+                            <h2 class="cronos-cf-heading">${formattedHeading}</h2>
+                            <p class="cronos-cf-copy">${copy}</p>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-coverage-feature')) {
+            customElements.define('cronos-coverage-feature', CronosCoverageFeature);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Telemetry & Cloud Observability Scroll Stage</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-telemetry-scroll-stage></cronos-telemetry-scroll-stage>
+
+    <script>
+        class CronosTelemetryScrollStage extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._activeTabIndex = 0;
+                this._rafId = null;
+            }
+
+            get CONTENT() {
+                return {
+                    heroBottomCaption: 'Witness your telemetry',
+                    videoSrc: 'https://assets.mixkit.co/videos/41513/41513-720.mp4',
+                    videoPoster: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85',
+                    heading: 'Witness your systems\nlike never before.',
+                    leadCopy: 'Tap into real-time observability across your cloud nodes and AI chatbots. Track live latency, token throughput, and page-view spikes with instant anomaly alerts and automated trace insights. With Cronos Telemetry at your fingertips, your engineering team gets a more <strong>capable observability engine</strong>. Time to ship.',
+                    cardImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85',
+                    cardImageAlt: 'High-speed hardware and systems telemetry visual',
+                    cardOverlayTitle: 'P99 response stayed under 42ms\nduring peak traffic bursts.',
+                    tabs: [
+                        {
+                            id: 'page-views',
+                            label: 'Page views',
+                            captionText: 'Monitor real-time session flow, referrer paths, and regional spikes across static and full-stack deployments without heavy client scripts. Track conversion funnels and route latency in one clean view.'
+                        },
+                        {
+                            id: 'ai-usage',
+                            label: 'AI usage',
+                            captionText: 'Measure every Gemini API prompt and response across your chatbots and workflows. Inspect token consumption, model response times, and conversation volume per endpoint to optimize prompts and control inference spend.'
+                        },
+                        {
+                            id: 'live-alerts',
+                            label: 'Live alerts in apps',
+                            captionText: 'Surface real-time anomaly signals directly inside your admin dashboards and ops workflows. Catch elevated error rates, traffic surges, and token spikes right when they happen—so your team can respond before users feel the slowdown.'
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._updateScrollFade();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                }
+            }
+
+            _bindEvents() {
+                const toggleBtn = this.shadowRoot.getElementById('cronos-tsToggleBtn');
+                const videoEl = this.shadowRoot.getElementById('cronos-tsVideo');
+                const tabButtons = Array.from(this.shadowRoot.querySelectorAll('.cronos-ts-tab'));
+
+                const syncPlayIcon = () => {
+                    if (!toggleBtn || !videoEl) return;
+                    const paused = videoEl.paused;
+                    toggleBtn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+                    toggleBtn.innerHTML = paused
+                        ? `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2v9.6l8.2-4.8-8.2-4.8z"/></svg>`
+                        : `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="0.8"/><rect x="9.5" y="3" width="3" height="10" rx="0.8"/></svg>`;
+                };
+
+                const onToggleClick = () => {
+                    if (!videoEl) return;
+                    if (videoEl.paused) {
+                        videoEl.play().catch(() => {});
+                    } else {
+                        videoEl.pause();
+                    }
+                    syncPlayIcon();
+                };
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', onToggleClick);
+                }
+                if (videoEl) {
+                    videoEl.addEventListener('play', syncPlayIcon);
+                    videoEl.addEventListener('pause', syncPlayIcon);
+                    syncPlayIcon();
+                }
+
+                const tabListeners = tabButtons.map((btn, idx) => {
+                    const handler = () => this._selectTab(idx);
+                    btn.addEventListener('click', handler);
+                    return { btn, handler };
+                });
+
+                const onScrollOrResize = () => {
+                    if (this._rafId) return;
+                    this._rafId = window.requestAnimationFrame(() => {
+                        this._rafId = null;
+                        this._updateScrollFade();
+                    });
+                };
+
+                window.addEventListener('scroll', onScrollOrResize, { passive: true });
+                window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+                this._unbindEvents = () => {
+                    if (toggleBtn) toggleBtn.removeEventListener('click', onToggleClick);
+                    if (videoEl) {
+                        videoEl.removeEventListener('play', syncPlayIcon);
+                        videoEl.removeEventListener('pause', syncPlayIcon);
+                    }
+                    tabListeners.forEach(({ btn, handler }) => btn.removeEventListener('click', handler));
+                    window.removeEventListener('scroll', onScrollOrResize);
+                    window.removeEventListener('resize', onScrollOrResize);
+                };
+            }
+
+            _updateScrollFade() {
+                const scrollTrack = this.shadowRoot.getElementById('cronos-tsScrollTrack');
+                const darkFade = this.shadowRoot.getElementById('cronos-tsDarkFade');
+                const videoEl = this.shadowRoot.getElementById('cronos-tsVideo');
+                if (!scrollTrack || !darkFade) return;
+
+                const rect = scrollTrack.getBoundingClientRect();
+                const vh = window.innerHeight || 1;
+                const travel = Math.max(1, scrollTrack.offsetHeight - vh);
+                const scrolledPastHero = Math.max(0, -rect.top - vh * 0.25);
+                const progress = Math.max(0, Math.min(1, scrolledPastHero / (travel * 0.75)));
+
+                darkFade.style.opacity = String(progress);
+
+                if (videoEl) {
+                    videoEl.style.opacity = String(Math.max(0.08, 1 - progress * 0.92));
+                }
+            }
+
+            _selectTab(index) {
+                const { tabs } = this.CONTENT;
+                if (index < 0 || index >= tabs.length) return;
+                this._activeTabIndex = index;
+
+                const tabButtons = this.shadowRoot.querySelectorAll('.cronos-ts-tab');
+                tabButtons.forEach((btn, i) => {
+                    const active = i === index;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                });
+
+                const captionEl = this.shadowRoot.getElementById('cronos-tsTabCaption');
+                if (captionEl) {
+                    captionEl.textContent = tabs[index].captionText;
+                }
+            }
+
+            render() {
+                const {
+                    heroBottomCaption,
+                    videoSrc,
+                    videoPoster,
+                    heading,
+                    leadCopy,
+                    cardImage,
+                    cardImageAlt,
+                    cardOverlayTitle,
+                    tabs
+                } = this.CONTENT;
+
+                const formattedHeading = heading.replace(/\n/g, '<br>');
+                const formattedCardTitle = cardOverlayTitle.replace(/\n/g, '<br>');
+                const initialTab = tabs[this._activeTabIndex] || tabs[0];
+
+                const tabsHtml = tabs.map((tab, idx) => {
+                    const active = idx === this._activeTabIndex;
+                    return `
+                        <button
+                            type="button"
+                            role="tab"
+                            class="cronos-ts-tab ${active ? 'is-active' : ''}"
+                            aria-selected="${active}"
+                            data-tab-index="${idx}"
+                        >
+                            ${tab.label}
+                        </button>
+                    `;
+                }).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #000000;
+                        color: #ffffff;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-ts-root,
+                    .cronos-ts-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-ts-root {
+                        position: relative;
+                        width: 100%;
+                        background-color: #000000;
+                        color: #ffffff;
+                    }
+
+                    /* Play/Pause Button in Top-Right Corner */
+                    .cronos-ts-playback-btn {
+                        position: fixed;
+                        top: 22px;
+                        right: 24px;
+                        z-index: 60;
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 50%;
+                        border: 1px solid rgba(255, 255, 255, 0.22);
+                        background-color: rgba(34, 34, 38, 0.78);
+                        backdrop-filter: blur(8px);
+                        color: #ffffff;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        padding: 0;
+                        transition: background-color 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
+                    }
+
+                    .cronos-ts-playback-btn:hover,
+                    .cronos-ts-playback-btn:focus-visible {
+                        background-color: rgba(58, 58, 66, 0.92);
+                        border-color: rgba(255, 255, 255, 0.45);
+                        transform: scale(1.06);
+                    }
+
+                    /* Scroll Track holds the sticky video stage in place while the next section slides over */
+                    .cronos-ts-scroll-track {
+                        position: relative;
+                        width: 100%;
+                        height: 155vh;
+                        background-color: #000000;
+                    }
+
+                    .cronos-ts-video-stage {
+                        position: sticky;
+                        top: 0;
+                        width: 100%;
+                        height: 100vh;
+                        overflow: hidden;
+                        background-color: #000000;
+                        z-index: 1;
+                    }
+
+                    .cronos-ts-video {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                        filter: saturate(1.25) contrast(1.05);
+                        transition: opacity 0.08s linear;
+                    }
+
+                    .cronos-ts-video-tint {
+                        position: absolute;
+                        inset: 0;
+                        background:
+                            radial-gradient(circle at 24% 48%, rgba(255, 58, 47, 0.28) 0%, rgba(128, 24, 96, 0.18) 38%, rgba(0, 0, 0, 0.35) 100%),
+                            linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.65) 100%);
+                        pointer-events: none;
+                        z-index: 2;
+                    }
+
+                    /* Fades sticky video into pure black as user scrolls down */
+                    .cronos-ts-dark-fade {
+                        position: absolute;
+                        inset: 0;
+                        background-color: #000000;
+                        opacity: 0;
+                        pointer-events: none;
+                        z-index: 3;
+                    }
+
+                    .cronos-ts-hero-caption {
+                        position: absolute;
+                        left: 50%;
+                        bottom: 38px;
+                        transform: translateX(-50%);
+                        margin: 0;
+                        z-index: 4;
+                        font-size: clamp(1.7rem, 3.1vw, 2.55rem);
+                        font-weight: 600;
+                        letter-spacing: -0.025em;
+                        line-height: 1.15;
+                        color: #ffffff;
+                        text-align: center;
+                        white-space: nowrap;
+                        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+                    }
+
+                    /* Second Section: Overlays on top of the stuck/darkening video */
+                    .cronos-ts-overlay-section {
+                        position: relative;
+                        z-index: 10;
+                        margin-top: -62vh;
+                        padding: 40px 24px 96px 24px;
+                        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%);
+                    }
+
+                    .cronos-ts-intro {
+                        max-width: 720px;
+                        margin: 0 auto 56px auto;
+                        text-align: center;
+                        padding-top: 24px;
+                    }
+
+                    .cronos-ts-heading {
+                        margin: 0 0 22px 0;
+                        font-size: clamp(2.15rem, 3.9vw, 3.1rem);
+                        font-weight: 600;
+                        line-height: 1.09;
+                        letter-spacing: -0.028em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-ts-lead {
+                        margin: 0 auto;
+                        max-width: 610px;
+                        font-size: 0.94rem;
+                        font-weight: 400;
+                        line-height: 1.54;
+                        color: #8e929b;
+                    }
+
+                    .cronos-ts-lead strong {
+                        color: #ffffff;
+                        font-weight: 600;
+                    }
+
+                    /* Rounded Feature Visual Card */
+                    .cronos-ts-card-wrap {
+                        max-width: 1120px;
+                        margin: 0 auto 44px auto;
+                    }
+
+                    .cronos-ts-card {
+                        position: relative;
+                        width: 100%;
+                        height: clamp(320px, 38vw, 490px);
+                        border-radius: 26px;
+                        overflow: hidden;
+                        background-color: #121316;
+                    }
+
+                    .cronos-ts-card-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    .cronos-ts-card-scrim {
+                        position: absolute;
+                        inset: 0;
+                        background:
+                            linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.12) 48%, rgba(0, 0, 0, 0.68) 100%),
+                            linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.15) 60%, rgba(0, 0, 0, 0.65) 100%);
+                        pointer-events: none;
+                    }
+
+                    .cronos-ts-card-caption {
+                        position: absolute;
+                        right: clamp(24px, 5vw, 72px);
+                        bottom: clamp(28px, 6vw, 84px);
+                        margin: 0;
+                        max-width: 390px;
+                        font-size: clamp(1.2rem, 2vw, 1.65rem);
+                        font-weight: 600;
+                        line-height: 1.2;
+                        letter-spacing: -0.02em;
+                        color: #ffffff;
+                        text-align: left;
+                        z-index: 2;
+                    }
+
+                    /* Reference-Style Underline Tab Switcher */
+                    .cronos-ts-tabs-block {
+                        max-width: 820px;
+                        margin: 0 auto;
+                        padding: 0 12px;
+                    }
+
+                    .cronos-ts-tablist {
+                        display: flex;
+                        align-items: flex-end;
+                        justify-content: center;
+                        flex-wrap: wrap;
+                        gap: clamp(24px, 5vw, 56px);
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+                    }
+
+                    .cronos-ts-tab {
+                        position: relative;
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #7c818a;
+                        font-family: inherit;
+                        font-size: clamp(1.05rem, 1.75vw, 1.38rem);
+                        font-weight: 600;
+                        line-height: 1.25;
+                        letter-spacing: -0.02em;
+                        padding: 8px 2px 14px 2px;
+                        cursor: pointer;
+                        transition: color 0.2s ease;
+                        white-space: nowrap;
+                    }
+
+                    .cronos-ts-tab::after {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        bottom: -1px;
+                        height: 2px;
+                        background-color: #ffffff;
+                        transform: scaleX(0);
+                        transform-origin: center;
+                        transition: transform 0.22s ease;
+                    }
+
+                    .cronos-ts-tab:hover {
+                        color: #c7ccd4;
+                    }
+
+                    .cronos-ts-tab.is-active {
+                        color: #ffffff;
+                    }
+
+                    .cronos-ts-tab.is-active::after {
+                        transform: scaleX(1);
+                    }
+
+                    .cronos-ts-active-caption {
+                        max-width: 680px;
+                        margin: 24px auto 0 auto;
+                        text-align: center;
+                        font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+                        font-weight: 500;
+                        line-height: 1.52;
+                        color: #8e929b;
+                    }
+
+                    @media (max-width: 768px) {
+                        .cronos-ts-scroll-track {
+                            height: 145vh;
+                        }
+
+                        .cronos-ts-hero-caption {
+                            white-space: normal;
+                            width: 90%;
+                            bottom: 28px;
+                        }
+
+                        .cronos-ts-overlay-section {
+                            margin-top: -55vh;
+                            padding: 28px 16px 76px 16px;
+                        }
+
+                        .cronos-ts-card {
+                            border-radius: 18px;
+                            height: 300px;
+                        }
+
+                        .cronos-ts-card-caption {
+                            right: 20px;
+                            left: 20px;
+                            bottom: 24px;
+                            max-width: none;
+                        }
+
+                        .cronos-ts-tablist {
+                            gap: 16px 24px;
+                        }
+
+                        .cronos-ts-tab {
+                            padding: 6px 2px 12px 2px;
+                            font-size: 1rem;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-ts-root" aria-label="Telemetry and observability showcase">
+                    <button
+                        type="button"
+                        class="cronos-ts-playback-btn"
+                        id="cronos-tsToggleBtn"
+                        aria-label="Pause background video"
+                    >
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <rect x="3.5" y="3" width="3" height="10" rx="0.8"/>
+                            <rect x="9.5" y="3" width="3" height="10" rx="0.8"/>
+                        </svg>
+                    </button>
+
+                    <div class="cronos-ts-scroll-track" id="cronos-tsScrollTrack">
+                        <div class="cronos-ts-video-stage" id="cronos-tsVideoStage">
+                            <video
+                                class="cronos-ts-video"
+                                id="cronos-tsVideo"
+                                src="${videoSrc}"
+                                poster="${videoPoster}"
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                            ></video>
+                            <div class="cronos-ts-video-tint" aria-hidden="true"></div>
+                            <div class="cronos-ts-dark-fade" id="cronos-tsDarkFade" aria-hidden="true"></div>
+                            <p class="cronos-ts-hero-caption">${heroBottomCaption}</p>
+                        </div>
+                    </div>
+
+                    <div class="cronos-ts-overlay-section">
+                        <div class="cronos-ts-intro">
+                            <h2 class="cronos-ts-heading">${formattedHeading}</h2>
+                            <p class="cronos-ts-lead">${leadCopy}</p>
+                        </div>
+
+                        <div class="cronos-ts-card-wrap">
+                            <div class="cronos-ts-card">
+                                <img
+                                    class="cronos-ts-card-img"
+                                    src="${cardImage}"
+                                    alt="${cardImageAlt}"
+                                    loading="lazy"
+                                >
+                                <div class="cronos-ts-card-scrim" aria-hidden="true"></div>
+                                <p class="cronos-ts-card-caption">${formattedCardTitle}</p>
+                            </div>
+                        </div>
+
+                        <div class="cronos-ts-tabs-block">
+                            <div class="cronos-ts-tablist" role="tablist" aria-label="Telemetry features">
+                                ${tabsHtml}
+                            </div>
+
+                            <p class="cronos-ts-active-caption" id="cronos-tsTabCaption" role="tabpanel">
+                                ${initialTab.captionText}
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-telemetry-scroll-stage')) {
+            customElements.define('cronos-telemetry-scroll-stage', CronosTelemetryScrollStage);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Architecture Scroll Showcase</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-architecture-scroll-showcase></cronos-architecture-scroll-showcase>
+
+    <script>
+        class CronosArchitectureScrollShowcase extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._rafId = null;
+            }
+
+            get CONTENT() {
+                return {
+                    eyebrowTitle: 'Cronos Core X5',
+                    leadParagraph: 'Built for founders, developers, engineers, and enterprise teams, Cronos Core X5 delivers dedicated cloud compute and low-latency AI orchestration. Deploy multi-tenant platforms, compile massive codebases, run real-time analytics pipelines, and serve large language models at scale.',
+                    videoSrc: 'https://assets.mixkit.co/videos/41513/41513-720.mp4',
+                    videoPoster: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85',
+                    callouts: [
+                        {
+                            line1: 'Up to 2.5x faster API throughput',
+                            line2: 'than legacy shared instances¹'
+                        },
+                        {
+                            line1: 'Up to 4.9x faster AI inference',
+                            line2: 'for real-time chatbot pipelines²'
+                        },
+                        {
+                            line1: '99.99% multi-region availability',
+                            line2: 'with automated zero-downtime failover³'
+                        },
+                        {
+                            line1: 'Sub-35ms edge query latency',
+                            line2: 'across distributed database clusters⁴'
+                        },
+                        {
+                            line1: 'End-to-end zero-trust encryption',
+                            line2: 'built into every compute node⁵'
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._updateScrollSequence();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                }
+            }
+
+            _bindEvents() {
+                const toggleBtn = this.shadowRoot.getElementById('cronos-asToggleBtn');
+                const videoEl = this.shadowRoot.getElementById('cronos-asVideo');
+
+                const syncPlayIcon = () => {
+                    if (!toggleBtn || !videoEl) return;
+                    const paused = videoEl.paused;
+                    toggleBtn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+                    toggleBtn.innerHTML = paused
+                        ? `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2v9.6l8.2-4.8-8.2-4.8z"/></svg>`
+                        : `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.8" y="3" width="2.6" height="10" rx="0.7"/><rect x="9.6" y="3" width="2.6" height="10" rx="0.7"/></svg>`;
+                };
+
+                const onToggleClick = () => {
+                    if (!videoEl) return;
+                    if (videoEl.paused) {
+                        videoEl.play().catch(() => {});
+                    } else {
+                        videoEl.pause();
+                    }
+                    syncPlayIcon();
+                };
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', onToggleClick);
+                }
+                if (videoEl) {
+                    videoEl.addEventListener('play', syncPlayIcon);
+                    videoEl.addEventListener('pause', syncPlayIcon);
+                    syncPlayIcon();
+                }
+
+                // Direct scroll listener with rAF coalescing for instant 1:1 scroll responsiveness
+                const onScrollOrResize = () => {
+                    this._updateScrollSequence();
+                    if (!this._rafId) {
+                        this._rafId = window.requestAnimationFrame(() => {
+                            this._rafId = null;
+                            this._updateScrollSequence();
+                        });
+                    }
+                };
+
+                window.addEventListener('scroll', onScrollOrResize, { passive: true });
+                window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+                this._unbindEvents = () => {
+                    if (toggleBtn) toggleBtn.removeEventListener('click', onToggleClick);
+                    if (videoEl) {
+                        videoEl.removeEventListener('play', syncPlayIcon);
+                        videoEl.removeEventListener('pause', syncPlayIcon);
+                    }
+                    window.removeEventListener('scroll', onScrollOrResize);
+                    window.removeEventListener('resize', onScrollOrResize);
+                };
+            }
+
+            _updateScrollSequence() {
+                const trackEl = this.shadowRoot.getElementById('cronos-asScrollTrack');
+                const items = Array.from(this.shadowRoot.querySelectorAll('.cronos-as-callout'));
+                if (!trackEl || items.length === 0) return;
+
+                const rect = trackEl.getBoundingClientRect();
+                const vh = window.innerHeight || 1;
+                const totalScrollable = Math.max(1, trackEl.offsetHeight - vh);
+
+                // 0 as the sticky stage locks in, 1 right as the last item finishes its hold before unpinning
+                const rawProgress = -rect.top / totalScrollable;
+                const progress = Math.max(0, Math.min(1, rawProgress));
+
+                const count = items.length;
+                // Spreads evenly across the 5 callouts with crisp handoffs
+                const cursor = progress * (count - 1);
+                const verticalSpacing = window.innerWidth <= 768 ? 72 : 84;
+
+                items.forEach((item, idx) => {
+                    const delta = idx - cursor; // 0 = centered active callout
+                    const absDelta = Math.abs(delta);
+
+                    // Crisp linear/snappy vertical offset tied directly to scroll
+                    const translateY = delta * verticalSpacing;
+
+                    let opacity = 0;
+                    if (absDelta <= 0.25) {
+                        opacity = 1;
+                    } else if (delta > 0.25 && delta <= 1.0) {
+                        // Next callout fades in cleanly underneath
+                        const t = (delta - 0.25) / 0.75;
+                        opacity = 1 - t * 0.72;
+                    } else if (delta < -0.25 && delta >= -0.85) {
+                        // Previous callout exits upward quickly so there is no overlap drag
+                        const t = (absDelta - 0.25) / 0.6;
+                        opacity = Math.max(0, 1 - t);
+                    } else if (delta > 1.0 && delta <= 1.45) {
+                        const t = (delta - 1.0) / 0.45;
+                        opacity = Math.max(0, 0.28 * (1 - t));
+                    }
+
+                    const isPrimary = absDelta < 0.35;
+                    item.classList.toggle('is-primary', isPrimary);
+                    item.style.opacity = opacity.toFixed(3);
+                    item.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
+                });
+            }
+
+            render() {
+                const {
+                    eyebrowTitle,
+                    leadParagraph,
+                    videoSrc,
+                    videoPoster,
+                    callouts
+                } = this.CONTENT;
+
+                const calloutsHtml = callouts.map((item, idx) => `
+                    <div class="cronos-as-callout ${idx === 0 ? 'is-primary' : ''}" data-index="${idx}">
+                        <span class="cronos-as-bar" aria-hidden="true"></span>
+                        <div class="cronos-as-callout-text">
+                            <span class="cronos-as-line">${item.line1}</span>
+                            <span class="cronos-as-line">${item.line2}</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-as-root,
+                    .cronos-as-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-as-root {
+                        width: 100%;
+                        background-color: #ffffff;
+                    }
+
+                    /* Top White Editorial Header Block */
+                    .cronos-as-header {
+                        width: 100%;
+                        background-color: #ffffff;
+                        padding: clamp(72px, 9vw, 118px) 24px clamp(64px, 8vw, 96px) 24px;
+                    }
+
+                    .cronos-as-header-inner {
+                        max-width: 630px;
+                        margin: 0 auto;
+                        text-align: left;
+                    }
+
+                    .cronos-as-title {
+                        margin: 0 0 22px 0;
+                        font-size: clamp(2.65rem, 5vw, 3.85rem);
+                        font-weight: 600;
+                        line-height: 1.04;
+                        letter-spacing: -0.03em;
+                        background: linear-gradient(100deg, #d896ff 0%, #9b51e0 48%, #7339d8 100%);
+                        -webkit-background-clip: text;
+                        background-clip: text;
+                        color: transparent;
+                        display: inline-block;
+                    }
+
+                    .cronos-as-copy {
+                        margin: 0;
+                        font-size: clamp(1.02rem, 1.45vw, 1.2rem);
+                        font-weight: 500;
+                        line-height: 1.46;
+                        letter-spacing: -0.012em;
+                        color: #1d1e22;
+                    }
+
+                    /* Tighter track height (280vh) so 5 items cycle briskly without dead scrolling */
+                    .cronos-as-scroll-track {
+                        position: relative;
+                        width: 100%;
+                        height: 280vh;
+                        background-color: #0b0d0e;
+                    }
+
+                    .cronos-as-sticky-stage {
+                        position: sticky;
+                        top: 0;
+                        width: 100%;
+                        height: 100vh;
+                        overflow: hidden;
+                        background-color: #0b0d0e;
+                    }
+
+                    .cronos-as-video {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    .cronos-as-scrim {
+                        position: absolute;
+                        inset: 0;
+                        background:
+                            linear-gradient(90deg, rgba(8, 10, 12, 0.62) 0%, rgba(8, 10, 12, 0.36) 52%, rgba(8, 10, 12, 0.24) 100%),
+                            linear-gradient(180deg, rgba(8, 10, 12, 0.22) 0%, rgba(8, 10, 12, 0.14) 55%, rgba(8, 10, 12, 0.5) 100%);
+                        pointer-events: none;
+                        z-index: 1;
+                    }
+
+                    .cronos-as-stage-content {
+                        position: relative;
+                        z-index: 2;
+                        width: 100%;
+                        max-width: 1120px;
+                        height: 100%;
+                        margin: 0 auto;
+                        padding: 0 32px;
+                    }
+
+                    .cronos-as-callout-anchor {
+                        position: absolute;
+                        left: clamp(24px, 12vw, 190px);
+                        top: 40%;
+                        width: min(460px, calc(100% - 48px));
+                    }
+
+                    /* No CSS transition on transform/opacity so motion stays 1:1 with scroll */
+                    .cronos-as-callout {
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        display: flex;
+                        align-items: stretch;
+                        gap: 14px;
+                        will-change: transform, opacity;
+                        pointer-events: none;
+                    }
+
+                    .cronos-as-bar {
+                        width: 2.5px;
+                        border-radius: 2px;
+                        background-color: rgba(255, 255, 255, 0.45);
+                        flex-shrink: 0;
+                        margin: 3px 0;
+                    }
+
+                    .cronos-as-callout.is-primary .cronos-as-bar {
+                        background-color: #ffffff;
+                    }
+
+                    .cronos-as-callout-text {
+                        display: flex;
+                        flex-direction: column;
+                        font-size: clamp(1.12rem, 1.8vw, 1.48rem);
+                        font-weight: 600;
+                        line-height: 1.24;
+                        letter-spacing: -0.02em;
+                        color: rgba(255, 255, 255, 0.72);
+                        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+                    }
+
+                    .cronos-as-callout.is-primary .cronos-as-callout-text {
+                        color: #ffffff;
+                    }
+
+                    .cronos-as-line {
+                        display: block;
+                    }
+
+                    .cronos-as-playback-btn {
+                        position: absolute;
+                        right: clamp(20px, 4vw, 44px);
+                        bottom: clamp(24px, 5vw, 48px);
+                        z-index: 4;
+                        width: 36px;
+                        height: 36px;
+                        border-radius: 50%;
+                        border: 1.5px solid rgba(255, 255, 255, 0.78);
+                        background-color: rgba(0, 0, 0, 0.34);
+                        backdrop-filter: blur(6px);
+                        color: #ffffff;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        padding: 0;
+                        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+                    }
+
+                    .cronos-as-playback-btn:hover,
+                    .cronos-as-playback-btn:focus-visible {
+                        background-color: rgba(255, 255, 255, 0.18);
+                        border-color: #ffffff;
+                        transform: scale(1.06);
+                    }
+
+                    @media (max-width: 768px) {
+                        .cronos-as-header {
+                            padding: 56px 24px 48px 24px;
+                        }
+
+                        .cronos-as-scroll-track {
+                            height: 250vh;
+                        }
+
+                        .cronos-as-callout-anchor {
+                            left: 24px;
+                            top: 42%;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-as-root" aria-label="Architecture performance highlights">
+                    <div class="cronos-as-header">
+                        <div class="cronos-as-header-inner">
+                            <h2 class="cronos-as-title">${eyebrowTitle}</h2>
+                            <p class="cronos-as-copy">${leadParagraph}</p>
+                        </div>
+                    </div>
+
+                    <div class="cronos-as-scroll-track" id="cronos-asScrollTrack">
+                        <div class="cronos-as-sticky-stage">
+                            <video
+                                class="cronos-as-video"
+                                id="cronos-asVideo"
+                                src="${videoSrc}"
+                                poster="${videoPoster}"
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                            ></video>
+                            <div class="cronos-as-scrim" aria-hidden="true"></div>
+
+                            <div class="cronos-as-stage-content">
+                                <div class="cronos-as-callout-anchor">
+                                    ${calloutsHtml}
+                                </div>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="cronos-as-playback-btn"
+                                id="cronos-asToggleBtn"
+                                aria-label="Pause background video"
+                            >
+                                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <rect x="3.8" y="3" width="2.6" height="10" rx="0.7"/>
+                                    <rect x="9.6" y="3" width="2.6" height="10" rx="0.7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-architecture-scroll-showcase')) {
+            customElements.define('cronos-architecture-scroll-showcase', CronosArchitectureScrollShowcase);
+        }
+    </script>
+</body>
+</html>
 
 
 
