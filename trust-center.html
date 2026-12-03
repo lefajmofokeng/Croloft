@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    
+    <title>Croloft</title>
+
+    <!-- WEB TAB ICON -->
+    <link rel="icon" type="image/png" href="thumbnails/top-2.png">
+
+    <script src="header.js" defer></script>
+    <script src="footer.js" defer></script> 
+
+<style>
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'S'; src:url('fonts/AttenNewRegular.otf') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:900; font-style:normal; font-display:swap; }
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Circular Std', sans-serif;
+}
+</style>
+
+</head>
+<body>
+
+  <cronos-header></cronos-header>
+  
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Trust Center</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-trust-center></cronos-trust-center>
+
+    <script>
+        class CronosTrustCenter extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            get SECTIONS() {
+                return [
+                    {
+                        id: 'security',
+                        title: 'Security',
+                        description: 'Learn how we prioritize security, secure the platform, and enable you to protect your workloads and data.',
+                        links: [
+                            { label: 'Culture of security', href: '#culture-of-security' },
+                            { label: 'Vulnerability management', href: '#vulnerability-management' },
+                            { label: 'Infrastructure controls', href: '#infrastructure-controls' },
+                            { label: 'Data center security', href: '#data-center-security' },
+                            { label: 'Access & identity', href: '#access-identity' },
+                            { label: 'Security assurance', href: '#security-assurance' }
+                        ]
+                    },
+                    {
+                        id: 'compliance',
+                        title: 'Compliance',
+                        description: 'Review the standards, controls, and frameworks Cronos aligns with to support your governance requirements.',
+                        links: [
+                            { label: 'Compliance overview', href: '#compliance-overview' },
+                            { label: 'Audit & assurance programs', href: '#audit-programs' },
+                            { label: 'Controls in scope', href: '#controls-in-scope' },
+                            { label: 'Compliance documentation', href: '#compliance-docs' },
+                            { label: 'Cross-border data protection', href: '#cross-border-data' },
+                            { label: 'Privacy & regulatory alignment', href: '#privacy-alignment' },
+                            { label: 'Enterprise readiness resources', href: '#enterprise-readiness' }
+                        ]
+                    },
+                    {
+                        id: 'data-protection',
+                        title: 'Data protection and privacy',
+                        description: 'Manage your privacy controls, understand how data is processed, and see how workloads and keys are protected.',
+                        links: [
+                            { label: 'Customer data ownership', href: '#customer-data-ownership' },
+                            { label: 'Data protection & encryption', href: '#data-encryption' },
+                            { label: 'Data privacy center', href: '#data-privacy-center' },
+                            { label: 'Data residency & routing', href: '#data-residency' },
+                            { label: 'Regional sovereignty options', href: '#regional-sovereignty' },
+                            { label: 'Privacy notice', href: '#privacy-notice' },
+                            { label: 'AI & telemetry data handling', href: '#ai-telemetry-handling' }
+                        ]
+                    },
+                    {
+                        id: 'operational-visibility',
+                        title: 'Operational visibility',
+                        description: 'Stay informed about service health, maintenance notices, and how we handle lawful requests for information.',
+                        links: [
+                            { label: 'Security advisories', href: '#security-advisories' },
+                            { label: 'Service health status', href: '#service-health' },
+                            { label: 'System monitoring & alerts', href: '#system-monitoring' },
+                            { label: 'Information request guidelines', href: '#information-requests' }
+                        ]
+                    },
+                    {
+                        id: 'report-incident',
+                        title: 'Report an incident',
+                        description: 'Report vulnerabilities, suspected abuse, or security concerns and get guidance on authorized testing.',
+                        links: [
+                            { label: 'Report a vulnerability', href: '#report-vulnerability' },
+                            { label: 'Report a security concern', href: '#report-security-concern' },
+                            { label: 'Report platform abuse', href: '#report-abuse' },
+                            { label: 'Authorized security testing policy', href: '#security-testing-policy' }
+                        ]
+                    },
+                    {
+                        id: 'agreements',
+                        title: 'Agreements and terms',
+                        description: 'Read key agreements and understand how Cronos and our clients share responsibility for security and privacy.',
+                        links: [
+                            { label: 'Shared responsibility model', href: '#shared-responsibility' },
+                            { label: 'Cronos master service terms', href: '#master-service-terms' },
+                            { label: 'Service level terms', href: '#service-level-terms' }
+                        ]
+                    }
+                ];
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            render() {
+                const sectionsHtml = this.SECTIONS.map((sec) => {
+                    const itemsHtml = sec.links
+                        .map(
+                            (link) => `
+                            <li class="cronos-tc-item">
+                                <a class="cronos-tc-link" href="${link.href}">${link.label}</a>
+                            </li>
+                        `
+                        )
+                        .join('');
+
+                    return `
+                        <section class="cronos-tc-category" id="${sec.id}" aria-labelledby="heading-${sec.id}">
+                            <h3 class="cronos-tc-category-title" id="heading-${sec.id}">${sec.title}</h3>
+                            <p class="cronos-tc-category-desc">${sec.description}</p>
+                            <ul class="cronos-tc-list">
+                                ${itemsHtml}
+                            </ul>
+                        </section>
+                    `;
+                }).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #0f172a;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-tc-root,
+                    .cronos-tc-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-tc-root {
+                        width: 100%;
+                        background-color: #ffffff;
+                        padding: 64px 24px 96px 24px;
+                    }
+
+                    .cronos-tc-container {
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                    }
+
+                    /* Top Hero Block */
+                    .cronos-tc-hero {
+                        padding-bottom: 56px;
+                        border-bottom: 1px solid #e5e7eb;
+                    }
+
+                    .cronos-tc-title {
+                        margin: 0 0 10px 0;
+                        font-size: clamp(2rem, 3.6vw, 2.75rem);
+                        font-weight: 600;
+                        line-height: 1.15;
+                        letter-spacing: -0.03em;
+                        color: #0b0d12;
+                    }
+
+                    .cronos-tc-subtitle {
+                        margin: 0 0 24px 0;
+                        font-size: 1.05rem;
+                        font-weight: 400;
+                        line-height: 1.5;
+                        color: #4b5563;
+                    }
+
+                    .cronos-tc-hero-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 10px 18px;
+                        border-radius: 6px;
+                        background-color: #111317;
+                        color: #ffffff;
+                        font-size: 0.85rem;
+                        font-weight: 500;
+                        text-decoration: none;
+                        transition: background-color 0.2s ease, transform 0.2s ease;
+                    }
+
+                    .cronos-tc-hero-btn:hover {
+                        background-color: #0077cc;
+                        transform: translateY(-1px);
+                    }
+
+                    /* Split Overview Section */
+                    .cronos-tc-overview {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+                        gap: 48px;
+                        align-items: center;
+                        padding: 64px 0;
+                        border-bottom: 1px solid #e5e7eb;
+                    }
+
+                    .cronos-tc-section-heading {
+                        margin: 0 0 18px 0;
+                        font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+                        font-weight: 600;
+                        line-height: 1.25;
+                        letter-spacing: -0.02em;
+                        color: #0b0d12;
+                    }
+
+                    .cronos-tc-body-copy {
+                        margin: 0 0 16px 0;
+                        font-size: 0.94rem;
+                        font-weight: 400;
+                        line-height: 1.62;
+                        color: #374151;
+                    }
+
+                    .cronos-tc-body-copy:last-child {
+                        margin-bottom: 0;
+                    }
+
+                    .cronos-tc-media-box {
+                        width: 100%;
+                        border-radius: 10px;
+                        overflow: hidden;
+                        background-color: #0f172a;
+                        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+                    }
+
+                    .cronos-tc-media-img {
+                        display: block;
+                        width: 100%;
+                        height: 370px;
+                        object-fit: cover;
+                    }
+
+                    /* Commitment / Leadership Quote Block (Square Portrait) */
+                    .cronos-tc-commitment {
+                        display: grid;
+                        grid-template-columns: 540px minmax(0, 1fr);
+                        gap: 48px;
+                        align-items: center;
+                        padding: 64px 0;
+                    }
+
+                    .cronos-tc-portrait-ring {
+                        width: 440px;
+                        height: 440px;
+                        padding: 5px;
+                        border-radius: 10px;
+                        background: linear-gradient(135deg, #2563eb 0%, #9333ea 55%, #ec4899 100%);
+                    }
+
+                    .cronos-tc-portrait-frame {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 14px;
+                        overflow: hidden;
+                        background-color: #111827;
+                    }
+
+                    .cronos-tc-portrait-img {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        aspect-ratio: 1 / 1;
+                        object-fit: cover;
+                        object-position: top center;
+                    }
+
+                    .cronos-tc-quote {
+                        margin: 0 0 18px 0;
+                        max-width: 480px;
+                        font-size: 0.98rem;
+                        font-weight: 400;
+                        line-height: 1.58;
+                        color: #1f2937;
+                    }
+
+                    .cronos-tc-author {
+                        margin: 0 0 2px 0;
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        color: #0b0d12;
+                    }
+
+                    .cronos-tc-role {
+                        margin: 0;
+                        font-size: 0.82rem;
+                        font-weight: 400;
+                        color: #4b5563;
+                    }
+
+                    /* Directory Sections */
+                    .cronos-tc-directory {
+                        padding-top: 64px;
+                    }
+
+                    .cronos-tc-directory-heading {
+                        margin: 0 0 40px 0;
+                        font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+                        font-weight: 600;
+                        line-height: 1.25;
+                        letter-spacing: -0.02em;
+                        color: #0b0d12;
+                    }
+
+                    .cronos-tc-category {
+                        padding-bottom: 36px;
+                        margin-bottom: 36px;
+                        border-bottom: 1px solid #f1f5f9;
+                    }
+
+                    .cronos-tc-category:last-child {
+                        border-bottom: none;
+                        margin-bottom: 0;
+                        padding-bottom: 0;
+                    }
+
+                    .cronos-tc-category-title {
+                        margin: 0 0 6px 0;
+                        font-size: 1.12rem;
+                        font-weight: 600;
+                        line-height: 1.3;
+                        color: #0b0d12;
+                    }
+
+                    .cronos-tc-category-desc {
+                        margin: 0 0 14px 0;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        line-height: 1.5;
+                        color: #4b5563;
+                    }
+
+                    .cronos-tc-list {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                    }
+
+                    .cronos-tc-item {
+                        position: relative;
+                        padding-left: 14px;
+                        font-size: 0.6rem;
+                        line-height: 1.45;
+                        color: #2563eb;
+                    }
+
+                    .cronos-tc-item::before {
+                        content: '•';
+                        position: absolute;
+                        left: 2px;
+                        top: 4px;
+                        color: #000000;
+                    }
+
+                    .cronos-tc-link {
+                        font-size: 1rem;
+                        color: #1d4ed8;text-decoration: none;
+                        border-bottom: 2px solid #1d4ed8;
+                        transition: color 0.18s ease, text-decoration-color 0.18s ease;
+                    }
+
+                    .cronos-tc-link:hover {
+                        color: #0f172a;
+                        text-decoration: underline;
+                        text-underline-offset: 3px;
+                    }
+
+                    @media (max-width: 820px) {
+                        .cronos-tc-overview {
+                            grid-template-columns: 1fr;
+                            gap: 28px;
+                            padding: 48px 0;
+                        }
+
+                        .cronos-tc-media-img {
+                            height: 220px;
+                        }
+
+                        .cronos-tc-commitment {
+                            grid-template-columns: 1fr;
+                            gap: 28px;
+                            padding: 48px 0;
+                        }
+
+                        .cronos-tc-portrait-ring {
+                            width: 200px;
+                            height: 200px;
+                        }
+                    }
+
+                    @media (max-width: 540px) {
+                        .cronos-tc-root {
+                            padding: 44px 18px 72px 18px;
+                        }
+                    }
+                </style>
+
+                <main class="cronos-tc-root">
+                    <div class="cronos-tc-container">
+                        <!-- Hero Header -->
+                        <header class="cronos-tc-hero">
+                            <h1 class="cronos-tc-title">Cronos Trust Center</h1>
+                            <p class="cronos-tc-subtitle">Earning trust through verifiable security</p>
+                            <a class="cronos-tc-hero-btn" href="#security">How we build for security</a>
+                        </header>
+
+                        <!-- Overview Section -->
+                        <section class="cronos-tc-overview" aria-label="Security architecture overview">
+                            <div>
+                                <h2 class="cronos-tc-section-heading">Designed to be the most secure foundation</h2>
+                                <p class="cronos-tc-body-copy">
+                                    Maintaining client trust is the foundation of our work at Cronos, and we know you rely on us to protect your most critical systems and data. That is why every layer of our engineering—from architecture and access controls to deployment pipelines and operations—is built to support resilient, verifiable security.
+                                </p>
+                                <p class="cronos-tc-body-copy">
+                                    Every system we deliver is structured to satisfy strict reliability, auditability, and data-protection expectations for growing businesses and regulated teams, backed by clear documentation and transparent operational practices.
+                                </p>
+                            </div>
+
+                            <div class="cronos-tc-media-box">
+                                <img
+                                    class="cronos-tc-media-img"
+                                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85"
+                                    alt="Abstract digital network nodes and luminous infrastructure visualization"
+                                >
+                            </div>
+                        </section>
+
+                        <!-- Leadership Commitment Section (Square Photo) -->
+                        <section class="cronos-tc-commitment" aria-label="Our commitment">
+                            <div class="cronos-tc-portrait-ring">
+                                <div class="cronos-tc-portrait-frame">
+                                    <img
+                                        class="cronos-tc-portrait-img"
+                                        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85"
+                                        alt="Executive leadership portrait in a square frame"
+                                    >
+                                </div>
+                            </div>
+
+                            <div>
+                                <h2 class="cronos-tc-section-heading">Our commitment</h2>
+                                <blockquote class="cronos-tc-quote">
+                                    “Delivering secure and exceptionally reliable systems to our clients is, and will forever remain, our top priority.”
+                                </blockquote>
+                                <p class="cronos-tc-author">Lefa Mofokeng</p>
+                                <p class="cronos-tc-role">Founder &amp; Lead Architect, Cronos</p>
+                            </div>
+                        </section>
+
+                        <!-- Governance & Assurance Directory -->
+                        <section class="cronos-tc-directory" aria-label="How we protect your systems and data">
+                            <h2 class="cronos-tc-directory-heading">How we protect your systems and data</h2>
+                            ${sectionsHtml}
+                        </section>
+                    </div>
+                </main>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-trust-center')) {
+            customElements.define('cronos-trust-center', CronosTrustCenter);
+        }
+    </script>
+</body>
+</html>
+
+<cronos-footer></cronos-footer>

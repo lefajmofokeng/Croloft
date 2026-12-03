@@ -62,6 +62,668 @@
 
 
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Docked Pricing Calculator Banner</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 220vh;
+            background-color: #ffffff;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-pricing-banner
+        href="/pricing"
+        eyebrow="Tailored Estimates"
+        heading="Avoid paying for features you don’t need—estimate your exact build in under a minute"
+        description="Every project has different moving parts. Configure only the capabilities, integrations, and scale you actually plan to use to see a clear estimate before you commit."
+        cta-label="Configure your pricing"
+        pill-label="Pricing"
+        hover-label="Configure your pricing"
+        scroll-threshold="0.4"
+        linger-delay="4500"
+    ></cronos-pricing-banner>
+
+    <script>
+        class CronosPricingBanner extends HTMLElement {
+            static get observedAttributes() {
+                return [
+                    'href',
+                    'eyebrow',
+                    'heading',
+                    'description',
+                    'cta-label',
+                    'pill-label',
+                    'hover-label',
+                    'scroll-threshold',
+                    'linger-delay'
+                ];
+            }
+
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._isOpen = false;
+                this._hasTriggeredOnce = false;
+                this._dismissedByUser = false;
+                this._lingerTimerId = null;
+                this._scrollRafId = null;
+            }
+
+            connectedCallback() {
+                this.render();
+                this._showQuietTrigger();
+                this._bindIntentTriggers();
+            }
+
+            disconnectedCallback() {
+                if (this._lingerTimerId !== null) {
+                    window.clearTimeout(this._lingerTimerId);
+                    this._lingerTimerId = null;
+                }
+                if (this._scrollRafId !== null) {
+                    window.cancelAnimationFrame(this._scrollRafId);
+                    this._scrollRafId = null;
+                }
+                if (this._cleanupTriggers) {
+                    this._cleanupTriggers();
+                }
+            }
+
+            attributeChangedCallback() {
+                if (this.shadowRoot && this.shadowRoot.innerHTML) {
+                    const wasOpen = this._isOpen;
+                    this.render();
+                    if (wasOpen) {
+                        this.open(true);
+                    } else {
+                        this._showQuietTrigger();
+                    }
+                }
+            }
+
+            _showQuietTrigger() {
+                const trigger = this.shadowRoot.querySelector('.cronos-pb-reopen');
+                if (trigger) {
+                    trigger.classList.add('is-visible');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            _bindIntentTriggers() {
+                const thresholdRaw = parseFloat(this.getAttribute('scroll-threshold') || '0.4');
+                const threshold = Number.isFinite(thresholdRaw)
+                    ? Math.min(0.95, Math.max(0.05, thresholdRaw))
+                    : 0.4;
+
+                const lingerRaw = parseInt(this.getAttribute('linger-delay') || '4500', 10);
+                const lingerDelay = Number.isFinite(lingerRaw) ? Math.max(500, lingerRaw) : 4500;
+
+                const triggerAutoOpen = () => {
+                    if (this._hasTriggeredOnce || this._dismissedByUser || this._isOpen) return;
+                    this._hasTriggeredOnce = true;
+                    this.open(true);
+                };
+
+                const checkScroll = () => {
+                    this._scrollRafId = null;
+                    if (this._hasTriggeredOnce || this._dismissedByUser) return;
+
+                    const docEl = document.documentElement;
+                    const scrollable = Math.max(1, docEl.scrollHeight - window.innerHeight);
+                    const progress = window.scrollY / scrollable;
+
+                    if (progress >= threshold) {
+                        triggerAutoOpen();
+                    }
+                };
+
+                const onScroll = () => {
+                    if (this._scrollRafId !== null) return;
+                    this._scrollRafId = window.requestAnimationFrame(checkScroll);
+                };
+
+                this._lingerTimerId = window.setTimeout(() => {
+                    triggerAutoOpen();
+                }, lingerDelay);
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                checkScroll();
+
+                this._cleanupTriggers = () => {
+                    window.removeEventListener('scroll', onScroll);
+                    if (this._lingerTimerId !== null) {
+                        window.clearTimeout(this._lingerTimerId);
+                    }
+                };
+            }
+
+            open(fromIntent = false) {
+                if (fromIntent) {
+                    this._hasTriggeredOnce = true;
+                }
+                this._dismissedByUser = false;
+                this._isOpen = true;
+
+                const dock = this.shadowRoot.querySelector('.cronos-pb-dock');
+                const trigger = this.shadowRoot.querySelector('.cronos-pb-reopen');
+                if (dock) {
+                    dock.classList.add('is-open');
+                    dock.setAttribute('aria-hidden', 'false');
+                }
+                if (trigger) {
+                    trigger.classList.remove('is-visible');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            close() {
+                this._dismissedByUser = true;
+                this._isOpen = false;
+
+                const dock = this.shadowRoot.querySelector('.cronos-pb-dock');
+                const trigger = this.shadowRoot.querySelector('.cronos-pb-reopen');
+                if (dock) {
+                    dock.classList.remove('is-open');
+                    dock.setAttribute('aria-hidden', 'true');
+                }
+                if (trigger) {
+                    trigger.classList.add('is-visible');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            render() {
+                const href = this.getAttribute('href') || '/pricing';
+                const heading =
+                    this.getAttribute('heading') ||
+                    'Avoid paying for features you don’t need—estimate your exact build in under a minute';
+                const description =
+                    this.getAttribute('description') ||
+                    'Every project has different moving parts. Configure only the capabilities, integrations, and scale you actually plan to use to see a clear estimate before you commit.';
+                const ctaLabel = this.getAttribute('cta-label') || 'Configure your pricing';
+                const pillLabel = this.getAttribute('pill-label') || 'Pricing';
+                const hoverLabel = this.getAttribute('hover-label') || 'Configure your pricing';
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-pb-dock,
+                    .cronos-pb-dock *,
+                    .cronos-pb-reopen,
+                    .cronos-pb-reopen * {
+                        box-sizing: border-box;
+                    }
+
+                    /* Fixed Bottom Pop-up Dock */
+                    .cronos-pb-dock {
+                        position: fixed;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        z-index: 9990;
+                        padding: 14px 20px 20px 20px;
+                        pointer-events: none;
+                        transform: translate3d(0, calc(100% + 36px), 0);
+                        opacity: 0;
+                        transition:
+                            transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.35s ease;
+                    }
+
+                    .cronos-pb-dock.is-open {
+                        transform: translate3d(0, 0, 0);
+                        opacity: 1;
+                    }
+
+                    /* Outer 1200px frame holds the banner and the external close button */
+                    .cronos-pb-frame {
+                        position: relative;
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        pointer-events: auto;
+                    }
+
+                    /* Close Button seated cleanly outside the top-right edge of the banner */
+                    .cronos-pb-close {
+                        position: absolute;
+                        top: -35px;
+                        right: 0;
+                        z-index: 4;
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 999px;
+                        border: 1px solid #cbd5e1;
+                        background-color: #ffffff;
+                        color: #0f172a;
+                        font-size: 1.05rem;
+                        line-height: 1;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+                        transition:
+                            background-color 0.2s ease,
+                            border-color 0.2s ease,
+                            color 0.2s ease,
+                            transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-pb-close:hover {
+                        background-color: #0f172a;
+                        border-color: #0f172a;
+                        color: #ffffff;
+                        transform: scale(1.08);
+                    }
+
+                    .cronos-pb-shell {
+                        position: relative;
+                        width: 100%;
+                        padding: 26px 36px 26px 32px;
+                        border-radius: 16px;
+                        background: linear-gradient(135deg, #0077cc 0%, #0066b3 100%);
+                        box-shadow: 0 18px 40px rgba(0, 102, 179, 0.24);
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 28px;
+                        overflow: hidden;
+                    }
+
+                    .cronos-pb-shell::after {
+                        content: '';
+                        position: absolute;
+                        right: -70px;
+                        top: -70px;
+                        width: 240px;
+                        height: 240px;
+                        border-radius: 50%;
+                        background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+                        pointer-events: none;
+                    }
+
+                    .cronos-pb-copy {
+                        position: relative;
+                        z-index: 1;
+                        max-width: 710px;
+                        text-align: left;
+                    }
+
+                    .cronos-pb-heading {
+                        margin: 0 0 8px 0;
+                        font-size: clamp(1.12rem, 1.85vw, 1.42rem);
+                        font-weight: 500;
+                        line-height: 1.2;
+                        letter-spacing: -0.02em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-pb-description {
+                        margin: 0;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        line-height: 1.48;
+                        color: rgba(255, 255, 255, 0.9);
+                    }
+
+                    .cronos-pb-actions {
+                        position: relative;
+                        z-index: 1;
+                        flex-shrink: 0;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-end;
+                        gap: 6px;
+                    }
+
+                    .cronos-pb-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 9px;
+                        padding: 13px 24px;
+                        border-radius: 999px;
+                        background-color: #0f172a;
+                        color: #ffffff;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        letter-spacing: -0.01em;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        transition:
+                            background-color 0.22s ease,
+                            transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                            box-shadow 0.22s ease;
+                    }
+
+                    .cronos-pb-btn:hover {
+                        background-color: #1d4ed8;
+                        transform: translateY(-2px);
+                        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.28);
+                    }
+
+                    .cronos-pb-arrow {
+                        display: inline-block;
+                        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-pb-btn:hover .cronos-pb-arrow {
+                        transform: translateX(3px);
+                    }
+
+                    /* Bottom-Right Pricing Chip Pill (stretches on hover to reveal full CTA) */
+                    .cronos-pb-reopen {
+                        position: fixed;
+                        right: 24px;
+                        bottom: 24px;
+                        z-index: 9989;
+                        height: 46px;
+                        padding: 0 16px 0 12px;
+                        border-radius: 999px;
+                        transform: translate3d(0, 24px, 0);
+                        opacity: 0;
+                        pointer-events: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 9px;
+                        overflow: hidden;
+                        border: 1px solid #bfdbfe;
+                        background: linear-gradient(135deg, #eef6ff 0%, #dbeafe 100%);
+                        color: #0f172a;
+                        font-family: inherit;
+                        font-size: 0.85rem;
+                        font-weight: 500;
+                        letter-spacing: -0.01em;
+                        white-space: nowrap;
+                        cursor: pointer;
+                        box-shadow:
+                            0 12px 28px rgba(15, 23, 42, 0.14),
+                            0 2px 8px rgba(37, 99, 235, 0.12);
+                        transition:
+                            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.25s ease,
+                            padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            background-color 0.22s ease,
+                            border-color 0.22s ease,
+                            color 0.22s ease,
+                            box-shadow 0.25s ease;
+                    }
+
+                    .cronos-pb-reopen.is-visible {
+                        transform: translate3d(0, 0, 0);
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+
+                    .cronos-pb-reopen:hover,
+                    .cronos-pb-reopen:focus-visible {
+                        padding: 0 18px 0 12px;
+                        background: #0f172a;
+                        border-color: #0f172a;
+                        color: #ffffff;
+                        transform: translate3d(0, -2px, 0);
+                        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22);
+                        outline: none;
+                    }
+
+                    .cronos-pb-reopen-icon {
+                        width: 26px;
+                        height: 26px;
+                        border-radius: 999px;
+                        background-color: rgba(255, 255, 255, 0.9);
+                        border: 1px solid #bfdbfe;
+                        color: #1d4ed8;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-shrink: 0;
+                        transition:
+                            background-color 0.22s ease,
+                            border-color 0.22s ease,
+                            color 0.22s ease;
+                    }
+
+                    .cronos-pb-reopen:hover .cronos-pb-reopen-icon,
+                    .cronos-pb-reopen:focus-visible .cronos-pb-reopen-icon {
+                        background-color: #2563eb;
+                        border-color: #2563eb;
+                        color: #ffffff;
+                    }
+
+                    .cronos-pb-reopen-short {
+                        display: inline-block;
+                        max-width: 80px;
+                        opacity: 1;
+                        overflow: hidden;
+                        transition:
+                            max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.2s ease,
+                            margin 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-pb-reopen:hover .cronos-pb-reopen-short,
+                    .cronos-pb-reopen:focus-visible .cronos-pb-reopen-short {
+                        max-width: 0;
+                        opacity: 0;
+                        margin-right: -9px;
+                    }
+
+                    .cronos-pb-reopen-expanded {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 7px;
+                        max-width: 0;
+                        opacity: 0;
+                        overflow: hidden;
+                        transition:
+                            max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.28s ease 0.06s;
+                    }
+
+                    .cronos-pb-reopen:hover .cronos-pb-reopen-expanded,
+                    .cronos-pb-reopen:focus-visible .cronos-pb-reopen-expanded {
+                        max-width: 210px;
+                        opacity: 1;
+                    }
+
+                    .cronos-pb-reopen-arrow {
+                        display: inline-block;
+                        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-pb-reopen:hover .cronos-pb-reopen-arrow,
+                    .cronos-pb-reopen:focus-visible .cronos-pb-reopen-arrow {
+                        transform: translateX(2px);
+                    }
+
+                    @media (max-width: 900px) {
+                        .cronos-pb-dock {
+                            padding: 14px 14px 14px 14px;
+                        }
+
+                        .cronos-pb-close {
+                            top: -35px;
+                            right: 0;
+                        }
+
+                        .cronos-pb-shell {
+                            flex-direction: column;
+                            align-items: flex-start;
+                            padding: 22px 24px;
+                            gap: 16px;
+                        }
+
+                        .cronos-pb-actions {
+                            align-items: flex-start;
+                            width: 100%;
+                        }
+
+                        .cronos-pb-reopen {
+                            right: 16px;
+                            bottom: 16px;
+                        }
+                    }
+
+                    @media (max-width: 540px) {
+                        .cronos-pb-description {
+                            font-size: 0.82rem;
+                        }
+
+                        .cronos-pb-btn {
+                            width: 100%;
+                        }
+
+                        .cronos-pb-reopen:hover,
+                        .cronos-pb-reopen:focus-visible {
+                            font-size: 0.8rem;
+                        }
+                    }
+                </style>
+
+                <!-- Bottom Pop-Up Banner -->
+                <aside
+                    class="cronos-pb-dock"
+                    role="region"
+                    aria-label="Pricing calculator banner"
+                    aria-hidden="true"
+                >
+                    <div class="cronos-pb-frame">
+                        <button
+                            type="button"
+                            class="cronos-pb-close"
+                            aria-label="Minimize pricing banner"
+                            title="Minimize"
+                        >
+                            &times;
+                        </button>
+
+                        <div class="cronos-pb-shell">
+                            <div class="cronos-pb-copy">
+                                <h2 class="cronos-pb-heading">${heading}</h2>
+                                <p class="cronos-pb-description">${description}</p>
+                            </div>
+
+                            <div class="cronos-pb-actions">
+                                <a class="cronos-pb-btn" href="${href}">
+                                    <span>${ctaLabel}</span>
+                                    <span class="cronos-pb-arrow" aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Bottom-Right Pricing Chip Pill (stretches smoothly on hover) -->
+                <button
+                    type="button"
+                    class="cronos-pb-reopen"
+                    aria-label="Configure your pricing"
+                    title="Configure your pricing"
+                    aria-expanded="false"
+                >
+                    <span class="cronos-pb-reopen-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                            <rect x="2.5" y="1.5" width="11" height="13" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                            <rect x="4.75" y="3.75" width="6.5" height="2.5" rx="0.75" fill="currentColor"/>
+                            <circle cx="5.5" cy="8.75" r="0.9" fill="currentColor"/>
+                            <circle cx="8" cy="8.75" r="0.9" fill="currentColor"/>
+                            <circle cx="10.5" cy="8.75" r="0.9" fill="currentColor"/>
+                            <circle cx="5.5" cy="11.5" r="0.9" fill="currentColor"/>
+                            <circle cx="8" cy="11.5" r="0.9" fill="currentColor"/>
+                            <circle cx="10.5" cy="11.5" r="0.9" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <span class="cronos-pb-reopen-short">${pillLabel}</span>
+                    <span class="cronos-pb-reopen-expanded">
+                        <span>${hoverLabel}</span>
+                        <span class="cronos-pb-reopen-arrow" aria-hidden="true">&rarr;</span>
+                    </span>
+                </button>
+                `;
+
+                const closeBtn = this.shadowRoot.querySelector('.cronos-pb-close');
+                const reopenBtn = this.shadowRoot.querySelector('.cronos-pb-reopen');
+
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => this.close());
+                }
+                if (reopenBtn) {
+                    reopenBtn.addEventListener('click', () => this.open(false));
+                }
+            }
+        }
+
+        if (!customElements.get('cronos-pricing-banner')) {
+            customElements.define('cronos-pricing-banner', CronosPricingBanner);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -319,6 +981,962 @@ document.addEventListener("DOMContentLoaded", function() {
     }, 4000); // Change text every 4 seconds
 });
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Circular Customer Stories Rail</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0e10;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-stories-rail></cronos-stories-rail>
+
+    <script>
+        class CronosStoriesRail extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._activeIndex = 2; // Starts on 3/5 centered with cards on both sides
+                this._isDragging = false;
+                this._dragStartX = 0;
+                this._dragDeltaX = 0;
+                this._wheelCooldown = false;
+            }
+
+            get STORIES() {
+                return [
+                    {
+                        category: 'Enterprise AI',
+                        brandText: 'CROLOFT',
+                        title: 'Croloft is the end-to-end platform for enterprises to build AI agents',
+                        href: '#story-croloft',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85'
+                    },
+                    {
+                        category: 'Higher Education',
+                        brandText: 'MALUTI TVET',
+                        title: 'Modernizing academic portals and campus operations across eight campuses',
+                        href: '#story-maluti',
+                        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85'
+                    },
+                    {
+                        category: 'Logistics & Mobility',
+                        brandText: 'DOORDASH',
+                        title: 'DoorDash optimizes physical AI on AWS to deliver your local orders',
+                        href: '#story-doordash',
+                        image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=85'
+                    },
+                    {
+                        category: 'Fintech & Data',
+                        brandText: 'CRONOS PAY',
+                        title: 'Real-time payment routing and live settlement telemetry at high scale',
+                        href: '#story-cronos-pay',
+                        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85'
+                    },
+                    {
+                        category: 'Cloud Architecture',
+                        brandText: 'INFRA LABS',
+                        title: 'Zero-downtime multi-region deployments built for mission-critical teams',
+                        href: '#story-infra-labs',
+                        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85'
+                    }
+                ];
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._layoutCircular(false);
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _bindEvents() {
+                const prevBtn = this.shadowRoot.querySelector('.cronos-sr-arrow--prev');
+                const nextBtn = this.shadowRoot.querySelector('.cronos-sr-arrow--next');
+                const viewport = this.shadowRoot.querySelector('.cronos-sr-viewport');
+
+                const onPrev = () => this.step(-1);
+                const onNext = () => this.step(1);
+
+                if (prevBtn) prevBtn.addEventListener('click', onPrev);
+                if (nextBtn) nextBtn.addEventListener('click', onNext);
+
+                const onPointerDown = (e) => {
+                    if (e.target.closest('a, button')) return;
+                    this._isDragging = true;
+                    this._dragStartX = e.clientX;
+                    this._dragDeltaX = 0;
+                    if (viewport) viewport.classList.add('is-dragging');
+                };
+
+                const onPointerMove = (e) => {
+                    if (!this._isDragging) return;
+                    this._dragDeltaX = e.clientX - this._dragStartX;
+                };
+
+                const onPointerUp = () => {
+                    if (!this._isDragging) return;
+                    this._isDragging = false;
+                    if (viewport) viewport.classList.remove('is-dragging');
+
+                    if (Math.abs(this._dragDeltaX) > 45) {
+                        this.step(this._dragDeltaX < 0 ? 1 : -1);
+                    }
+                    this._dragDeltaX = 0;
+                };
+
+                const onWheel = (e) => {
+                    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20) {
+                        e.preventDefault();
+                        if (this._wheelCooldown) return;
+                        this._wheelCooldown = true;
+                        this.step(e.deltaX > 0 ? 1 : -1);
+                        window.setTimeout(() => {
+                            this._wheelCooldown = false;
+                        }, 420);
+                    }
+                };
+
+                const onResize = () => this._layoutCircular(false);
+
+                if (viewport) {
+                    viewport.addEventListener('pointerdown', onPointerDown);
+                    viewport.addEventListener('wheel', onWheel, { passive: false });
+                }
+                window.addEventListener('pointermove', onPointerMove, { passive: true });
+                window.addEventListener('pointerup', onPointerUp, { passive: true });
+                window.addEventListener('resize', onResize, { passive: true });
+
+                this._unbindEvents = () => {
+                    if (prevBtn) prevBtn.removeEventListener('click', onPrev);
+                    if (nextBtn) nextBtn.removeEventListener('click', onNext);
+                    if (viewport) {
+                        viewport.removeEventListener('pointerdown', onPointerDown);
+                        viewport.removeEventListener('wheel', onWheel);
+                    }
+                    window.removeEventListener('pointermove', onPointerMove);
+                    window.removeEventListener('pointerup', onPointerUp);
+                    window.removeEventListener('resize', onResize);
+                };
+            }
+
+            _getCircularOffset(index, active, total) {
+                let diff = index - active;
+                const half = total / 2;
+                if (diff > half) diff -= total;
+                if (diff < -half) diff += total;
+                return diff;
+            }
+
+            step(delta) {
+                const count = this.STORIES.length;
+                if (count === 0) return;
+                this._activeIndex = (this._activeIndex + delta + count) % count;
+                this._layoutCircular(true);
+            }
+
+            _layoutCircular(animate = true) {
+                const slides = Array.from(this.shadowRoot.querySelectorAll('.cronos-sr-slide'));
+                const counter = this.shadowRoot.querySelector('.cronos-sr-counter');
+                const viewport = this.shadowRoot.querySelector('.cronos-sr-viewport');
+
+                if (!slides.length || !viewport) return;
+
+                const total = slides.length;
+                const viewWidth = viewport.clientWidth || window.innerWidth;
+                const isMobile = window.innerWidth <= 768;
+
+                const cardWidth = isMobile
+                    ? Math.min(viewWidth * 0.9, 580)
+                    : Math.min(viewWidth * 0.76, 1140);
+                const gap = isMobile ? 16 : 28;
+                const stepDistance = cardWidth + gap;
+
+                slides.forEach((slide, idx) => {
+                    const rel = this._getCircularOffset(idx, this._activeIndex, total);
+                    const isCenter = rel === 0;
+                    const isAdjacent = Math.abs(rel) === 1;
+
+                    const x = rel * stepDistance;
+                    const scale = isCenter ? 1.05 : isAdjacent ? 0.94 : 0.88;
+                    const zIndex = isCenter ? 5 : isAdjacent ? 3 : 1;
+
+                    slide.style.width = `${cardWidth}px`;
+                    slide.style.marginLeft = `${-cardWidth / 2}px`;
+                    slide.style.zIndex = String(zIndex);
+
+                    if (!animate) {
+                        slide.style.transition = 'none';
+                    } else {
+                        slide.style.transition = '';
+                    }
+
+                    slide.style.transform = `translate3d(${x}px, 0, 0) scale(${scale})`;
+
+                    if (!animate) {
+                        slide.getBoundingClientRect();
+                        slide.style.transition = '';
+                    }
+
+                    slide.classList.toggle('is-center', isCenter);
+                });
+
+                if (counter) {
+                    counter.textContent = `${this._activeIndex + 1}/${total}`;
+                }
+            }
+
+            render() {
+                const slidesHtml = this.STORIES.map((story, idx) => {
+                    const isCenter = idx === this._activeIndex ? 'is-center' : '';
+                    return `
+                        <article class="cronos-sr-slide ${isCenter}">
+                            <a class="cronos-sr-card" href="${story.href}" style="background-image: linear-gradient(90deg, rgba(10,12,16,0.78) 0%, rgba(10,12,16,0.28) 58%, rgba(10,12,16,0.12) 100%), linear-gradient(180deg, rgba(10,12,16,0.15) 0%, rgba(10,12,16,0.72) 100%), url('${story.image}');">
+                                <span class="cronos-sr-tag">${story.category}</span>
+
+                                <div class="cronos-sr-overlay">
+                                    <div class="cronos-sr-brand">${story.brandText}</div>
+                                    <h3 class="cronos-sr-story-title">${story.title}</h3>
+
+                                    <span class="cronos-sr-cta" aria-label="View the story">
+                                        <span class="cronos-sr-cta-icon" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                <path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                        <span class="cronos-sr-cta-pull">
+                                            <span class="cronos-sr-cta-text">View the story</span>
+                                        </span>
+                                    </span>
+                                </div>
+                            </a>
+                        </article>
+                    `;
+                }).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #0d0e10;
+                        color: #ffffff;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-sr-root,
+                    .cronos-sr-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-sr-root {
+                        width: 100%;
+                        padding: 84px 0 72px 0;
+                        background-color: #0d0e10;
+                        color: #ffffff;
+                        overflow: clip;
+                    }
+
+                    /* Header Row */
+                    .cronos-sr-header {
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto 44px auto;
+                        padding: 0 28px;
+                    }
+
+                    .cronos-sr-heading {
+                        margin: 0 0 18px 0;
+                        max-width: 860px;
+                        font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+                        font-weight: 500;
+                        line-height: 1;
+                        letter-spacing: -0.025em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-sr-subrow {
+                        display: flex;
+                        align-items: flex-end;
+                        justify-content: space-between;
+                        gap: 24px;
+                    }
+
+                    .cronos-sr-subcopy {
+                        margin: 0;
+                        max-width: 740px;
+                        font-size: 0.96rem;
+                        font-weight: 400;
+                        line-height: 1.5;
+                        color: #d1d5db;
+                    }
+
+                    .cronos-sr-more-link {
+                        flex-shrink: 0;
+                        color: #ffffff;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        text-decoration: underline;
+                        text-underline-offset: 5px;
+                        text-decoration-color: rgba(255, 255, 255, 0.55);
+                        transition: text-decoration-color 0.2s ease, opacity 0.2s ease;
+                    }
+
+                    .cronos-sr-more-link:hover {
+                        text-decoration-color: #ffffff;
+                        opacity: 0.9;
+                    }
+
+                    /* Circular Stage */
+                    .cronos-sr-viewport {
+                        position: relative;
+                        width: 100%;
+                        height: clamp(440px, 49vw, 640px);
+                        overflow: hidden;
+                        cursor: grab;
+                        user-select: none;
+                    }
+
+                    .cronos-sr-viewport.is-dragging {
+                        cursor: grabbing;
+                    }
+
+                    .cronos-sr-stage {
+                        position: relative;
+                        width: 100%;
+                        height: 100%;
+                    }
+
+                    .cronos-sr-slide {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        margin-top: calc(clamp(395px, 44vw, 575px) / -2);
+                        height: clamp(395px, 44vw, 575px);
+                        transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+                        will-change: transform;
+                    }
+
+                    .cronos-sr-card {
+                        position: relative;
+                        display: flex;
+                        align-items: flex-end;
+                        width: 100%;
+                        height: 100%;
+                        padding: 46px 52px;
+                        background-size: cover;
+                        background-position: center;
+                        background-color: #181a1f;
+                        text-decoration: none;
+                        color: #ffffff;
+                        border-radius: 12px;
+                        overflow: hidden;
+                    }
+
+                    .cronos-sr-tag {
+                        position: absolute;
+                        top: 24px;
+                        left: 24px;
+                        padding: 5px 10px;
+                        background-color: #121417;
+                        color: #f3f4f6;
+                        font-size: 0.74rem;
+                        font-weight: 400;
+                        letter-spacing: 0.01em;
+                        line-height: 1.2;
+                    }
+
+                    .cronos-sr-overlay {
+                        position: relative;
+                        z-index: 2;
+                        max-width: 720px;
+                        text-align: left;
+                    }
+
+                    .cronos-sr-brand {
+                        margin-bottom: 14px;
+                        font-size: 1.2rem;
+                        font-weight: 700;
+                        letter-spacing: 0.14em;
+                        text-transform: uppercase;
+                        color: #ffffff;
+                    }
+
+                    .cronos-sr-story-title {
+                        margin: 0 0 22px 0;
+                        font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+                        font-weight: 500;
+                        line-height: 1.2;
+                        letter-spacing: -0.02em;
+                        color: #ffffff;
+                    }
+
+                    /* SVG Arrow at rest; pulls "View the story" from left on hover */
+                    .cronos-sr-cta {
+                        display: inline-flex;
+                        align-items: center;
+                        height: 36px;
+                        padding: 0 10px 0 2px;
+                        color: #ffffff;
+                        font-size: 0.9rem;
+                        font-weight: 400;
+                    }
+
+                    .cronos-sr-cta-icon {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 28px;
+                        height: 28px;
+                        flex-shrink: 0;
+                        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-sr-cta-pull {
+                        display: inline-flex;
+                        align-items: center;
+                        max-width: 0;
+                        opacity: 0;
+                        overflow: hidden;
+                        transform: translate3d(-14px, 0, 0);
+                        transition:
+                            max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.28s ease 0.05s,
+                            transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                            margin-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-sr-cta-text {
+                        white-space: nowrap;
+                    }
+
+                    .cronos-sr-card:hover .cronos-sr-cta-pull,
+                    .cronos-sr-card:focus-visible .cronos-sr-cta-pull {
+                        max-width: 140px;
+                        opacity: 1;
+                        margin-left: 6px;
+                        transform: translate3d(0, 0, 0);
+                    }
+
+                    .cronos-sr-card:hover .cronos-sr-cta-icon,
+                    .cronos-sr-card:focus-visible .cronos-sr-cta-icon {
+                        transform: translate3d(2px, 0, 0);
+                    }
+
+                    /* Centered Counter Pill Below Rail */
+                    .cronos-sr-controls {
+                        display: flex;
+                        justify-content: center;
+                        margin-top: 26px;
+                        padding: 0 24px;
+                    }
+
+                    .cronos-sr-pill {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 18px;
+                        height: 40px;
+                        padding: 0 14px;
+                        border-radius: 50px;
+                        background-color: #ffffff;
+                        color: #111827;
+                    }
+
+                    .cronos-sr-arrow {
+                        background: none;
+                        border: none;
+                        color: #111827;
+                        font-size: 1rem;
+                        line-height: 1;
+                        padding: 4px 6px;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: transform 0.18s ease, opacity 0.18s ease;
+                    }
+
+                    .cronos-sr-arrow:hover {
+                        transform: scale(1.15);
+                        opacity: 0.75;
+                    }
+
+                    .cronos-sr-counter {
+                        min-width: 30px;
+                        text-align: center;
+                        font-size: 0.82rem;
+                        font-weight: 500;
+                        color: #111827;
+                        font-variant-numeric: tabular-nums;
+                    }
+
+                    @media (max-width: 768px) {
+                        .cronos-sr-root {
+                            padding: 60px 0 56px 0;
+                        }
+
+                        .cronos-sr-header {
+                            padding: 0 20px;
+                        }
+
+                        .cronos-sr-subrow {
+                            flex-direction: column;
+                            align-items: flex-start;
+                            gap: 14px;
+                        }
+
+                        .cronos-sr-viewport {
+                            height: 420px;
+                        }
+
+                        .cronos-sr-slide {
+                            margin-top: -190px;
+                            height: 380px;
+                        }
+
+                        .cronos-sr-card {
+                            padding: 28px 24px;
+                        }
+
+                        .cronos-sr-tag {
+                            top: 16px;
+                            left: 16px;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-sr-root" aria-label="Featured customer stories">
+                    <div class="cronos-sr-header">
+                        <h2 class="cronos-sr-heading">
+                            From startups to enterprise teams, builders ship reliable systems with Croloft
+                        </h2>
+                        <div class="cronos-sr-subrow">
+                            <p class="cronos-sr-subcopy">
+                                Join the teams who trust Croloft to turn complex ideas into production software, from custom web platforms to automated workflows and tailored cloud setups.
+                            </p>
+                            <a class="cronos-sr-more-link" href="#all-stories">View more stories</a>
+                        </div>
+                    </div>
+
+                    <div class="cronos-sr-viewport">
+                        <div class="cronos-sr-stage">
+                            ${slidesHtml}
+                        </div>
+                    </div>
+
+                    <div class="cronos-sr-controls">
+                        <div class="cronos-sr-pill">
+                            <button type="button" class="cronos-sr-arrow cronos-sr-arrow--prev" aria-label="Previous story">
+                                &lsaquo;
+                            </button>
+                            <span class="cronos-sr-counter">${this._activeIndex + 1}/${this.STORIES.length}</span>
+                            <button type="button" class="cronos-sr-arrow cronos-sr-arrow--next" aria-label="Next story">
+                                &rsaquo;
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-stories-rail')) {
+            customElements.define('cronos-stories-rail', CronosStoriesRail);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Next Leap Forward</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0f0f10;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-next-leap></cronos-next-leap>
+
+    <script>
+        class CronosNextLeap extends HTMLElement {
+            static get observedAttributes() {
+                return ['heading', 'subheading'];
+            }
+
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            get CARDS() {
+                return [
+                    {
+                        title: 'Your next big idea starts with Cronos',
+                        description: 'Configure your architecture and launch your build in minutes',
+                        linkLabel: 'Get started',
+                        href: '/pricing',
+                        image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1400&q=85',
+                        alt: 'Developer wearing headphones working at a multi-screen workstation'
+                    },
+                    {
+                        title: 'Turn technical vision into production systems',
+                        description: 'Explore our architecture playbooks, prototypes, and case studies',
+                        linkLabel: 'Explore builds',
+                        href: '#stories',
+                        image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=85',
+                        alt: 'Architect presenting system workflows to an engaged audience'
+                    }
+                ];
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            attributeChangedCallback() {
+                if (this.shadowRoot && this.shadowRoot.innerHTML) {
+                    this.render();
+                }
+            }
+
+            render() {
+                const heading = this.getAttribute('heading') || 'Take the next leap forward';
+                const subheading =
+                    this.getAttribute('subheading') ||
+                    'From architectural vision to shipping your next production build';
+
+                const cardsHtml = this.CARDS.map(
+                    (card) => `
+                    <article class="cronos-nl-card">
+                        <a class="cronos-nl-media-link" href="${card.href}" tabindex="-1" aria-hidden="true">
+                            <div class="cronos-nl-media">
+                                <img
+                                    class="cronos-nl-img"
+                                    src="${card.image}"
+                                    alt="${card.alt}"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </a>
+
+                        <div class="cronos-nl-body">
+                            <h3 class="cronos-nl-card-title">
+                                <a class="cronos-nl-title-link" href="${card.href}">${card.title}</a>
+                            </h3>
+                            <p class="cronos-nl-card-desc">${card.description}</p>
+                            <a class="cronos-nl-cta" href="${card.href}">${card.linkLabel}</a>
+                        </div>
+                    </article>
+                `
+                ).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #0f0f10;
+                        color: #ffffff;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-nl-root,
+                    .cronos-nl-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-nl-root {
+                        width: 100%;
+                        background-color: #0f0f10;
+                        padding: 80px 24px 88px 24px;
+                    }
+
+                    .cronos-nl-container {
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                    }
+
+                    /* Header Block */
+                    .cronos-nl-header {
+                        margin-bottom: 40px;
+                        text-align: left;
+                    }
+
+                    .cronos-nl-heading {
+                        margin: 0 0 12px 0;
+                        font-size: clamp(1.75rem, 3vw, 2.35rem);
+                        font-weight: 600;
+                        line-height: 1.18;
+                        letter-spacing: -0.025em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-nl-subheading {
+                        margin: 0;
+                        font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+                        font-weight: 400;
+                        line-height: 1.5;
+                        color: #d1d5db;
+                    }
+
+                    /* 2-Column Equal Grid */
+                    .cronos-nl-grid {
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 36px;
+                        align-items: start;
+                    }
+
+                    .cronos-nl-card {
+                        display: flex;
+                        flex-direction: column;
+                        text-align: left;
+                    }
+
+                    .cronos-nl-media-link {
+                        display: block;
+                        text-decoration: none;
+                        margin-bottom: 22px;
+                    }
+
+                    .cronos-nl-media {
+                        width: 100%;
+                        aspect-ratio: 16 / 10;
+                        border-radius: 12px;
+                        overflow: hidden;
+                        background-color: #1c1d21;
+                    }
+
+                    .cronos-nl-img {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+                        will-change: transform;
+                    }
+
+                    .cronos-nl-card:hover .cronos-nl-img {
+                        transform: scale(1.03);
+                    }
+
+                    .cronos-nl-body {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+
+                    .cronos-nl-card-title {
+                        margin: 0 0 8px 0;
+                        font-size: clamp(1.12rem, 1.5vw, 1.28rem);
+                        font-weight: 600;
+                        line-height: 1.3;
+                        letter-spacing: -0.015em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-nl-title-link {
+                        color: inherit;
+                        text-decoration: none;
+                    }
+
+                    .cronos-nl-card-desc {
+                        margin: 0 0 12px 0;
+                        font-size: 0.9rem;
+                        font-weight: 400;
+                        line-height: 1.5;
+                        color: #cbd5e1;
+                    }
+
+                    .cronos-nl-cta {
+                        display: inline-block;
+                        font-size: 0.88rem;
+                        font-weight: 500;
+                        color: #539fe5;
+                        text-decoration: underline;
+                        text-underline-offset: 4px;
+                        text-decoration-thickness: 1.5px;
+                        transition: color 0.18s ease;
+                    }
+
+                    .cronos-nl-cta:hover {
+                        color: #8cc4ff;
+                    }
+
+                    @media (max-width: 768px) {
+                        .cronos-nl-root {
+                            padding: 56px 18px 64px 18px;
+                        }
+
+                        .cronos-nl-header {
+                            margin-bottom: 28px;
+                        }
+
+                        .cronos-nl-grid {
+                            grid-template-columns: 1fr;
+                            gap: 32px;
+                        }
+
+                        .cronos-nl-media-link {
+                            margin-bottom: 16px;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-nl-root" aria-label="${heading}">
+                    <div class="cronos-nl-container">
+                        <header class="cronos-nl-header">
+                            <h2 class="cronos-nl-heading">${heading}</h2>
+                            <p class="cronos-nl-subheading">${subheading}</p>
+                        </header>
+
+                        <div class="cronos-nl-grid">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-next-leap')) {
+            customElements.define('cronos-next-leap', CronosNextLeap);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
 
 
 
@@ -3079,713 +4697,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IT Company – Case Studies Carousel</title>
-  
-  <style>
-    /* ═══════════════════════════════════════════════════════════
-       PREFIX: .itco-cs__  |  IDs: itco-cs-*
-       Self-contained — zero global styles.
-       White background. Header + carousel layout.
-       No auto-scroll. Seamless infinite loop. Rainbow glow.
-    ═══════════════════════════════════════════════════════════ */
-
-    /* ── Circular Std self-hosted (uncomment if available)
-    @font-face { font-family:'Circular Std'; src:url('/fonts/CircularStd-Book.woff2') format('woff2'); font-weight:400; }
-    @font-face { font-family:'Circular Std'; src:url('/fonts/CircularStd-Medium.woff2') format('woff2'); font-weight:500; }
-    @font-face { font-family:'Circular Std'; src:url('/fonts/CircularStd-Bold.woff2') format('woff2'); font-weight:700; }
-    ── */
-
-    @keyframes itco-rbspin {
-      0%   { background-position: 0%   50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0%   50%; }
-    }
-    @keyframes itco-rbpulse {
-      0%, 100% { opacity: .82; }
-      50%       { opacity: 1;   }
-    }
-
-    /* ─── ROOT ───────────────────────────────────────────────── */
-    .itco-cs__root {
-      --itco-font:    'Circular Std', 'Helvetica Neue', sans-serif;
-      --itco-bg:      #ffffff;
-      --itco-white:   #ffffff;
-      --itco-text:    #000000;
-      --itco-muted:   #4a5568;
-      --itco-link:    #0073bb;
-      --itco-radius:  28px;
-      --itco-gap:     1px;
-      --itco-ease:    650ms cubic-bezier(0.42, 0, 0.18, 1);
-      --itco-peek:    120px;
-      --itco-max:     1200px;
-
-      font-family: var(--itco-font);
-      background: var(--itco-bg);
-      padding: 200px 0 200px 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      -webkit-font-smoothing: antialiased;
-      overflow: hidden;
-      position: relative;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    /* ─── HEADER SECTION ─────────────────────────────────────── */
-    .itco-cs__header {
-      width: 100%;
-      max-width: var(--itco-max);
-      padding-bottom: 20px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-
-    .itco-cs__header-text {
-      flex: 1;
-      max-width: 100%;
-    }
-
-    .itco-cs__header-title {
-      font-size: 2.4rem;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--itco-text);
-      margin: 0 0 14px;
-    }
-
-    /* ─── TRACK OUTER ────────────────────────────────────────── */
-    .itco-cs__track-outer {
-      width: 100%;
-      padding: 22px 0 26px;
-      overflow: visible;
-      position: relative;
-    }
-
-    /* ─── SLIDING TRACK ──────────────────────────────────────── */
-    .itco-cs__track {
-      display: flex;
-      will-change: transform;
-    }
-
-    /* ─── SLIDE ──────────────────────────────────────────────── */
-    .itco-cs__slide {
-      flex: 0 0 auto;
-      border-radius: var(--itco-radius);
-      overflow: hidden;
-      position: relative;
-      cursor: pointer;
-      transition:
-        transform var(--itco-ease),
-        opacity  var(--itco-ease);
-      transform: scale(0.91);
-      opacity: 1;
-    }
-
-    /* --- Imprinted Neon Rainbow Shadow Animation --- */
-  @keyframes awslm-vibrant-rainbow {
-    0% { box-shadow: 0 8px 30px rgb(236, 72, 154), 0 0 15px rgb(138, 92, 246); }
-    33% { box-shadow: 0 8px 30px rgb(59, 131, 246), 0 0 15px rgb(6, 181, 212); }
-    66% { box-shadow: 0 8px 30px rgb(245, 159, 11), 0 0 15px rgb(236, 72, 154); }
-    100% { box-shadow: 0 8px 30px rgb(236, 72, 154), 0 0 15px rgba(138, 92, 246, 0.933); }
-  }
-
-  .itco-cs__slide:hover {
-    animation: awslm-vibrant-rainbow 3s linear infinite;
-  }
-
-    /* Active */
-    .itco-cs__slide--active {
-      transform: scale(1);
-      opacity: 1;
-      overflow: visible;
-    }
-    .itco-cs__slide--active .itco-cs__slide-inner {
-      border-radius: var(--itco-radius);
-      overflow: hidden;
-    }
-    .itco-cs__slide--active::before { opacity: 1; }
-    .itco-cs__slide--active .itco-cs__slide-glow { opacity: 0.55; }
-
-    /* ─── SLIDE INNER ────────────────────────────────────────── */
-    .itco-cs__slide-inner {
-      border-radius: var(--itco-radius);
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* ─── BG IMAGE ───────────────────────────────────────────── */
-    .itco-cs__slide-img {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-    .itco-cs__slide-img img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* ─── OVERLAY ────────────────────────────────────────────── */
-    .itco-cs__slide-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        20deg,
-        rgb(5, 12, 24) 0%,
-        rgba(5, 12, 24, 0.674) 36%,
-        rgba(5, 12, 24, 0) 62%,
-        transparent 100%
-      );
-    }
-
-    /* ─── SLIDE BODY ─────────────────────────────────────────── */
-    .itco-cs__slide-body {
-      position: relative;
-      z-index: 2;
-      aspect-ratio: 13 / 7;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 40px 104px 120px;
-    }
-
-    /* ─── BADGE ──────────────────────────────────────────────── */
-    .itco-cs__badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .itco-cs__badge-icon {
-      width: 36px; height: 36px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #00cfff, #7b2fff);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .itco-cs__badge-icon svg {
-      width: 19px; height: 19px;
-      fill: var(--itco-white);
-    }
-    .itco-cs__badge-name {
-      font-size: .98rem;
-      font-weight: 500;
-      color: var(--itco-white);
-    }
-    .itco-cs__badge-pill {
-      font-size: .64rem;
-      font-weight: 500;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 20px;
-      background: rgba(255,255,255,.1);
-      color: rgba(255,255,255,.75);
-      border: 1px solid rgba(255,255,255,.18);
-    }
-
-    /* ─── HEADLINE ───────────────────────────────────────────── */
-    .itco-cs__headline {
-      font-size: clamp(1.1rem, 2.2vw, 3rem);
-      font-weight: 400;
-      line-height: 1.3;
-      color: var(--itco-white);
-      max-width: 750px;
-      margin-bottom: 20px;
-      letter-spacing: -.015em;
-    }
-
-    /* ─── CTA ────────────────────────────────────────────────── */
-    .itco-cs__cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1rem;
-      font-weight: 400;
-      text-decoration: none;
-      transition: gap .2s; background: #fff; border-radius: 50px; color: #000; width: fit-content; padding: 10px 25px;
-    }
-    .itco-cs__cta:hover { gap: 14px; }
-    .itco-cs__cta svg {
-      width: 16px; height: 16px;
-      stroke: #000;
-      flex-shrink: 0;
-    }
-
-    /* ─── PAGINATION PILL ────────────────────────────────────── */
-    .itco-cs__pagination {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-top: 6px;
-      /* On white bg: darker pill */
-      background: #0f1b2d;
-      border-radius: 40px;
-      padding: 6px 6px;
-      border: none;
-      position: relative;
-      z-index: 10;
-    }
-    .itco-cs__pag-btn {
-      width: 38px; height: 38px;
-      background: none;
-      border: none;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: background .15s;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .itco-cs__pag-btn:hover  { background: rgba(255,255,255,.1); }
-    .itco-cs__pag-btn:active { background: rgba(255,255,255,.18); }
-    .itco-cs__pag-btn svg {
-      width: 35px; height: 35px;
-      stroke: rgba(255,255,255,.85);
-    }
-    .itco-cs__pag-label {
-      font-family: var(--itco-font);
-      font-size: 1.1rem;
-      font-weight: 400;
-      color: var(--itco-white);
-      min-width: 44px;
-      text-align: center;
-      letter-spacing: .05em;
-    }
-
-    /* ═══════════════════════════════════════════════════════
-       RESPONSIVE
-    ═══════════════════════════════════════════════════════ */
-
-    /* Tablet */
-    @media (max-width: 900px) {
-      .itco-cs__root {
-        --itco-peek: 70px;
-        --itco-gap:  14px;
-        padding: 40px 0 48px;
-      }
-      .itco-cs__header {
-        padding: 0 32px 32px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-      .itco-cs__slide-body {
-        aspect-ratio: 16 / 8;
-        padding: 28px 30px 32px;
-      }
-      .itco-cs__badge { margin-bottom: 14px; }
-    }
-
-    /* Mobile */
-    @media (max-width: 768px) {
-      .itco-cs__root {
-        --itco-peek:   10px;
-        --itco-gap:    1px;
-        --itco-radius: 14px;
-        padding: 28px 20px 36px;
-      }
-      .itco-cs__header {
-        padding: 0 20px 24px;
-        gap: 12px;
-      }
-      .itco-cs__header-title {
-        font-size: 1.25rem;
-      }
-      .itco-cs__slide-body {
-        aspect-ratio: 1.4 / 4;
-        padding: 18px 18px 22px; gap: 2px;
-      }
-      .itco-cs__badge { margin-bottom: 10px; gap: 7px; }
-      .itco-cs__badge-icon { width: 30px; height: 30px; border-radius: 7px; }
-      .itco-cs__badge-icon svg { width: 15px; height: 15px; }
-      .itco-cs__badge-name { font-size: .82rem; }
-      .itco-cs__badge-pill { font-size: .58rem; padding: 2px 8px; }
-      .itco-cs__headline {
-        font-size: clamp(1.5rem, 4vw, 1.15rem);
-        margin-bottom: 12px;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .itco-cs__cta { font-size: .8rem; }
-      .itco-cs__pag-btn { width: 34px; height: 34px; }
-      .itco-cs__pag-label { font-size: .78rem; min-width: 36px; }
-      .itco-cs__slide-glow { filter: blur(12px); inset: -10px; }
-    }
-
-    /* Very small */
-    @media (max-width: 380px) {
-      .itco-cs__root {
-        --itco-peek: 10px;
-       
-        padding: 100px 10px 100px 10px;
-      }
-      .itco-cs__header { padding: 0 14px 20px; }
-      .itco-cs__slide-body {
-        aspect-ratio: 1.7 / 2.9;
-        padding: 14px 18px 60px;
-      }
-
-       .itco-cs__header-title {
-        font-size: 2rem; 
-       }
-
-       .itco-cs__headline {
-        line-height: 1;
-        font-size: 1.3rem; width: fit-content;
-       }
-
-       .itco-cs__slide--active {
-        transform: scale(1);}
-    }
-  </style>
-</head>
-<body>
-
-<!-- ════════════════════════════════════════════════════════
-     ITCO CASE STUDIES CAROUSEL
-     Prefix: itco-cs__  |  White bg  |  No auto-play  |  Infinite loop
-════════════════════════════════════════════════════════ -->
-<div class="itco-cs__root" id="itco-cs-root">
-
-  <!-- ── HEADER ───────────────────────────────────────────── -->
-  <div class="itco-cs__header">
-    <div class="itco-cs__header-text">
-      <h2 class="itco-cs__header-title">Testimonials. <span style="color: dimgray;">What customers say.</span></h2>
-    </div>
-  </div>
-
-  <!-- ── CAROUSEL ─────────────────────────────────────────── -->
-  <div class="itco-cs__track-outer" id="itco-cs-outer">
-    <div class="itco-cs__track" id="itco-cs-track">
-
-      <!-- ░░ SLIDE 1 ░░ -->
-      <div class="itco-cs__slide" data-itco-real="0">
-        <div class="itco-cs__slide-glow"></div>
-        <div class="itco-cs__slide-inner">
-          <div class="itco-cs__slide-img">
-            <img src="https://images.pexels.com/photos/17485820/pexels-photo-17485820.png" alt="Cloud Infrastructure" />
-          </div>
-          <div class="itco-cs__slide-overlay"></div>
-          <div class="itco-cs__slide-body">
-            <div class="itco-cs__badge">
-             
-              <span class="itco-cs__badge-name">Croloft on AWS</span>
-              <span class="itco-cs__badge-pill">Case Study</span>
-            </div>
-            <h3 class="itco-cs__headline">Croloft on AWS cut infrastructure costs by 62% migrating to our managed cloud platform</h3>
-            <a class="itco-cs__cta" href="#">
-              View the story
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ░░ SLIDE 2 ░░ -->
-      <div class="itco-cs__slide" data-itco-real="1">
-        <div class="itco-cs__slide-glow"></div>
-        <div class="itco-cs__slide-inner">
-          <div class="itco-cs__slide-img">
-            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1400&q=85" alt="Cybersecurity Operations" />
-          </div>
-          <div class="itco-cs__slide-overlay"></div>
-          <div class="itco-cs__slide-body">
-            <div class="itco-cs__badge">
-              <div class="itco-cs__badge-icon">
-                <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
-              </div>
-              <span class="itco-cs__badge-name"> Croloft Shield Ops</span>
-              <span class="itco-cs__badge-pill">Case Study</span>
-            </div>
-            <h3 class="itco-cs__headline">ShieldOps is the end-to-end platform for enterprises to detect, contain, and respond to cyber threats</h3>
-            <a class="itco-cs__cta" href="#">
-              View the story
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ░░ SLIDE 3 ░░ -->
-      <div class="itco-cs__slide" data-itco-real="2">
-        <div class="itco-cs__slide-glow"></div>
-        <div class="itco-cs__slide-inner">
-          <div class="itco-cs__slide-img">
-            <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=1400&q=85" alt="AI Automation" />
-          </div>
-          <div class="itco-cs__slide-overlay"></div>
-          <div class="itco-cs__slide-body">
-            <div class="itco-cs__badge">
-              <div class="itco-cs__badge-icon">
-                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </div>
-              <span class="itco-cs__badge-name">Croloft AI</span>
-              <span class="itco-cs__badge-pill">Innovation</span>
-            </div>
-            <h3 class="itco-cs__headline">DataPulse AI automated 85% of manual reporting workflows across 14 enterprise departments</h3>
-            <a class="itco-cs__cta" href="#">
-              View the story
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ░░ SLIDE 4 ░░ -->
-      <div class="itco-cs__slide" data-itco-real="3">
-        <div class="itco-cs__slide-glow"></div>
-        <div class="itco-cs__slide-inner">
-          <div class="itco-cs__slide-img">
-            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=85" alt="Global Network" />
-          </div>
-          <div class="itco-cs__slide-overlay"></div>
-          <div class="itco-cs__slide-body">
-            <div class="itco-cs__badge">
-              <div class="itco-cs__badge-icon">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <span class="itco-cs__badge-name">VastNet</span>
-              <span class="itco-cs__badge-pill">Case Study</span>
-            </div>
-            <h3 class="itco-cs__headline">VastNet deployed a zero-downtime global network fabric connecting 40 data centres in 90 days</h3>
-            <a class="itco-cs__cta" href="#">
-              View the story
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ░░ SLIDE 5 ░░ -->
-      <div class="itco-cs__slide" data-itco-real="4">
-        <div class="itco-cs__slide-glow"></div>
-        <div class="itco-cs__slide-inner">
-          <div class="itco-cs__slide-img">
-            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1400&q=85" alt="DevOps Pipeline" />
-          </div>
-          <div class="itco-cs__slide-overlay"></div>
-          <div class="itco-cs__slide-body">
-            <div class="itco-cs__badge">
-              <div class="itco-cs__badge-icon">
-                <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              </div>
-              <span class="itco-cs__badge-name">SprintDev</span>
-              <span class="itco-cs__badge-pill">Partnership</span>
-            </div>
-            <h3 class="itco-cs__headline">SprintDev reduced release cycles from 3 weeks to 4 hours with our CI/CD pipeline platform</h3>
-            <a class="itco-cs__cta" href="#">
-              View the story
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /track -->
-  </div><!-- /outer -->
-
-  <!-- Pagination pill -->
-  <div class="itco-cs__pagination">
-    <button class="itco-cs__pag-btn" id="itco-cs-prev" aria-label="Previous slide">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"/>
-      </svg>
-    </button>
-    <span class="itco-cs__pag-label" id="itco-cs-label">1 / 5</span>
-    <button class="itco-cs__pag-btn" id="itco-cs-next" aria-label="Next slide">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"/>
-      </svg>
-    </button>
-  </div>
-
-</div><!-- /root -->
-
-<script>
-/* ═══════════════════════════════════════════════════════════════
-   ITCO SEAMLESS INFINITE CAROUSEL — no auto-play
-   Clone-based: N clones prepended + appended.
-   Silent jump from clone → real on transitionend.
-═══════════════════════════════════════════════════════════════ */
-(function () {
-  'use strict';
-
-  var DURATION = '650ms cubic-bezier(0.42,0,0.18,1)';
-  var CLONES   = 2;
-
-  var root    = document.getElementById('itco-cs-root');
-  var outer   = document.getElementById('itco-cs-outer');
-  var track   = document.getElementById('itco-cs-track');
-  var prevBtn = document.getElementById('itco-cs-prev');
-  var nextBtn = document.getElementById('itco-cs-next');
-  var label   = document.getElementById('itco-cs-label');
-
-  /* Collect originals */
-  var orig = [].slice.call(track.querySelectorAll('.itco-cs__slide[data-itco-real]'));
-  var REAL = orig.length;
-
-  /* Build clones */
-  var i, cl;
-  for (i = CLONES - 1; i >= 0; i--) {
-    cl = orig[((REAL - 1 - i) % REAL + REAL) % REAL].cloneNode(true);
-    cl.removeAttribute('data-itco-real');
-    cl.setAttribute('data-itco-clone', 'pre');
-    track.insertBefore(cl, track.firstChild);
-  }
-  for (i = 0; i < CLONES; i++) {
-    cl = orig[i % REAL].cloneNode(true);
-    cl.removeAttribute('data-itco-real');
-    cl.setAttribute('data-itco-clone', 'post');
-    track.appendChild(cl);
-  }
-
-  var all  = [].slice.call(track.querySelectorAll('.itco-cs__slide'));
-  var BASE = CLONES;
-  var vIdx = BASE;
-  var busy = false;
-
-  function cssNum(prop) {
-    return parseFloat(getComputedStyle(root).getPropertyValue(prop)) || 0;
-  }
-  function peek()   { return cssNum('--itco-peek') || 110; }
-  function gap()    { return cssNum('--itco-gap')  || 10;  }
-  function slideW() { return outer.offsetWidth - peek() * 2 - gap() * 2; }
-
-  function applyWidths() {
-    var w = slideW();
-    all.forEach(function (s) { s.style.width = w + 'px'; });
-  }
-
-  function offsetFor(v) {
-    var w = slideW(), g = gap(), ow = outer.offsetWidth;
-    return -(v * (w + g) - (ow / 2 - w / 2));
-  }
-
-  function moveTo(x, animate) {
-    track.style.transition = animate ? ('transform ' + DURATION) : 'none';
-    track.style.transform  = 'translateX(' + x + 'px)';
-  }
-
-  function updateActive() {
-    all.forEach(function (s, i) {
-      s.classList.toggle('itco-cs__slide--active', i === vIdx);
-    });
-    label.textContent = ((vIdx - BASE + REAL) % REAL + 1) + ' / ' + REAL;
-  }
-
-  function goTo(v, animate) {
-    vIdx = v;
-    updateActive();
-    moveTo(offsetFor(vIdx), animate !== false);
-  }
-
-  track.addEventListener('transitionend', function (e) {
-    if (e.propertyName !== 'transform') return;
-    busy = false;
-    if (vIdx < BASE)          goTo(vIdx + REAL, false);
-    else if (vIdx >= BASE + REAL) goTo(vIdx - REAL, false);
-  });
-
-  function step(dir) {
-    if (busy) return;
-    busy = true;
-    goTo(vIdx + dir, true);
-  }
-
-  prevBtn.addEventListener('click', function () { step(-1); });
-  nextBtn.addEventListener('click', function () { step(1);  });
-
-  all.forEach(function (s, i) {
-    s.addEventListener('click', function () {
-      if (i === vIdx || busy) return;
-      busy = true; goTo(i, true);
-    });
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft')  step(-1);
-    if (e.key === 'ArrowRight') step(1);
-  });
-
-  /* Touch drag */
-  var tx0 = 0, ty0 = 0, dragging = false, startX = 0;
-  outer.addEventListener('touchstart', function (e) {
-    if (busy) return;
-    tx0 = e.touches[0].clientX;
-    ty0 = e.touches[0].clientY;
-    startX = offsetFor(vIdx);
-    dragging = false;
-  }, { passive: true });
-  outer.addEventListener('touchmove', function (e) {
-    if (busy) return;
-    var dx = e.touches[0].clientX - tx0;
-    var dy = e.touches[0].clientY - ty0;
-    if (!dragging && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) dragging = true;
-    if (dragging) moveTo(startX + dx, false);
-  }, { passive: true });
-  outer.addEventListener('touchend', function (e) {
-    if (!dragging) return;
-    dragging = false;
-    var dx = e.changedTouches[0].clientX - tx0;
-    var dy = e.changedTouches[0].clientY - ty0;
-    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
-      busy = true; goTo(vIdx + (dx < 0 ? 1 : -1), true);
-    } else {
-      moveTo(offsetFor(vIdx), true);
-    }
-  }, { passive: true });
-
-  /* Resize */
-  var rt;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(function () { applyWidths(); moveTo(offsetFor(vIdx), false); }, 80);
-  });
-
-  /* Init */
-  applyWidths();
-  moveTo(offsetFor(BASE), false);
-  updateActive();
-})();
-</script>
-
-</body>
-</html>
 
 
 
