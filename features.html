@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    
+    <title>Croloft</title>
+
+    <!-- WEB TAB ICON -->
+    <link rel="icon" type="image/png" href="thumbnails/top-2.png">
+
+    <script src="header.js" defer></script>
+    <script src="footer.js" defer></script> 
+
+
+<style>
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'S'; src:url('fonts/AttenNewRegular.otf') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:900; font-style:normal; font-display:swap; }
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Circular Std', sans-serif;
+}
+</style>
+
+</head>
+<body>
+
+  <cronos-header></cronos-header>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everything Croloft Can Do — Capabilities Directory</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <croloft-capabilities-directory></croloft-capabilities-directory>
+
+    <script>
+        class CroloftCapabilitiesDirectory extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._query = '';
+                this._mode = 'alphabetical'; // 'alphabetical' | 'group'
+                this._activeJumpKey = 'A';
+                this._rafId = null;
+            }
+
+            get CONTENT() {
+                return {
+                    eyebrow: 'Croloft Platform & IT Suite.',
+                    eyebrowLinkLabel: "See what's new →",
+                    eyebrowLinkHref: '#whats-new',
+                    heading: 'Everything Croloft can do.',
+                    searchPlaceholder: 'What do you want to build or solve with Croloft?',
+                    features: [
+                        {
+                            title: 'Access & role control',
+                            description: 'Enforce role-based permissions across staff portals, admin panels, and client accounts',
+                            group: 'Security & IT',
+                            badge: ''
+                        },
+                        {
+                            title: 'AI chatbot integration',
+                            description: 'Embed Gemini-powered assistants trained on your institutional or store knowledge base',
+                            group: 'AI & Telemetry',
+                            badge: 'New'
+                        },
+                        {
+                            title: 'Automated email forms',
+                            description: 'Route contact, quote, and job application attachments directly to your inbox on static sites',
+                            group: 'Web & Apps',
+                            badge: ''
+                        },
+                        {
+                            title: 'Backup & recovery setup',
+                            description: 'Configure scheduled cloud snapshots and local restore checkpoints for critical business data',
+                            group: 'Security & IT',
+                            badge: ''
+                        },
+                        {
+                            title: 'Brand identity systems',
+                            description: 'Design cohesive logos, typography rules, and campaign visuals for web and print',
+                            group: 'Media & Design',
+                            badge: ''
+                        },
+                        {
+                            title: 'Campus & SIS portals',
+                            description: 'Manage student registrations, course schedules, grades, and campus announcements in one hub',
+                            group: 'Enterprise & EdTech',
+                            badge: ''
+                        },
+                        {
+                            title: 'Cash & card POS checkout',
+                            description: 'Process fast counter sales with split payments, daily cash-up totals, and receipt printing',
+                            group: 'Commerce & POS',
+                            badge: ''
+                        },
+                        {
+                            title: 'Cloud database architecture',
+                            description: 'Provision isolated multi-tenant schemas on Supabase, Firebase, and MongoDB',
+                            group: 'Web & Apps',
+                            badge: ''
+                        },
+                        {
+                            title: 'Computer hardware repairs',
+                            description: 'Diagnose and repair laptops, desktops, storage drives, and office peripherals on-site or in-lab',
+                            group: 'Security & IT',
+                            badge: ''
+                        },
+                        {
+                            title: 'Custom .co.za domains',
+                            description: 'Register, configure DNS, and connect SSL certificates for local South African business domains',
+                            group: 'Web & Apps',
+                            badge: ''
+                        },
+                        {
+                            title: 'Cybersecurity awareness',
+                            description: 'Run practical workshops teaching teams and communities to spot phishing and credential scams',
+                            group: 'Security & IT',
+                            badge: ''
+                        },
+                        {
+                            title: 'Developer usage telemetry',
+                            description: 'Track real-time website page views and Gemini API token consumption with lightweight scripts',
+                            group: 'AI & Telemetry',
+                            badge: 'Beta'
+                        },
+                        {
+                            title: 'Digital marketing campaigns',
+                            description: 'Launch targeted social creatives, landing pages, and local search visibility campaigns',
+                            group: 'Media & Design',
+                            badge: ''
+                        },
+                        {
+                            title: 'E-commerce storefronts',
+                            description: 'Launch mobile-ready online stores with product catalogs, carts, and instant checkout',
+                            group: 'Commerce & POS',
+                            badge: ''
+                        },
+                        {
+                            title: 'Enterprise admin dashboards',
+                            description: 'Operate multi-campus or multi-branch workflows from clean, light-mode control consoles',
+                            group: 'Enterprise & EdTech',
+                            badge: ''
+                        },
+                        {
+                            title: 'Go & Next.js API backends',
+                            description: 'Pair fast Golang services with Next.js frontends for predictable caching and low latency',
+                            group: 'Web & Apps',
+                            badge: ''
+                        },
+                        {
+                            title: 'Graphic & print collateral',
+                            description: 'Produce company profiles, pitch decks, flyers, and social templates with full asset ownership',
+                            group: 'Media & Design',
+                            badge: ''
+                        },
+                        {
+                            title: 'HYPE reseller stores',
+                            description: 'Spin up independent reseller storefronts with built-in inventory and order links in minutes',
+                            group: 'Commerce & POS',
+                            badge: 'New'
+                        },
+                        {
+                            title: 'Interactive campus maps',
+                            description: 'Guide students and visitors across multi-campus facilities with searchable building directories',
+                            group: 'Enterprise & EdTech',
+                            badge: ''
+                        },
+                        {
+                            title: 'Inventory & stock alerts',
+                            description: 'Monitor real-time stock counts, low-inventory thresholds, and supplier restock logs',
+                            group: 'Commerce & POS',
+                            badge: ''
+                        },
+                        {
+                            title: 'Legacy website modernization',
+                            description: 'Rebuild outdated sites into fast, mobile-first web platforms with modern security headers',
+                            group: 'Web & Apps',
+                            badge: ''
+                        },
+                        {
+                            title: 'Licensed OS & Office installs',
+                            description: 'Deploy genuine Windows 11, Linux Mint, and Microsoft Office suites across team machines',
+                            group: 'Security & IT',
+                            badge: ''
+                        },
+                        {
+                            title: 'Managed IT support',
+                            description: 'Keep office networks, workstations, and multifunction printers running with proactive maintenance',
+                            group: 'Security & IT',
+                            badge: ''
+                        },
+                        {
+                            title: 'Mobile web applications',
+                            description: 'Deliver app-like responsive experiences engineered for low-bandwidth mobile connections',
+                            group: 'Web & Apps',
+                            badge: ''
+                        },
+                        {
+                            title: 'Multi-lingual publishing',
+                            description: 'Deliver articles and public notices natively in English, Sesotho, isiZulu, and Afrikaans',
+                            group: 'Enterprise & EdTech',
+                            badge: ''
+                        },
+                        {
+                            title: 'Off-campus housing listings',
+                            description: 'Connect students with verified local accommodation listings and landlord contact tools',
+                            group: 'Enterprise & EdTech',
+                            badge: ''
+                        },
+                        {
+                            title: 'Online food & order tracking',
+                            description: 'Accept online menu orders paired with a live kitchen and dispatch status board',
+                            group: 'Commerce & POS',
+                            badge: ''
+                        },
+                        {
+                            title: 'Payfast online payments',
+                            description: 'Accept instant EFT, card, and local South African checkout methods securely',
+                            group: 'Commerce & POS',
+                            badge: ''
+                        },
+                        {
+                            title: 'Printable financial reports',
+                            description: 'Export daily shift summaries, sales breakdowns, and VAT-ready ledgers from your POS',
+                            group: 'Commerce & POS',
+                            badge: ''
+                        },
+                        {
+                            title: 'Prompt & token analytics',
+                            description: 'Inspect per-endpoint AI latency and token spend to tune prompts and control API costs',
+                            group: 'AI & Telemetry',
+                            badge: 'Beta'
+                        },
+                        {
+                            title: 'Recruitment & job boards',
+                            description: 'Publish verified vacancies and collect structured candidate applications directly online',
+                            group: 'Enterprise & EdTech',
+                            badge: ''
+                        },
+                        {
+                            title: 'Standalone UI components',
+                            description: 'Drop zero-conflict Shadow DOM web components directly into any site or Next.js app',
+                            group: 'Web & Apps',
+                            badge: ''
+                        },
+                        {
+                            title: 'Student talent marketplace',
+                            description: 'Showcase verified graduate portfolios and freelance skills to regional employers',
+                            group: 'Enterprise & EdTech',
+                            badge: ''
+                        },
+                        {
+                            title: 'System security hardening',
+                            description: 'Lock down CORS, input validation, auth tokens, and server headers against common exploits',
+                            group: 'Security & IT',
+                            badge: ''
+                        },
+                        {
+                            title: 'Uptime & latency monitoring',
+                            description: 'Receive immediate alerts when response times spike or critical endpoints go offline',
+                            group: 'AI & Telemetry',
+                            badge: ''
+                        },
+                        {
+                            title: 'Vetted enterprise hiring',
+                            description: 'Run invite-only, verified recruitment pipelines for growing South African businesses',
+                            group: 'Enterprise & EdTech',
+                            badge: ''
+                        },
+                        {
+                            title: 'Video & motion promos',
+                            description: 'Produce crisp launch reels, product walkthroughs, and social video cuts for campaigns',
+                            group: 'Media & Design',
+                            badge: ''
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._syncActiveJumpOnScroll();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                }
+            }
+
+            _getFilteredFeatures() {
+                const q = this._query.trim().toLowerCase();
+                const all = this.CONTENT.features;
+                if (!q) return all;
+                return all.filter(item =>
+                    item.title.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.group.toLowerCase().includes(q)
+                );
+            }
+
+            _buildSections() {
+                const filtered = this._getFilteredFeatures();
+
+                if (this._mode === 'alphabetical') {
+                    const map = new Map();
+                    const sorted = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+                    sorted.forEach(item => {
+                        const letter = item.title.charAt(0).toUpperCase();
+                        if (!map.has(letter)) map.set(letter, []);
+                        map.get(letter).push(item);
+                    });
+
+                    return Array.from(map.entries()).map(([letter, items]) => ({
+                        key: letter,
+                        anchorTitle: letter,
+                        isLetter: true,
+                        count: items.length,
+                        items
+                    }));
+                }
+
+                // Group mode
+                const groupOrder = [
+                    'Web & Apps',
+                    'Commerce & POS',
+                    'Enterprise & EdTech',
+                    'AI & Telemetry',
+                    'Security & IT',
+                    'Media & Design'
+                ];
+                const map = new Map();
+                groupOrder.forEach(g => map.set(g, []));
+                filtered.forEach(item => {
+                    if (!map.has(item.group)) map.set(item.group, []);
+                    map.get(item.group).push(item);
+                });
+
+                return Array.from(map.entries())
+                    .filter(([, items]) => items.length > 0)
+                    .map(([groupName, items]) => ({
+                        key: groupName,
+                        anchorTitle: groupName,
+                        isLetter: false,
+                        count: items.length,
+                        items: [...items].sort((a, b) => a.title.localeCompare(b.title))
+                    }));
+            }
+
+            _bindEvents() {
+                const searchInput = this.shadowRoot.getElementById('croloft-cdSearchInput');
+                const clearBtn = this.shadowRoot.getElementById('croloft-cdClearBtn');
+                const alphaBtn = this.shadowRoot.getElementById('croloft-cdModeAlpha');
+                const groupBtn = this.shadowRoot.getElementById('croloft-cdModeGroup');
+                const indexBar = this.shadowRoot.getElementById('croloft-cdIndexBar');
+
+                const onSearchInput = (e) => {
+                    this._query = e.target.value;
+                    if (clearBtn) {
+                        clearBtn.classList.toggle('is-visible', this._query.length > 0);
+                    }
+                    this._updateDirectoryView();
+                };
+
+                const onClearClick = () => {
+                    this._query = '';
+                    if (searchInput) {
+                        searchInput.value = '';
+                        searchInput.focus();
+                    }
+                    if (clearBtn) clearBtn.classList.remove('is-visible');
+                    this._updateDirectoryView();
+                };
+
+                const setMode = (nextMode) => {
+                    if (this._mode === nextMode) return;
+                    this._mode = nextMode;
+                    if (alphaBtn) {
+                        alphaBtn.classList.toggle('is-active', nextMode === 'alphabetical');
+                        alphaBtn.setAttribute('aria-pressed', String(nextMode === 'alphabetical'));
+                    }
+                    if (groupBtn) {
+                        groupBtn.classList.toggle('is-active', nextMode === 'group');
+                        groupBtn.setAttribute('aria-pressed', String(nextMode === 'group'));
+                    }
+                    this._updateDirectoryView();
+                };
+
+                const onAlphaClick = () => setMode('alphabetical');
+                const onGroupClick = () => setMode('group');
+
+                const onIndexClick = (e) => {
+                    const btn = e.target.closest('.croloft-cd-idx-btn');
+                    if (!btn || btn.disabled) return;
+                    const key = btn.getAttribute('data-jump-key');
+                    if (!key) return;
+                    this._activeJumpKey = key;
+                    this._highlightIndexButton(key);
+
+                    const anchor = this.shadowRoot.querySelector(`[data-anchor-key="${CSS.escape(key)}"]`);
+                    if (anchor) {
+                        const navHeight = indexBar ? indexBar.getBoundingClientRect().height : 48;
+                        const targetTop = window.scrollY + anchor.getBoundingClientRect().top - navHeight - 24;
+                        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                    }
+                };
+
+                const onScroll = () => {
+                    if (this._rafId) return;
+                    this._rafId = window.requestAnimationFrame(() => {
+                        this._rafId = null;
+                        this._syncActiveJumpOnScroll();
+                    });
+                };
+
+                if (searchInput) searchInput.addEventListener('input', onSearchInput);
+                if (clearBtn) clearBtn.addEventListener('click', onClearClick);
+                if (alphaBtn) alphaBtn.addEventListener('click', onAlphaClick);
+                if (groupBtn) groupBtn.addEventListener('click', onGroupClick);
+                if (indexBar) indexBar.addEventListener('click', onIndexClick);
+                window.addEventListener('scroll', onScroll, { passive: true });
+
+                this._unbindEvents = () => {
+                    if (searchInput) searchInput.removeEventListener('input', onSearchInput);
+                    if (clearBtn) clearBtn.removeEventListener('click', onClearClick);
+                    if (alphaBtn) alphaBtn.removeEventListener('click', onAlphaClick);
+                    if (groupBtn) groupBtn.removeEventListener('click', onGroupClick);
+                    if (indexBar) indexBar.removeEventListener('click', onIndexClick);
+                    window.removeEventListener('scroll', onScroll);
+                };
+            }
+
+            _highlightIndexButton(key) {
+                const buttons = this.shadowRoot.querySelectorAll('.croloft-cd-idx-btn');
+                buttons.forEach(btn => {
+                    btn.classList.toggle('is-active', btn.getAttribute('data-jump-key') === key);
+                });
+            }
+
+            _syncActiveJumpOnScroll() {
+                const anchors = Array.from(this.shadowRoot.querySelectorAll('[data-anchor-key]'));
+                if (anchors.length === 0) return;
+
+                const threshold = 130;
+                let currentKey = anchors[0].getAttribute('data-anchor-key');
+
+                for (const anchor of anchors) {
+                    const top = anchor.getBoundingClientRect().top;
+                    if (top <= threshold) {
+                        currentKey = anchor.getAttribute('data-anchor-key');
+                    } else {
+                        break;
+                    }
+                }
+
+                if (currentKey && currentKey !== this._activeJumpKey) {
+                    this._activeJumpKey = currentKey;
+                    this._highlightIndexButton(currentKey);
+                }
+            }
+
+            _updateDirectoryView() {
+                const filtered = this._getFilteredFeatures();
+                const sections = this._buildSections();
+
+                const countEl = this.shadowRoot.getElementById('croloft-cdCount');
+                if (countEl) {
+                    const total = filtered.length;
+                    countEl.textContent = `${total} ${total === 1 ? 'feature' : 'features'}`;
+                }
+
+                const indexBar = this.shadowRoot.getElementById('croloft-cdIndexBar');
+                if (indexBar) {
+                    indexBar.innerHTML = this._renderIndexBarHtml(sections);
+                }
+
+                const gridEl = this.shadowRoot.getElementById('croloft-cdGrid');
+                if (gridEl) {
+                    gridEl.innerHTML = this._renderGridHtml(sections);
+                }
+
+                if (sections.length > 0) {
+                    const firstKey = sections[0].key;
+                    const stillExists = sections.some(s => s.key === this._activeJumpKey);
+                    this._activeJumpKey = stillExists ? this._activeJumpKey : firstKey;
+                    this._highlightIndexButton(this._activeJumpKey);
+                }
+            }
+
+            _renderIndexBarHtml(sections) {
+                const availableKeys = new Set(sections.map(s => s.key));
+
+                if (this._mode === 'alphabetical') {
+                    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+                    return alphabet.map(letter => {
+                        const enabled = availableKeys.has(letter);
+                        const active = enabled && letter === this._activeJumpKey;
+                        return `
+                            <button
+                                type="button"
+                                class="croloft-cd-idx-btn ${active ? 'is-active' : ''}"
+                                data-jump-key="${letter}"
+                                ${enabled ? '' : 'disabled'}
+                                aria-label="Jump to letter ${letter}"
+                            >${letter}</button>
+                        `;
+                    }).join('');
+                }
+
+                return sections.map((sec, idx) => {
+                    const active = sec.key === this._activeJumpKey || (idx === 0 && !availableKeys.has(this._activeJumpKey));
+                    return `
+                        <button
+                            type="button"
+                            class="croloft-cd-idx-btn croloft-cd-idx-btn--group ${active ? 'is-active' : ''}"
+                            data-jump-key="${sec.key}"
+                        >${sec.anchorTitle}</button>
+                    `;
+                }).join('');
+            }
+
+            _renderGridHtml(sections) {
+                if (sections.length === 0) {
+                    return `
+                        <div class="croloft-cd-empty">
+                            <p class="croloft-cd-empty-title">No matching features found</p>
+                            <p class="croloft-cd-empty-sub">Try searching for web apps, POS, telemetry, security, repairs, or branding.</p>
+                        </div>
+                    `;
+                }
+
+                // Flows inline just like the Notion directory: each letter/group header occupies a grid cell followed immediately by its feature cards
+                return sections.map(sec => {
+                    const anchorTile = `
+                        <div class="croloft-cd-anchor-tile ${sec.isLetter ? '' : 'croloft-cd-anchor-tile--group'}" data-anchor-key="${sec.key}">
+                            <div class="${sec.isLetter ? 'croloft-cd-anchor-letter' : 'croloft-cd-anchor-group'}">${sec.anchorTitle}</div>
+                            <div class="croloft-cd-anchor-count">${sec.count} ${sec.count === 1 ? 'feature' : 'features'}</div>
+                        </div>
+                    `;
+
+                    const cardTiles = sec.items.map(item => `
+                        <article class="croloft-cd-card">
+                            <div class="croloft-cd-card-head">
+                                <h3 class="croloft-cd-card-title">${item.title}</h3>
+                                ${item.badge ? `<span class="croloft-cd-badge">${item.badge}</span>` : ''}
+                            </div>
+                            <p class="croloft-cd-card-desc">${item.description}</p>
+                        </article>
+                    `).join('');
+
+                    return anchorTile + cardTiles;
+                }).join('');
+            }
+
+            render() {
+                const {
+                    eyebrow,
+                    eyebrowLinkLabel,
+                    eyebrowLinkHref,
+                    heading,
+                    searchPlaceholder,
+                    features
+                } = this.CONTENT;
+
+                const sections = this._buildSections();
+                const initialCount = features.length;
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .croloft-cd-root,
+                    .croloft-cd-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .croloft-cd-root {
+                        width: 100%;
+                        background-color: #ffffff;
+                        padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 56px) clamp(80px, 9vw, 128px) clamp(20px, 5vw, 56px);
+                    }
+
+                    .croloft-cd-container {
+                        max-width: 1180px;
+                        margin: 0 auto;
+                    }
+
+                    /* Top Eyebrow + Hero Display Title */
+                    .croloft-cd-eyebrow {
+                        margin: 0 0 18px 0;
+                        font-size: 0.94rem;
+                        font-weight: 400;
+                        color: #2c2e33;
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        gap: 8px;
+                    }
+
+                    .croloft-cd-eyebrow-link {
+                        color: #16171a;
+                        font-weight: 600;
+                        text-decoration: none;
+                        transition: color 0.16s ease;
+                    }
+
+                    .croloft-cd-eyebrow-link:hover {
+                        color: #0091ff;
+                    }
+
+                    .croloft-cd-heading {
+                        margin: 0 0 clamp(44px, 6vw, 76px) 0;
+                        font-size: clamp(2.65rem, 5.4vw, 4.35rem);
+                        font-weight: 600;
+                        line-height: 1.03;
+                        letter-spacing: -0.032em;
+                        color: #16171a;
+                    }
+
+                    /* Search & View Mode Control Row */
+                    .croloft-cd-controls {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 20px;
+                        padding-bottom: 14px;
+                        border-bottom: 1px solid #e6e7ea;
+                    }
+
+                    .croloft-cd-search-box {
+                        flex: 1 1 auto;
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        min-width: 0;
+                    }
+
+                    .croloft-cd-search-icon {
+                        color: #7c8089;
+                        flex-shrink: 0;
+                        display: inline-flex;
+                    }
+
+                    .croloft-cd-search-input {
+                        width: 100%;
+                        border: none;
+                        background: transparent;
+                        font-family: inherit;
+                        font-size: 0.98rem;
+                        font-weight: 400;
+                        color: #16171a;
+                        outline: none;
+                        padding: 4px 0;
+                    }
+
+                    .croloft-cd-search-input::placeholder {
+                        color: #7c8089;
+                    }
+
+                    .croloft-cd-clear-btn {
+                        appearance: none;
+                        border: none;
+                        background: #ececef;
+                        color: #4b4f58;
+                        width: 22px;
+                        height: 22px;
+                        border-radius: 50%;
+                        font-size: 0.78rem;
+                        line-height: 1;
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        flex-shrink: 0;
+                    }
+
+                    .croloft-cd-clear-btn.is-visible {
+                        display: inline-flex;
+                    }
+
+                    .croloft-cd-meta-controls {
+                        display: flex;
+                        align-items: center;
+                        gap: 18px;
+                        flex-shrink: 0;
+                    }
+
+                    .croloft-cd-count {
+                        font-size: 0.84rem;
+                        font-weight: 400;
+                        color: #7c8089;
+                        white-space: nowrap;
+                    }
+
+                    .croloft-cd-mode-group {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 4px;
+                    }
+
+                    .croloft-cd-mode-btn {
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #16171a;
+                        font-family: inherit;
+                        font-size: 0.84rem;
+                        font-weight: 600;
+                        padding: 7px 14px;
+                        border-radius: 999px;
+                        cursor: pointer;
+                        transition: background-color 0.16s ease, color 0.16s ease;
+                    }
+
+                    .croloft-cd-mode-btn:hover {
+                        background-color: #f4f4f5;
+                    }
+
+                    .croloft-cd-mode-btn.is-active {
+                        background-color: #f2f2f3;
+                        color: #16171a;
+                    }
+
+                    /* Sticky A-Z / Group Jump Bar */
+                    .croloft-cd-index-bar {
+                        position: sticky;
+                        top: 55px;
+                        z-index: 25;
+                        background-color: rgba(255, 255, 255, 0.96);
+                        backdrop-filter: blur(8px);
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 6px;
+                        padding: 14px 0 0 0;
+                        margin-bottom: 36px;
+                        border-bottom: 1px solid #ececef;
+                        overflow-x: auto;
+                        scrollbar-width: none;
+                    }
+
+                    .croloft-cd-index-bar::-webkit-scrollbar {
+                        display: none;
+                    }
+
+                    .croloft-cd-idx-btn {
+                        position: relative;
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        font-family: inherit;
+                        font-size: 0.78rem;
+                        font-weight: 600;
+                        color: #34373e;
+                        padding: 4px 4px 12px 4px;
+                        cursor: pointer;
+                        transition: color 0.15s ease;
+                        flex-shrink: 0;
+                    }
+
+                    .croloft-cd-idx-btn--group {
+                        font-size: 0.82rem;
+                        padding: 4px 8px 12px 8px;
+                    }
+
+                    .croloft-cd-idx-btn::after {
+                        content: '';
+                        position: absolute;
+                        left: 50%;
+                        bottom: -1px;
+                        width: 14px;
+                        height: 2px;
+                        background-color: #16171a;
+                        transform: translateX(-50%) scaleX(0);
+                        transition: transform 0.18s ease;
+                    }
+
+                    .croloft-cd-idx-btn--group::after {
+                        width: 100%;
+                    }
+
+                    .croloft-cd-idx-btn:hover:not(:disabled) {
+                        color: #0091ff;
+                    }
+
+                    .croloft-cd-idx-btn.is-active {
+                        color: #16171a;
+                    }
+
+                    .croloft-cd-idx-btn.is-active::after {
+                        transform: translateX(-50%) scaleX(1);
+                    }
+
+                    .croloft-cd-idx-btn:disabled {
+                        color: #c2c5cc;
+                        cursor: default;
+                    }
+
+                    /* 4-Column Inline Directory Grid */
+                    .croloft-cd-grid {
+                        display: grid;
+                        grid-template-columns: repeat(4, minmax(0, 1fr));
+                        gap: 20px;
+                        align-items: stretch;
+                    }
+
+                    /* Inline Letter / Group Anchor Tile matching screenshot 1 & 2 */
+                    .croloft-cd-anchor-tile {
+                        padding: 12px 8px 24px 0;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        justify-content: flex-start;
+                        min-height: 215px;
+                    }
+
+                    .croloft-cd-anchor-letter {
+                        font-size: clamp(3.4rem, 5vw, 4.4rem);
+                        font-weight: 600;
+                        line-height: 0.95;
+                        letter-spacing: -0.04em;
+                        color: #16171a;
+                        margin-bottom: 10px;
+                    }
+
+                    .croloft-cd-anchor-group {
+                        font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+                        font-weight: 600;
+                        line-height: 1.12;
+                        letter-spacing: -0.025em;
+                        color: #16171a;
+                        margin-bottom: 10px;
+                    }
+
+                    .croloft-cd-anchor-count {
+                        font-size: 0.78rem;
+                        font-weight: 500;
+                        color: #4b4f58;
+                    }
+
+                    /* Feature Tile Card */
+                    .croloft-cd-card {
+                        background-color: #f6f6f5;
+                        border-radius: 14px;
+                        padding: 24px 24px 28px 24px;
+                        min-height: 225px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        transition: background-color 0.18s ease, transform 0.18s ease;
+                    }
+
+                    .croloft-cd-card:hover {
+                        background-color: #efeff0;
+                        transform: translateY(-2px);
+                    }
+
+                    .croloft-cd-card-head {
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        gap: 8px;
+                        margin-bottom: 8px;
+                    }
+
+                    .croloft-cd-card-title {
+                        margin: 0;
+                        font-size: 1rem;
+                        font-weight: 600;
+                        line-height: 1.28;
+                        letter-spacing: -0.015em;
+                        color: #16171a;
+                    }
+
+                    .croloft-cd-badge {
+                        display: inline-flex;
+                        align-items: center;
+                        padding: 2px 7px;
+                        border-radius: 6px;
+                        background-color: #e7e7e9;
+                        color: #4a4d55;
+                        font-size: 0.68rem;
+                        font-weight: 600;
+                        letter-spacing: 0.01em;
+                    }
+
+                    .croloft-cd-card-desc {
+                        margin: 0;
+                        font-size: 0.87rem;
+                        font-weight: 400;
+                        line-height: 1.46;
+                        color: #34373e;
+                    }
+
+                    /* Empty Search State */
+                    .croloft-cd-empty {
+                        grid-column: 1 / -1;
+                        text-align: center;
+                        padding: 56px 20px;
+                        background-color: #f6f6f5;
+                        border-radius: 16px;
+                    }
+
+                    .croloft-cd-empty-title {
+                        margin: 0 0 6px 0;
+                        font-size: 1.05rem;
+                        font-weight: 600;
+                        color: #16171a;
+                    }
+
+                    .croloft-cd-empty-sub {
+                        margin: 0;
+                        font-size: 0.88rem;
+                        color: #6e737b;
+                    }
+
+                    @media (max-width: 1024px) {
+                        .croloft-cd-grid {
+                            grid-template-columns: repeat(3, minmax(0, 1fr));
+                        }
+                    }
+
+                    @media (max-width: 768px) {
+                        .croloft-cd-controls {
+                            flex-direction: column;
+                            align-items: stretch;
+                            gap: 14px;
+                        }
+
+                        .croloft-cd-meta-controls {
+                            justify-content: space-between;
+                        }
+
+                        .croloft-cd-grid {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                            gap: 14px;
+                        }
+
+                        .croloft-cd-anchor-tile,
+                        .croloft-cd-card {
+                            min-height: 185px;
+                        }
+                    }
+
+                    @media (max-width: 500px) {
+                        .croloft-cd-grid {
+                            grid-template-columns: 1fr;
+                        }
+
+                        .croloft-cd-anchor-tile {
+                            min-height: auto;
+                            padding-bottom: 6px;
+                            padding-top: 16px;
+                        }
+                    }
+                </style>
+
+                <section class="croloft-cd-root" aria-label="Croloft capabilities directory">
+                    <div class="croloft-cd-container">
+                        <p class="croloft-cd-eyebrow">
+                            <span>${eyebrow}</span>
+                            <a class="croloft-cd-eyebrow-link" href="${eyebrowLinkHref}">${eyebrowLinkLabel}</a>
+                        </p>
+
+                        <h2 class="croloft-cd-heading">${heading}</h2>
+
+                        <div class="croloft-cd-controls">
+                            <div class="croloft-cd-search-box">
+                                <span class="croloft-cd-search-icon" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="8" cy="8" r="5.5"/>
+                                        <line x1="12.2" y1="12.2" x2="16" y2="16"/>
+                                    </svg>
+                                </span>
+                                <input
+                                    type="search"
+                                    id="croloft-cdSearchInput"
+                                    class="croloft-cd-search-input"
+                                    placeholder="${searchPlaceholder}"
+                                    aria-label="Search Croloft features and services"
+                                >
+                                <button
+                                    type="button"
+                                    id="croloft-cdClearBtn"
+                                    class="croloft-cd-clear-btn"
+                                    aria-label="Clear search"
+                                >✕</button>
+                            </div>
+
+                            <div class="croloft-cd-meta-controls">
+                                <span id="croloft-cdCount" class="croloft-cd-count">${initialCount} features</span>
+                                <div class="croloft-cd-mode-group" role="group" aria-label="Sort or group features">
+                                    <button
+                                        type="button"
+                                        id="croloft-cdModeAlpha"
+                                        class="croloft-cd-mode-btn is-active"
+                                        aria-pressed="true"
+                                    >Alphabetical</button>
+                                    <button
+                                        type="button"
+                                        id="croloft-cdModeGroup"
+                                        class="croloft-cd-mode-btn"
+                                        aria-pressed="false"
+                                    >Group</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <nav id="croloft-cdIndexBar" class="croloft-cd-index-bar" aria-label="Jump to section">
+                            ${this._renderIndexBarHtml(sections)}
+                        </nav>
+
+                        <div id="croloft-cdGrid" class="croloft-cd-grid">
+                            ${this._renderGridHtml(sections)}
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-capabilities-directory')) {
+            customElements.define('croloft-capabilities-directory', CroloftCapabilitiesDirectory);
+        }
+    </script>
+</body>
+</html>
+
+<cronos-footer></cronos-footer>

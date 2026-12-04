@@ -1,185 +1,1570 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Fey</title>
+    <title>Cronos Split Auth Stage</title>
     <style>
-        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
-        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
-        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
-        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
-        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:800; font-style:normal; font-display:swap; }
-    </style>
-
-</head>
-
-<div id="fey-auth-wrapper" class="fey-auth-wrapper">
-    <!-- Scoped Styles -->
-    <style>
-        .fey-auth-wrapper * {
-            box-sizing: border-box;
-            font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        html,
+        body {
             margin: 0;
             padding: 0;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
-
-        .fey-auth-wrapper {
-            min-height: 100vh;
-            width: 100%;
-            background-color: #080d1b;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            color: #ffffff;
-        }
-
-        /* Subtle Background Glow */
-        .fey-auth-wrapper::before {
-            content: "";
-            position: absolute;
-            width: 500px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(100, 144, 255, 0) 0%, rgba(0, 0, 0, 0) 70%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* Close Button */
-        .fey-close-btn {
-            position: absolute;
-            top: 34px;
-            left: 34px;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-        }
-
-        .fey-close-btn svg {
-            width: 19px;
-            height: 19px;
-            stroke: #b2b2b2;
-        }
-
-        /* Main Card */
-        .fey-auth-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            width: 100%;
-            max-width: 420px;
-            padding: 20px;
-        }
-
-        .fey-auth-content h1 {
-            font-size: 28px;
-            font-weight: 500;
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-        }
-
-        .fey-auth-content h1 span {
-            color: #d1d1d1;
-        }
-
-        .fey-auth-content p {
-            font-size: 14px;
-            color: #888;
-            line-height: 1.5;
-            margin-bottom: 32px;
-            max-width: 320px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Microsoft Login Button */
-        .fey-microsoft-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: #fff;
-            font-size: 14px;
-            font-weight: 400;
-            cursor: pointer;
-            width: 100%;
-            padding: 12px;
-             border-radius: 50px;
-        }
-
-        .fey-microsoft-btn img {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Footer */
-        .fey-auth-footer {
-            position: absolute;
-            bottom: 40px;
-            font-size: 13px;
-            color: #888;
-            z-index: 2;
-        }
-
-        .fey-auth-footer span {
-            color: #fff;
-            font-weight: 500;
-            cursor: pointer;
-            margin-left: 4px;
-        }
-
-        /* Responsive */
-        @media (max-width: 480px) {
-            .fey-auth-content h1 { font-size: 24px; }
-            .fey-auth-content p { font-size: 13px; }
-            .fey-auth-wrapper::before { width: 300px; height: 300px; }
+            background-color: #14171c;
+            overflow-x: clip;
         }
     </style>
+    <style>
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'S'; src:url('fonts/AttenNewRegular.otf') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:900; font-style:normal; font-display:swap; }
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Circular Std', sans-serif;
+}
+</style>
+</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Split Auth Stage</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #14171c;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-split-auth-stage></cronos-split-auth-stage>
 
-    <!-- Content -->
-    <a href="index.html" class="fey-close-btn" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-    </a>
+    <script>
+        class CronosSplitAuthStage extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                // 'signin' | 'signup' | 'help-hub' | 'find-account' | 'reset-password'
+                this._view = 'signin';
+                this._statusMessage = '';
+                this._statusIsError = false;
+                this._assistantOpen = false;
+                this._assistantMoreOpen = false;
+                this._messages = [];
+            }
 
-    <div class="fey-auth-content">
-        <h1>Login to <img src="thumbnails/top-2.png" style="height: 40px; vertical-align: middle;padding-left: 0.5rem;"/> </h1>
-        <p>If you gained access to Croloft, you can enter your email or login with your Google account.</p>
+            get CONTENT() {
+                return {
+                    heroImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85',
+                    heroImageAlt: 'High mountain ridge with snow patches under clear sky',
+                    brandMarkColor: '#ff3b2f',
+                    brandName: 'Cronos Cloud',
+                    brandTagline: 'Sign in to access Cronos Cloud for your organization.',
+                    photoCredit: 'Landscape Photography Archive',
+                    copyrightText: 'Copyright © 2026 Cronos. All rights reserved.',
+                    legalLinks: [
+                        { label: 'Terms of Use', href: '#terms' },
+                        { label: 'Cookie preferences', href: '#cookies' },
+                        { label: 'Privacy', href: '#privacy' },
+                        { label: 'Do not sell or share my personal information', href: '#privacy-choices' }
+                    ],
+                    assistant: {
+                        title: 'AI Assistant',
+                        greeting: "Hi, I'm an AI Assistant for Cronos. Before we get started, you'll need to sign in to your account.\nHow can I help you sign in?",
+                        quickActions: [
+                            {
+                                label: 'Change password',
+                                reply: 'Select "Get help signing in" on the sign-in card, choose "Reset your password", and enter your account email to receive a reset link.'
+                            },
+                            {
+                                label: 'Get sign-in help',
+                                reply: 'Use "Find your account" to look up your registered email or phone number, or "Reset your password" if you forgot your credentials.'
+                            },
+                            {
+                                label: 'Change email address',
+                                reply: 'Email changes are managed inside your account settings once signed in, or by your workspace administrator.'
+                            }
+                        ],
+                        placeholder: 'Ask a question',
+                        disclaimerPrefix: "AI can make mistakes. Offers are nonbinding. Don't enter sensitive data.",
+                        termsLabel: 'GenAI Terms',
+                        termsHref: '#genai-terms',
+                        privacyLabel: 'Privacy',
+                        privacyHref: '#privacy'
+                    }
+                };
+            }
 
-        <button class="fey-microsoft-btn">
-            <svg height="25" width="25" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-            Sign in with Google
-        </button>
-    </div>
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+            }
 
-    <div class="fey-auth-footer">
-        Don't have an account yet? <span><a href="signup.html" style="text-decoration: none; border-bottom: none; color: #ffffff;">Sign Up</a></span>
-    </div>
-</div>
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _navigateTo(viewName, focusSelector = null) {
+                this._view = viewName;
+                this._statusMessage = '';
+                this._statusIsError = false;
+                this._renderAndRebind(true);
+
+                if (focusSelector) {
+                    const el = this.shadowRoot.querySelector(focusSelector);
+                    if (el) {
+                        window.requestAnimationFrame(() => el.focus());
+                    }
+                }
+            }
+
+            _bindEvents() {
+                const authForm = this.shadowRoot.getElementById('cronos-saForm');
+                const toggleModeBtn = this.shadowRoot.getElementById('cronos-saToggleMode');
+                const googleBtn = this.shadowRoot.getElementById('cronos-saGoogleBtn');
+                const helpBtn = this.shadowRoot.getElementById('cronos-saHelpLink');
+                const emailInput = this.shadowRoot.getElementById('cronos-saEmail');
+                const passwordInput = this.shadowRoot.getElementById('cronos-saPassword');
+
+                // Help hub & recovery views
+                const goFindAccountBtn = this.shadowRoot.getElementById('cronos-saGoFindAccount');
+                const goResetPasswordBtn = this.shadowRoot.getElementById('cronos-saGoResetPassword');
+                const returnSignInBtns = Array.from(this.shadowRoot.querySelectorAll('.cronos-sa-return-signin'));
+                const findAccountForm = this.shadowRoot.getElementById('cronos-saFindAccountForm');
+                const findIdentifierInput = this.shadowRoot.getElementById('cronos-saFindIdentifier');
+                const resetPasswordForm = this.shadowRoot.getElementById('cronos-saResetPasswordForm');
+                const resetEmailInput = this.shadowRoot.getElementById('cronos-saResetEmail');
+
+                // Assistant controls
+                const chatFab = this.shadowRoot.getElementById('cronos-saChatFab');
+                const assistantCloseBtn = this.shadowRoot.getElementById('cronos-saAssistantClose');
+                const assistantMoreBtn = this.shadowRoot.getElementById('cronos-saAssistantMore');
+                const assistantClearBtn = this.shadowRoot.getElementById('cronos-saAssistantClear');
+                const assistantForm = this.shadowRoot.getElementById('cronos-saAssistantForm');
+                const assistantInput = this.shadowRoot.getElementById('cronos-saAssistantInput');
+                const quickActionBtns = Array.from(this.shadowRoot.querySelectorAll('.cronos-sa-chip-btn'));
+
+                const onAuthSubmit = (e) => {
+                    e.preventDefault();
+                    const email = emailInput ? emailInput.value.trim() : '';
+                    const password = passwordInput ? passwordInput.value : '';
+
+                    if (!email || !email.includes('@')) {
+                        this._setStatus('Please enter a valid email address.', true);
+                        if (emailInput) emailInput.focus();
+                        return;
+                    }
+                    if (!password || password.length < 6) {
+                        this._setStatus('Please enter your password (at least 6 characters).', true);
+                        if (passwordInput) passwordInput.focus();
+                        return;
+                    }
+
+                    const isSignUp = this._view === 'signup';
+                    const actionWord = isSignUp ? 'Creating account for' : 'Signing in as';
+                    this._setStatus(`${actionWord} ${email} via email & password…`, false);
+                    this.dispatchEvent(new CustomEvent('cronos-auth-submit', {
+                        bubbles: true,
+                        composed: true,
+                        detail: { provider: 'email', mode: isSignUp ? 'signup' : 'signin', email, password }
+                    }));
+                };
+
+                const onToggleMode = (e) => {
+                    e.preventDefault();
+                    const nextView = this._view === 'signin' ? 'signup' : 'signin';
+                    this._navigateTo(nextView, '#cronos-saEmail');
+                };
+
+                const onGoogleClick = () => {
+                    const emailHint = emailInput ? emailInput.value.trim() : '';
+                    const isSignUp = this._view === 'signup';
+                    this._setStatus(
+                        emailHint
+                            ? `Starting Google sign-in for ${emailHint}…`
+                            : 'Starting Google OAuth sign-in…',
+                        false
+                    );
+                    this.dispatchEvent(new CustomEvent('cronos-auth-google', {
+                        bubbles: true,
+                        composed: true,
+                        detail: { mode: isSignUp ? 'signup' : 'signin', emailHint }
+                    }));
+                };
+
+                const onHelpClick = (e) => {
+                    e.preventDefault();
+                    this._navigateTo('help-hub');
+                };
+
+                const onGoFindAccount = () => {
+                    this._navigateTo('find-account', '#cronos-saFindIdentifier');
+                };
+
+                const onGoResetPassword = () => {
+                    this._navigateTo('reset-password', '#cronos-saResetEmail');
+                };
+
+                const returnListeners = returnSignInBtns.map((btn) => {
+                    const handler = (e) => {
+                        e.preventDefault();
+                        this._navigateTo('signin', '#cronos-saEmail');
+                    };
+                    btn.addEventListener('click', handler);
+                    return { btn, handler };
+                });
+
+                const onFindAccountSubmit = (e) => {
+                    e.preventDefault();
+                    const query = findIdentifierInput ? findIdentifierInput.value.trim() : '';
+                    if (!query) {
+                        this._setStatus('Please enter an email address or phone number with country code.', true);
+                        if (findIdentifierInput) findIdentifierInput.focus();
+                        return;
+                    }
+                    this._setStatus(`We checked our records for "${query}". If an account matches, recovery instructions have been sent.`, false);
+                    this.dispatchEvent(new CustomEvent('cronos-auth-find-account', {
+                        bubbles: true,
+                        composed: true,
+                        detail: { identifier: query }
+                    }));
+                };
+
+                const onResetPasswordSubmit = (e) => {
+                    e.preventDefault();
+                    const email = resetEmailInput ? resetEmailInput.value.trim() : '';
+                    if (!email || !email.includes('@')) {
+                        this._setStatus('Please enter a valid email address.', true);
+                        if (resetEmailInput) resetEmailInput.focus();
+                        return;
+                    }
+                    this._setStatus(`Password reset instructions have been sent to ${email}.`, false);
+                    this.dispatchEvent(new CustomEvent('cronos-auth-reset-password', {
+                        bubbles: true,
+                        composed: true,
+                        detail: { email }
+                    }));
+                };
+
+                const onChatClick = () => {
+                    this._assistantOpen = !this._assistantOpen;
+                    this._assistantMoreOpen = false;
+                    this._renderAndRebind(false);
+                    if (this._assistantOpen) {
+                        const input = this.shadowRoot.getElementById('cronos-saAssistantInput');
+                        if (input) window.requestAnimationFrame(() => input.focus());
+                    }
+                };
+
+                const onAssistantClose = () => {
+                    this._assistantOpen = false;
+                    this._assistantMoreOpen = false;
+                    this._renderAndRebind(false);
+                    const fab = this.shadowRoot.getElementById('cronos-saChatFab');
+                    if (fab) fab.focus();
+                };
+
+                const onAssistantMore = () => {
+                    this._assistantMoreOpen = !this._assistantMoreOpen;
+                    const menu = this.shadowRoot.getElementById('cronos-saAssistantMenu');
+                    if (menu) menu.hidden = !this._assistantMoreOpen;
+                };
+
+                const onAssistantClear = () => {
+                    this._messages = [];
+                    this._assistantMoreOpen = false;
+                    this._renderAndRebind(false);
+                };
+
+                const chipListeners = quickActionBtns.map((btn) => {
+                    const handler = () => {
+                        const idx = Number(btn.getAttribute('data-chip-index'));
+                        const action = this.CONTENT.assistant.quickActions[idx];
+                        if (!action) return;
+                        this._appendAssistantMessage(action.label, action.reply);
+                    };
+                    btn.addEventListener('click', handler);
+                    return { btn, handler };
+                });
+
+                const onAssistantSubmit = (e) => {
+                    e.preventDefault();
+                    if (!assistantInput) return;
+                    const text = assistantInput.value.trim();
+                    if (!text) return;
+                    const reply = `I can help with sign-in, finding your account, password resets, and Google access regarding "${text}".`;
+                    this._appendAssistantMessage(text, reply);
+                };
+
+                const onAssistantInputChange = () => {
+                    const sendBtn = this.shadowRoot.getElementById('cronos-saAssistantSend');
+                    if (sendBtn && assistantInput) {
+                        sendBtn.classList.toggle('is-ready', assistantInput.value.trim().length > 0);
+                    }
+                };
+
+                const onDocKeyDown = (e) => {
+                    if (e.key === 'Escape' && this._assistantOpen) {
+                        this._assistantOpen = false;
+                        this._assistantMoreOpen = false;
+                        this._renderAndRebind(false);
+                    }
+                };
+
+                if (authForm) authForm.addEventListener('submit', onAuthSubmit);
+                if (toggleModeBtn) toggleModeBtn.addEventListener('click', onToggleMode);
+                if (googleBtn) googleBtn.addEventListener('click', onGoogleClick);
+                if (helpBtn) helpBtn.addEventListener('click', onHelpClick);
+                if (goFindAccountBtn) goFindAccountBtn.addEventListener('click', onGoFindAccount);
+                if (goResetPasswordBtn) goResetPasswordBtn.addEventListener('click', onGoResetPassword);
+                if (findAccountForm) findAccountForm.addEventListener('submit', onFindAccountSubmit);
+                if (resetPasswordForm) resetPasswordForm.addEventListener('submit', onResetPasswordSubmit);
+                if (chatFab) chatFab.addEventListener('click', onChatClick);
+                if (assistantCloseBtn) assistantCloseBtn.addEventListener('click', onAssistantClose);
+                if (assistantMoreBtn) assistantMoreBtn.addEventListener('click', onAssistantMore);
+                if (assistantClearBtn) assistantClearBtn.addEventListener('click', onAssistantClear);
+                if (assistantForm) assistantForm.addEventListener('submit', onAssistantSubmit);
+                if (assistantInput) assistantInput.addEventListener('input', onAssistantInputChange);
+                document.addEventListener('keydown', onDocKeyDown);
+
+                this._unbindEvents = () => {
+                    if (authForm) authForm.removeEventListener('submit', onAuthSubmit);
+                    if (toggleModeBtn) toggleModeBtn.removeEventListener('click', onToggleMode);
+                    if (googleBtn) googleBtn.removeEventListener('click', onGoogleClick);
+                    if (helpBtn) helpBtn.removeEventListener('click', onHelpClick);
+                    if (goFindAccountBtn) goFindAccountBtn.removeEventListener('click', onGoFindAccount);
+                    if (goResetPasswordBtn) goResetPasswordBtn.removeEventListener('click', onGoResetPassword);
+                    if (findAccountForm) findAccountForm.removeEventListener('submit', onFindAccountSubmit);
+                    if (resetPasswordForm) resetPasswordForm.removeEventListener('submit', onResetPasswordSubmit);
+                    if (chatFab) chatFab.removeEventListener('click', onChatClick);
+                    if (assistantCloseBtn) assistantCloseBtn.removeEventListener('click', onAssistantClose);
+                    if (assistantMoreBtn) assistantMoreBtn.removeEventListener('click', onAssistantMore);
+                    if (assistantClearBtn) assistantClearBtn.removeEventListener('click', onAssistantClear);
+                    if (assistantForm) assistantForm.removeEventListener('submit', onAssistantSubmit);
+                    if (assistantInput) assistantInput.removeEventListener('input', onAssistantInputChange);
+                    returnListeners.forEach(({ btn, handler }) => btn.removeEventListener('click', handler));
+                    chipListeners.forEach(({ btn, handler }) => btn.removeEventListener('click', handler));
+                    document.removeEventListener('keydown', onDocKeyDown);
+                };
+            }
+
+            _appendAssistantMessage(userPrompt, assistantReply) {
+                this._messages.push({ role: 'user', text: userPrompt });
+                this._messages.push({ role: 'assistant', text: assistantReply });
+                this._renderAndRebind(false);
+                const bodyEl = this.shadowRoot.getElementById('cronos-saAssistantBody');
+                if (bodyEl) {
+                    bodyEl.scrollTop = bodyEl.scrollHeight;
+                }
+            }
+
+            _renderAndRebind(animateCard = false) {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+                this.render(animateCard);
+                this._bindEvents();
+            }
+
+            _setStatus(message, isError) {
+                this._statusMessage = message;
+                this._statusIsError = isError;
+                const statusEl = this.shadowRoot.getElementById('cronos-saStatus');
+                if (!statusEl) return;
+                statusEl.textContent = message;
+                statusEl.classList.toggle('is-error', isError);
+                statusEl.hidden = !message;
+            }
+
+            _renderCardContent() {
+                const statusBlock = `
+                    <p
+                        class="cronos-sa-status ${this._statusIsError ? 'is-error' : ''}"
+                        id="cronos-saStatus"
+                        role="status"
+                        ${this._statusMessage ? '' : 'hidden'}
+                    >${this._statusMessage}</p>
+                `;
+
+                if (this._view === 'help-hub') {
+                    return `
+                        <div>
+                            <h2 class="cronos-sa-title">Get help</h2>
+                            <p class="cronos-sa-body-copy">
+                                If you're having issues signing in, try the following options. For additional help,
+                                <a href="#common-issues" class="cronos-sa-inline-link">read more about common sign in issues</a>.
+                            </p>
+
+                            <div class="cronos-sa-help-list">
+                                <button type="button" class="cronos-sa-help-row" id="cronos-saGoFindAccount">
+                                    <span class="cronos-sa-help-icon" aria-hidden="true">
+                                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="15.5" cy="15.5" r="8.5"/>
+                                            <line x1="21.8" y1="21.8" x2="30" y2="30"/>
+                                        </svg>
+                                    </span>
+                                    <span class="cronos-sa-help-text">
+                                        <span class="cronos-sa-help-row-title">Find your account</span>
+                                        <span class="cronos-sa-help-row-sub">Enter an email address or phone number you may have used with Cronos and we will try and find it.</span>
+                                    </span>
+                                    <span class="cronos-sa-help-chevron" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="6 3.5 10.5 8 6 12.5"/>
+                                        </svg>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="cronos-sa-help-row" id="cronos-saGoResetPassword">
+                                    <span class="cronos-sa-help-icon" aria-hidden="true">
+                                        <svg width="36" height="36" viewBox="0 0 38 38" fill="none">
+                                            <circle cx="15" cy="12" r="5.5" fill="currentColor"/>
+                                            <path d="M5.5 28.5C5.5 23.4 9.6 20 15 20C17.2 20 19.2 20.6 20.8 21.6" fill="currentColor"/>
+                                            <circle cx="24" cy="25.5" r="4" stroke="currentColor" stroke-width="2.2" fill="#ffffff"/>
+                                            <path d="M27.5 25.5H34V29M31.5 25.5V28.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <span class="cronos-sa-help-text">
+                                        <span class="cronos-sa-help-row-title">Reset your password</span>
+                                    </span>
+                                    <span class="cronos-sa-help-chevron" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="6 3.5 10.5 8 6 12.5"/>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="cronos-sa-card-divider-footer">
+                            <a href="#signin" class="cronos-sa-inline-link cronos-sa-return-signin">Return to sign in</a>
+                        </div>
+                    `;
+                }
+
+                if (this._view === 'find-account') {
+                    return `
+                        <div>
+                            <h2 class="cronos-sa-title">Find your account</h2>
+                            <p class="cronos-sa-body-copy">
+                                Enter any email or phone number with country code you've used before and we'll try to find your account.
+                            </p>
+
+                            <form id="cronos-saFindAccountForm" novalidate>
+                                <div class="cronos-sa-field">
+                                    <label class="cronos-sa-label" for="cronos-saFindIdentifier">Email or phone</label>
+                                    <input
+                                        class="cronos-sa-input"
+                                        id="cronos-saFindIdentifier"
+                                        name="identifier"
+                                        type="text"
+                                        autocomplete="username"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="cronos-sa-dual-actions">
+                                    <button type="button" class="cronos-sa-secondary-pill-btn cronos-sa-return-signin">Return to sign in</button>
+                                    <button type="submit" class="cronos-sa-primary-btn">Continue</button>
+                                </div>
+                            </form>
+
+                            ${statusBlock}
+                        </div>
+
+                        <div class="cronos-sa-card-divider-footer">
+                            <span class="cronos-sa-footer-note">
+                                Need more help? <a href="#learn-more" class="cronos-sa-inline-link">Learn more</a>
+                            </span>
+                        </div>
+                    `;
+                }
+
+                if (this._view === 'reset-password') {
+                    return `
+                        <div>
+                            <div class="cronos-sa-envelope-icon" aria-hidden="true">
+                                <svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="#b8bcc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="42" height="30" rx="2"/>
+                                    <polyline points="2.5 3 23 18.5 43.5 3"/>
+                                    <line x1="2.5" y1="31" x2="16.5" y2="16"/>
+                                    <line x1="43.5" y1="31" x2="29.5" y2="16"/>
+                                </svg>
+                            </div>
+
+                            <h2 class="cronos-sa-title">Enter your email address</h2>
+                            <p class="cronos-sa-body-copy">
+                                To reset your password, please enter your email address you may have used with Cronos.
+                            </p>
+
+                            <form id="cronos-saResetPasswordForm" novalidate>
+                                <div class="cronos-sa-field">
+                                    <label class="cronos-sa-label" for="cronos-saResetEmail">Email address</label>
+                                    <input
+                                        class="cronos-sa-input"
+                                        id="cronos-saResetEmail"
+                                        name="resetEmail"
+                                        type="email"
+                                        autocomplete="email"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="cronos-sa-submit-row">
+                                    <button type="submit" class="cronos-sa-primary-btn">Continue</button>
+                                </div>
+                            </form>
+
+                            ${statusBlock}
+                        </div>
+
+                        <div class="cronos-sa-card-divider-footer">
+                            <a href="#signin" class="cronos-sa-inline-link cronos-sa-return-signin">Return to sign in</a>
+                        </div>
+                    `;
+                }
+
+                // Default: 'signin' or 'signup'
+                const isSignUp = this._view === 'signup';
+                const headingText = isSignUp ? 'Create an account' : 'Sign in';
+                const switcherPrefix = isSignUp ? 'Already have an account?' : 'New user?';
+                const switcherAction = isSignUp ? 'Sign in' : 'Create an account';
+                const submitLabel = isSignUp ? 'Create account' : 'Sign in';
+                const googleLabel = isSignUp ? 'Sign up with Google' : 'Continue with Google';
+
+                return `
+                    <div>
+                        <h2 class="cronos-sa-title">${headingText}</h2>
+                        <p class="cronos-sa-switcher">
+                            ${switcherPrefix}
+                            <button type="button" class="cronos-sa-link-btn" id="cronos-saToggleMode">${switcherAction}</button>
+                        </p>
+
+                        <form id="cronos-saForm" novalidate>
+                            <div class="cronos-sa-field">
+                                <label class="cronos-sa-label" for="cronos-saEmail">Email address</label>
+                                <input
+                                    class="cronos-sa-input"
+                                    id="cronos-saEmail"
+                                    name="email"
+                                    type="email"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+
+                            <div class="cronos-sa-field">
+                                <label class="cronos-sa-label" for="cronos-saPassword">Password</label>
+                                <input
+                                    class="cronos-sa-input"
+                                    id="cronos-saPassword"
+                                    name="password"
+                                    type="password"
+                                    autocomplete="${isSignUp ? 'new-password' : 'current-password'}"
+                                    required
+                                >
+                            </div>
+
+                            <div class="cronos-sa-submit-row">
+                                <button type="submit" class="cronos-sa-primary-btn">${submitLabel}</button>
+                            </div>
+                        </form>
+
+                        <div class="cronos-sa-divider">or</div>
+
+                        <button type="button" class="cronos-sa-google-btn" id="cronos-saGoogleBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.66-5.17 3.66-9.37z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.23 21.31 7.28 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.28 15.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V7.61H1.26A11.98 11.98 0 0 0 0 13c0 1.93.46 3.76 1.26 5.39l4.02-3.11z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.8 15.24 0 12 0 7.28 0 3.23 2.69 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.94 6.72-4.94z"/>
+                            </svg>
+                            <span>${googleLabel}</span>
+                        </button>
+
+                        ${statusBlock}
+                    </div>
+
+                    <div class="cronos-sa-card-footer">
+                        <a href="#help" class="cronos-sa-link-btn" id="cronos-saHelpLink">Get help signing in</a>
+                    </div>
+                `;
+            }
+
+            render(animateCard = false) {
+                const {
+                    heroImage,
+                    heroImageAlt,
+                    brandMarkColor,
+                    brandName,
+                    brandTagline,
+                    photoCredit,
+                    copyrightText,
+                    legalLinks,
+                    assistant
+                } = this.CONTENT;
+
+                const chipsHtml = assistant.quickActions.map((item, idx) => `
+                    <button type="button" class="cronos-sa-chip-btn" data-chip-index="${idx}">
+                        <svg class="cronos-sa-chip-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 3.5v4.5a3 3 0 0 0 3 3h6.5"/>
+                            <polyline points="9.5 8 12.5 11 9.5 14"/>
+                        </svg>
+                        <span>${item.label}</span>
+                    </button>
+                `).join('');
+
+                const threadHtml = this._messages.map((msg) => `
+                    <div class="cronos-sa-msg cronos-sa-msg--${msg.role}">${msg.text}</div>
+                `).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @keyframes cronosCardStepIn {
+                        from {
+                            opacity: 0;
+                            transform: translateX(12px);
+                        }
+                        to {
+                            opacity: 1;
+                            transform: translateX(0);
+                        }
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        min-height: 100vh;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                        color: #16171a;
+                    }
+
+                    .cronos-sa-root,
+                    .cronos-sa-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-sa-root {
+                        position: relative;
+                        width: 100%;
+                        min-height: 100vh;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        overflow: hidden;
+                        background-color: #14171c;
+                    }
+
+                    .cronos-sa-bg {
+                        position: absolute;
+                        inset: 0;
+                        z-index: 0;
+                        overflow: hidden;
+                    }
+
+                    .cronos-sa-bg-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    .cronos-sa-bg-scrim {
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(90deg, rgba(12, 16, 22, 0.42) 0%, rgba(12, 16, 22, 0.16) 54%, rgba(12, 16, 22, 0.28) 100%);
+                    }
+
+                    .cronos-sa-main {
+                        position: relative;
+                        z-index: 2;
+                        flex: 1 1 auto;
+                        width: 100%;
+                        max-width: 1440px;
+                        margin: 0 auto;
+                        padding: 36px clamp(24px, 4vw, 64px) 24px clamp(24px, 5vw, 88px);
+                        display: grid;
+                        grid-template-columns: minmax(280px, 1fr) minmax(340px, 470px);
+                        align-items: center;
+                        gap: 40px;
+                    }
+
+                    .cronos-sa-hero-copy {
+                        max-width: 520px;
+                        color: #ffffff;
+                        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+                    }
+
+                    .cronos-sa-brand-row {
+                        display: flex;
+                        align-items: center;
+                        gap: 14px;
+                        margin-bottom: 10px;
+                    }
+
+                    .cronos-sa-brand-name {
+                        margin: 0;
+                        font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+                        font-weight: 600;
+                        letter-spacing: -0.024em;
+                        line-height: 1.15;
+                        color: #ffffff;
+                    }
+
+                    .cronos-sa-brand-sub {
+                        margin: 0;
+                        font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+                        font-weight: 400;
+                        line-height: 1.45;
+                        color: rgba(255, 255, 255, 0.94);
+                    }
+
+                    /* Right White Auth & Recovery Card */
+                    .cronos-sa-card {
+                        width: 100%;
+                        background-color: #ffffff;
+                        border-radius: 2px;
+                        padding: clamp(34px, 4.2vw, 50px) clamp(28px, 3.8vw, 46px);
+                        box-shadow: 0 20px 54px rgba(0, 0, 0, 0.28);
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        min-height: 500px;
+                        overflow: hidden;
+                    }
+
+                    .cronos-sa-card-stage {
+                        flex: 1 1 auto;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                    }
+
+                    .cronos-sa-card-stage.is-animated {
+                        animation: cronosCardStepIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-sa-envelope-icon {
+                        margin-bottom: 18px;
+                        line-height: 0;
+                    }
+
+                    .cronos-sa-title {
+                        margin: 0 0 12px 0;
+                        font-size: 1.95rem;
+                        font-weight: 600;
+                        letter-spacing: -0.025em;
+                        line-height: 1.14;
+                        color: #16171a;
+                    }
+
+                    .cronos-sa-switcher {
+                        margin: 0 0 24px 0;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        color: #2c2f36;
+                    }
+
+                    .cronos-sa-body-copy {
+                        margin: 0 0 24px 0;
+                        font-size: 0.92rem;
+                        font-weight: 400;
+                        line-height: 1.52;
+                        color: #2c2f36;
+                    }
+
+                    .cronos-sa-link-btn,
+                    .cronos-sa-inline-link {
+                        appearance: none;
+                        border: none;
+                        background: none;
+                        padding: 0;
+                        font: inherit;
+                        color: #1466d6;
+                        font-weight: 500;
+                        cursor: pointer;
+                        text-decoration: underline;
+                        text-underline-offset: 2px;
+                    }
+
+                    .cronos-sa-link-btn:hover,
+                    .cronos-sa-link-btn:focus-visible,
+                    .cronos-sa-inline-link:hover,
+                    .cronos-sa-inline-link:focus-visible {
+                        color: #0e52b0;
+                        outline: none;
+                    }
+
+                    /* Get Help Hub Option Rows */
+                    .cronos-sa-help-list {
+                        display: flex;
+                        flex-direction: column;
+                        margin-top: 6px;
+                    }
+
+                    .cronos-sa-help-row {
+                        appearance: none;
+                        border: none;
+                        border-bottom: 1px solid #eceef1;
+                        background: transparent;
+                        width: 100%;
+                        padding: 20px 4px;
+                        display: flex;
+                        align-items: center;
+                        gap: 20px;
+                        text-align: left;
+                        font-family: inherit;
+                        cursor: pointer;
+                        transition: background-color 0.16s ease, padding-left 0.16s ease;
+                    }
+
+                    .cronos-sa-help-row:last-child {
+                        border-bottom: none;
+                    }
+
+                    .cronos-sa-help-row:hover,
+                    .cronos-sa-help-row:focus-visible {
+                        background-color: #f7f9fc;
+                        padding-left: 8px;
+                        outline: none;
+                    }
+
+                    .cronos-sa-help-icon {
+                        flex-shrink: 0;
+                        width: 40px;
+                        height: 40px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #7c8089;
+                    }
+
+                    .cronos-sa-help-text {
+                        flex: 1 1 auto;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
+                    }
+
+                    .cronos-sa-help-row-title {
+                        font-size: 1.05rem;
+                        font-weight: 500;
+                        color: #16171a;
+                        line-height: 1.25;
+                    }
+
+                    .cronos-sa-help-row-sub {
+                        font-size: 0.82rem;
+                        font-weight: 400;
+                        line-height: 1.44;
+                        color: #4b5058;
+                    }
+
+                    .cronos-sa-help-chevron {
+                        flex-shrink: 0;
+                        color: #6b707a;
+                        display: inline-flex;
+                        align-items: center;
+                    }
+
+                    .cronos-sa-field {
+                        margin-bottom: 16px;
+                    }
+
+                    .cronos-sa-label {
+                        display: block;
+                        margin-bottom: 6px;
+                        font-size: 0.78rem;
+                        font-weight: 500;
+                        color: #4b5058;
+                    }
+
+                    .cronos-sa-input {
+                        width: 100%;
+                        height: 38px;
+                        padding: 0 11px;
+                        border: 1px solid #b5bac2;
+                        border-radius: 3px;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: inherit;
+                        font-size: 0.92rem;
+                        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+                    }
+
+                    .cronos-sa-input:focus {
+                        border-color: #1466d6;
+                        box-shadow: 0 0 0 3px rgba(20, 102, 214, 0.14);
+                        outline: none;
+                    }
+
+                    .cronos-sa-submit-row {
+                        display: flex;
+                        justify-content: flex-end;
+                        margin-top: 10px;
+                    }
+
+                    .cronos-sa-dual-actions {
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-end;
+                        gap: 12px;
+                        margin-top: 10px;
+                    }
+
+                    .cronos-sa-secondary-pill-btn {
+                        appearance: none;
+                        border: 1.5px solid #c6cbd3;
+                        border-radius: 999px;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: inherit;
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        padding: 7px 18px;
+                        cursor: pointer;
+                        transition: background-color 0.16s ease, border-color 0.16s ease;
+                    }
+
+                    .cronos-sa-secondary-pill-btn:hover,
+                    .cronos-sa-secondary-pill-btn:focus-visible {
+                        background-color: #f3f5f8;
+                        border-color: #9aa2ae;
+                        outline: none;
+                    }
+
+                    .cronos-sa-primary-btn {
+                        appearance: none;
+                        border: none;
+                        border-radius: 999px;
+                        background-color: #1466d6;
+                        color: #ffffff;
+                        font-family: inherit;
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        padding: 8px 20px;
+                        cursor: pointer;
+                        transition: background-color 0.16s ease, transform 0.14s ease;
+                    }
+
+                    .cronos-sa-primary-btn:hover,
+                    .cronos-sa-primary-btn:focus-visible {
+                        background-color: #0e52b0;
+                        transform: translateY(-1px);
+                        outline: none;
+                    }
+
+                    .cronos-sa-divider {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin: 20px 0 16px 0;
+                        color: #6b707a;
+                        font-size: 0.76rem;
+                        font-weight: 500;
+                    }
+
+                    .cronos-sa-divider::before,
+                    .cronos-sa-divider::after {
+                        content: '';
+                        flex: 1 1 auto;
+                        height: 1px;
+                        background-color: #e4e6ea;
+                    }
+
+                    .cronos-sa-google-btn {
+                        width: 100%;
+                        height: 40px;
+                        border: 1px solid #cfd4dc;
+                        border-radius: 3px;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: inherit;
+                        font-size: 0.88rem;
+                        font-weight: 500;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 10px;
+                        cursor: pointer;
+                        transition: background-color 0.16s ease, border-color 0.16s ease;
+                    }
+
+                    .cronos-sa-google-btn:hover,
+                    .cronos-sa-google-btn:focus-visible {
+                        background-color: #f7f9fc;
+                        border-color: #b4bcc8;
+                        outline: none;
+                    }
+
+                    .cronos-sa-status {
+                        margin: 14px 0 0 0;
+                        padding: 8px 10px;
+                        border-radius: 4px;
+                        background-color: #eef4fd;
+                        color: #0e4799;
+                        font-size: 0.8rem;
+                        line-height: 1.4;
+                    }
+
+                    .cronos-sa-status.is-error {
+                        background-color: #fdecee;
+                        color: #b4192a;
+                    }
+
+                    .cronos-sa-card-footer {
+                        margin-top: 28px;
+                    }
+
+                    .cronos-sa-card-divider-footer {
+                        margin-top: 32px;
+                        padding-top: 18px;
+                        border-top: 1px solid #eceef1;
+                        font-size: 0.86rem;
+                        color: #2c2f36;
+                    }
+
+                    .cronos-sa-footer-note {
+                        color: #2c2f36;
+                    }
+
+                    /* Bottom-Left Photo Credit Pill */
+                    .cronos-sa-credit {
+                        position: relative;
+                        z-index: 2;
+                        align-self: flex-start;
+                        margin-left: 14px;
+                        margin-bottom: 10px;
+                        padding: 3px 8px;
+                        border-radius: 2px;
+                        background-color: rgba(24, 27, 32, 0.72);
+                        color: #ffffff;
+                        font-size: 0.72rem;
+                        line-height: 1.3;
+                    }
+
+                    /* Bottom White Legal Strip + Floating Chat Button */
+                    .cronos-sa-legal-bar {
+                        position: relative;
+                        z-index: 2;
+                        width: 100%;
+                        background-color: #ffffff;
+                        border-top: 1px solid #e5e7eb;
+                        padding: 8px 20px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-end;
+                        flex-wrap: wrap;
+                        gap: 14px;
+                        font-size: 0.72rem;
+                        color: #4b5058;
+                    }
+
+                    .cronos-sa-legal-item {
+                        display: inline-flex;
+                        align-items: center;
+                        padding-right: 14px;
+                        border-right: 1px solid #d1d5db;
+                    }
+
+                    .cronos-sa-legal-item:last-child {
+                        border-right: none;
+                        padding-right: 0;
+                    }
+
+                    .cronos-sa-legal-link {
+                        color: #4b5058;
+                        text-decoration: none;
+                    }
+
+                    .cronos-sa-legal-link:hover {
+                        text-decoration: underline;
+                    }
+
+                    .cronos-sa-chat-fab {
+                        position: fixed;
+                        right: 18px;
+                        bottom: 44px;
+                        z-index: 40;
+                        width: 44px;
+                        height: 44px;
+                        border-radius: 50%;
+                        border: none;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
+                        cursor: pointer;
+                        padding: 0;
+                        transition: transform 0.16s ease, box-shadow 0.16s ease;
+                    }
+
+                    .cronos-sa-chat-fab[hidden] {
+                        display: none;
+                    }
+
+                    .cronos-sa-chat-fab:hover,
+                    .cronos-sa-chat-fab:focus-visible {
+                        transform: translateY(-2px);
+                        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+                        outline: none;
+                    }
+
+                    /* AI Assistant Drawer / Popover Panel */
+                    .cronos-sa-assistant-panel {
+                        position: fixed;
+                        right: 22px;
+                        bottom: 42px;
+                        z-index: 60;
+                        width: 410px;
+                        max-width: calc(100vw - 24px);
+                        height: 610px;
+                        max-height: calc(100vh - 64px);
+                        background-color: #ffffff;
+                        color: #16171a;
+                        border-radius: 16px;
+                        box-shadow: 0 24px 68px rgba(0, 0, 0, 0.34);
+                        display: flex;
+                        flex-direction: column;
+                        overflow: hidden;
+                    }
+
+                    .cronos-sa-assistant-panel[hidden] {
+                        display: none;
+                    }
+
+                    .cronos-sa-assistant-header {
+                        position: relative;
+                        padding: 20px 22px 14px 24px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        flex-shrink: 0;
+                    }
+
+                    .cronos-sa-assistant-title {
+                        margin: 0;
+                        font-size: 1.02rem;
+                        font-weight: 600;
+                        letter-spacing: -0.015em;
+                        color: #16171a;
+                    }
+
+                    .cronos-sa-assistant-actions {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                    }
+
+                    .cronos-sa-assistant-icon-btn {
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #16171a;
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 8px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        padding: 0;
+                        transition: background-color 0.15s ease;
+                    }
+
+                    .cronos-sa-assistant-icon-btn.is-pill {
+                        background-color: #f3f4f6;
+                        width: 36px;
+                        height: 28px;
+                        border-radius: 999px;
+                    }
+
+                    .cronos-sa-assistant-icon-btn:hover,
+                    .cronos-sa-assistant-icon-btn:focus-visible {
+                        background-color: #e5e7eb;
+                        outline: none;
+                    }
+
+                    .cronos-sa-assistant-menu {
+                        position: absolute;
+                        top: 52px;
+                        right: 54px;
+                        background-color: #ffffff;
+                        border: 1px solid #e5e7eb;
+                        border-radius: 10px;
+                        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+                        padding: 4px;
+                        z-index: 10;
+                    }
+
+                    .cronos-sa-assistant-menu-item {
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #16171a;
+                        font-family: inherit;
+                        font-size: 0.82rem;
+                        padding: 7px 12px;
+                        border-radius: 7px;
+                        cursor: pointer;
+                        white-space: nowrap;
+                    }
+
+                    .cronos-sa-assistant-menu-item:hover {
+                        background-color: #f3f4f6;
+                    }
+
+                    .cronos-sa-assistant-body {
+                        flex: 1 1 auto;
+                        overflow-y: auto;
+                        padding: 6px 24px 16px 24px;
+                        display: flex;
+                        flex-direction: column;
+                    }
+
+                    .cronos-sa-assistant-greeting {
+                        margin: 8px 0 22px 0;
+                        font-size: 1.04rem;
+                        font-weight: 400;
+                        line-height: 1.54;
+                        color: #16171a;
+                        white-space: pre-line;
+                    }
+
+                    .cronos-sa-chips {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 10px;
+                    }
+
+                    .cronos-sa-chip-btn {
+                        appearance: none;
+                        border: none;
+                        background-color: #f3f4f6;
+                        color: #16171a;
+                        font-family: inherit;
+                        font-size: 0.92rem;
+                        font-weight: 400;
+                        padding: 11px 16px;
+                        border-radius: 10px;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px;
+                        cursor: pointer;
+                        transition: background-color 0.15s ease;
+                    }
+
+                    .cronos-sa-chip-btn:hover,
+                    .cronos-sa-chip-btn:focus-visible {
+                        background-color: #e8eaee;
+                        outline: none;
+                    }
+
+                    .cronos-sa-chip-icon {
+                        flex-shrink: 0;
+                        color: #16171a;
+                    }
+
+                    .cronos-sa-thread {
+                        margin-top: 18px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 10px;
+                    }
+
+                    .cronos-sa-msg {
+                        max-width: 88%;
+                        padding: 10px 13px;
+                        border-radius: 12px;
+                        font-size: 0.88rem;
+                        line-height: 1.45;
+                    }
+
+                    .cronos-sa-msg--user {
+                        align-self: flex-end;
+                        background-color: #16171a;
+                        color: #ffffff;
+                    }
+
+                    .cronos-sa-msg--assistant {
+                        align-self: flex-start;
+                        background-color: #f3f4f6;
+                        color: #16171a;
+                    }
+
+                    .cronos-sa-assistant-footer {
+                        padding: 8px 20px 16px 20px;
+                        flex-shrink: 0;
+                        background-color: #ffffff;
+                    }
+
+                    .cronos-sa-prompt-box {
+                        background-color: #f2f3f5;
+                        border-radius: 18px;
+                        padding: 16px 18px 14px 18px;
+                        min-height: 122px;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                    }
+
+                    .cronos-sa-prompt-input {
+                        width: 100%;
+                        border: none;
+                        background: transparent;
+                        color: #16171a;
+                        font-family: inherit;
+                        font-size: 0.96rem;
+                        line-height: 1.4;
+                        padding: 0;
+                    }
+
+                    .cronos-sa-prompt-input::placeholder {
+                        color: #9ca3af;
+                    }
+
+                    .cronos-sa-prompt-input:focus {
+                        outline: none;
+                    }
+
+                    .cronos-sa-prompt-bottom {
+                        display: flex;
+                        justify-content: flex-end;
+                        margin-top: 24px;
+                    }
+
+                    .cronos-sa-send-btn {
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #b8bec7;
+                        width: 28px;
+                        height: 28px;
+                        border-radius: 50%;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        padding: 0;
+                        transition: color 0.15s ease, background-color 0.15s ease;
+                    }
+
+                    .cronos-sa-send-btn.is-ready {
+                        color: #ffffff;
+                        background-color: #16171a;
+                    }
+
+                    .cronos-sa-disclaimer {
+                        margin: 12px 6px 0 6px;
+                        text-align: center;
+                        font-size: 0.72rem;
+                        line-height: 1.45;
+                        color: #4b5058;
+                    }
+
+                    .cronos-sa-disclaimer a {
+                        color: #4b5058;
+                        text-decoration: underline;
+                        text-underline-offset: 2px;
+                    }
+
+                    @media (max-width: 900px) {
+                        .cronos-sa-main {
+                            grid-template-columns: 1fr;
+                            padding: 28px 18px 20px 18px;
+                            gap: 24px;
+                        }
+
+                        .cronos-sa-card {
+                            min-height: auto;
+                        }
+
+                        .cronos-sa-legal-bar {
+                            justify-content: flex-start;
+                            padding-right: 72px;
+                        }
+
+                        .cronos-sa-assistant-panel {
+                            right: 12px;
+                            bottom: 12px;
+                            width: calc(100vw - 24px);
+                            height: calc(100vh - 24px);
+                            max-height: none;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-sa-root" aria-label="Account sign in and registration">
+                    <div class="cronos-sa-bg" aria-hidden="true">
+                        <img class="cronos-sa-bg-img" src="${heroImage}" alt="${heroImageAlt}">
+                        <div class="cronos-sa-bg-scrim"></div>
+                    </div>
+
+                    <div class="cronos-sa-main">
+                        <div class="cronos-sa-hero-copy">
+                            <div class="cronos-sa-brand-row">
+                                <svg width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+                                    <path d="M17.6 0H28L18.4 24H12.2L8.9 15.8L4.7 24H0L9.6 0H14.5L13.9 1.6L17.6 0Z" fill="${brandMarkColor}"/>
+                                </svg>
+                                <h1 class="cronos-sa-brand-name">${brandName}</h1>
+                            </div>
+                            <p class="cronos-sa-brand-sub">${brandTagline}</p>
+                        </div>
+
+                        <div class="cronos-sa-card">
+                            <div class="cronos-sa-card-stage ${animateCard ? 'is-animated' : ''}">
+                                ${this._renderCardContent()}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cronos-sa-credit">${photoCredit}</div>
+
+                    <footer class="cronos-sa-legal-bar" aria-label="Legal and privacy">
+                        <span class="cronos-sa-legal-item">${copyrightText}</span>
+                        ${legalLinks.map((item) => `
+                            <span class="cronos-sa-legal-item">
+                                <a class="cronos-sa-legal-link" href="${item.href}">${item.label}</a>
+                            </span>
+                        `).join('')}
+                    </footer>
+
+                    <button
+                        type="button"
+                        class="cronos-sa-chat-fab"
+                        id="cronos-saChatFab"
+                        aria-label="Open AI Assistant"
+                        ${this._assistantOpen ? 'hidden' : ''}
+                    >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            <circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+                            <circle cx="12" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+                            <circle cx="15.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </button>
+
+                    <aside
+                        class="cronos-sa-assistant-panel"
+                        id="cronos-saAssistantPanel"
+                        role="dialog"
+                        aria-label="${assistant.title}"
+                        ${this._assistantOpen ? '' : 'hidden'}
+                    >
+                        <div class="cronos-sa-assistant-header">
+                            <h2 class="cronos-sa-assistant-title">${assistant.title}</h2>
+                            <div class="cronos-sa-assistant-actions">
+                                <button
+                                    type="button"
+                                    class="cronos-sa-assistant-icon-btn is-pill"
+                                    id="cronos-saAssistantMore"
+                                    aria-label="More assistant options"
+                                >
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                        <circle cx="3.5" cy="8" r="1.3"/>
+                                        <circle cx="8" cy="8" r="1.3"/>
+                                        <circle cx="12.5" cy="8" r="1.3"/>
+                                    </svg>
+                                </button>
+                                <button
+                                    type="button"
+                                    class="cronos-sa-assistant-icon-btn"
+                                    id="cronos-saAssistantClose"
+                                    aria-label="Close AI Assistant"
+                                >
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                        <line x1="4" y1="4" x2="14" y2="14"/>
+                                        <line x1="14" y1="4" x2="4" y2="14"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="cronos-sa-assistant-menu" id="cronos-saAssistantMenu" ${this._assistantMoreOpen ? '' : 'hidden'}>
+                                <button type="button" class="cronos-sa-assistant-menu-item" id="cronos-saAssistantClear">Clear chat</button>
+                            </div>
+                        </div>
+
+                        <div class="cronos-sa-assistant-body" id="cronos-saAssistantBody">
+                            <p class="cronos-sa-assistant-greeting">${assistant.greeting}</p>
+                            <div class="cronos-sa-chips">
+                                ${chipsHtml}
+                            </div>
+                            ${this._messages.length ? `<div class="cronos-sa-thread">${threadHtml}</div>` : ''}
+                        </div>
+
+                        <div class="cronos-sa-assistant-footer">
+                            <form id="cronos-saAssistantForm" class="cronos-sa-prompt-box">
+                                <input
+                                    type="text"
+                                    class="cronos-sa-prompt-input"
+                                    id="cronos-saAssistantInput"
+                                    placeholder="${assistant.placeholder}"
+                                    aria-label="${assistant.placeholder}"
+                                >
+                                <div class="cronos-sa-prompt-bottom">
+                                    <button
+                                        type="submit"
+                                        class="cronos-sa-send-btn"
+                                        id="cronos-saAssistantSend"
+                                        aria-label="Send question"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <line x1="8" y1="13" x2="8" y2="3"/>
+                                            <polyline points="4 7 8 3 12 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+                            <p class="cronos-sa-disclaimer">
+                                ${assistant.disclaimerPrefix}
+                                <a href="${assistant.termsHref}">${assistant.termsLabel}</a> | <a href="${assistant.privacyHref}">${assistant.privacyLabel}</a>
+                            </p>
+                        </div>
+                    </aside>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-split-auth-stage')) {
+            customElements.define('cronos-split-auth-stage', CronosSplitAuthStage);
+        }
+    </script>
+</body>
 </html>

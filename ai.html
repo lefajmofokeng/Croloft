@@ -409,6 +409,738 @@
 
 
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Performance & Uptime Showcase</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-performance-showcase></cronos-performance-showcase>
+
+    <script>
+        class CronosPerformanceShowcase extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._selectedBaselineKey = 'legacy-shared';
+                this._dropdownOpen = false;
+            }
+
+            get CONTENT() {
+                return {
+                    eyebrow: 'Performance and uptime',
+                    heading: 'Power on full display.',
+                    introCopy: 'The <strong>Croloft X5 Engine</strong> with Dual 16-Core Neural Dispatch is purpose-built for AI chatbots, multi-tenant platforms, and live telemetry workloads. Paired with dedicated isolated nodes and smart load balancing, it delivers sustained enterprise throughput for demanding traffic spikes and real-time applications.',
+                    topMetrics: [
+                        { prefix: 'Up to', stat: '20% faster', title: '6-core CPU', suffix: 'than previous generation' },
+                        { prefix: 'Up to', stat: '50% more', title: 'memory bandwidth than previous generation', suffix: '' }
+                    ],
+                    // Set deviceImageSrc to your own image URL/path; leave empty for full-width placeholder
+                    deviceImageSrc: 'thumbnails/pexels-el-bataky-photos-2156197228-36943007.jpg',
+                    deviceImageAlt: 'Cronos workspace and real-time telemetry display',
+                    coupledHeading: 'Power coupled.',
+                    coupledCopy: 'A resilient <strong>dual-zone failover architecture</strong>, paired with lightweight edge routing, maximizes compute headroom and keeps latency low. Automated health checks and instant node recovery maintain steady throughput even during peak traffic bursts—so your apps stay online around the clock, with rapid cold-start recovery when scaling out.',
+                    coupledMetrics: [
+                        { prefix: 'Up to', stat: '31 hours', suffix: 'continuous high-load worker runtime per cycle' },
+                        { prefix: 'Up to', stat: '44 hours', suffix: 'steady background telemetry & sync runtime' }
+                    ],
+                    compareLabel: 'Compare with',
+                    comparisons: {
+                        'legacy-shared': {
+                            label: 'Legacy Shared Node',
+                            grid: [
+                                { prefix: 'Up to', stat: '50% faster', sub: '6-core CPU' },
+                                { prefix: 'Up to', stat: '2.1x faster', sub: 'Neural & Inference Engine' },
+                                { prefix: 'Up to', stat: '2x faster', sub: 'Query & Cache Throughput' },
+                                { prefix: 'Up to', stat: '21 more hours', sub: 'continuous worker runtime per cycle' }
+                            ]
+                        },
+                        'standard-vps': {
+                            label: 'Standard VPS Tier',
+                            grid: [
+                                { prefix: 'Up to', stat: '35% faster', sub: '6-core CPU' },
+                                { prefix: 'Up to', stat: '1.8x faster', sub: 'Neural & Inference Engine' },
+                                { prefix: 'Up to', stat: '1.6x faster', sub: 'Query & Cache Throughput' },
+                                { prefix: 'Up to', stat: '14 more hours', sub: 'continuous worker runtime per cycle' }
+                            ]
+                        },
+                        'single-region': {
+                            label: 'Single-Region Cluster',
+                            grid: [
+                                { prefix: 'Up to', stat: '25% faster', sub: '6-core CPU' },
+                                { prefix: 'Up to', stat: '1.5x faster', sub: 'Neural & Inference Engine' },
+                                { prefix: 'Up to', stat: '1.4x faster', sub: 'failover recovery speed' },
+                                { prefix: 'Up to', stat: '9 more hours', sub: 'steady background sync runtime' }
+                            ]
+                        }
+                    }
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _bindEvents() {
+                const triggerBtn = this.shadowRoot.getElementById('cronos-psDropdownBtn');
+                const menuEl = this.shadowRoot.getElementById('cronos-psDropdownMenu');
+                const optionButtons = Array.from(this.shadowRoot.querySelectorAll('.cronos-ps-dd-option'));
+
+                const setOpen = (open) => {
+                    this._dropdownOpen = open;
+                    if (triggerBtn) {
+                        triggerBtn.setAttribute('aria-expanded', String(open));
+                        triggerBtn.classList.toggle('is-open', open);
+                    }
+                    if (menuEl) {
+                        menuEl.classList.toggle('is-open', open);
+                    }
+                };
+
+                const onTriggerClick = (e) => {
+                    e.stopPropagation();
+                    setOpen(!this._dropdownOpen);
+                };
+
+                const optionHandlers = optionButtons.map(btn => {
+                    const handler = (e) => {
+                        e.stopPropagation();
+                        const key = btn.getAttribute('data-value');
+                        if (!key || !this.CONTENT.comparisons[key]) return;
+                        this._selectedBaselineKey = key;
+
+                        const labelEl = this.shadowRoot.getElementById('cronos-psDropdownValue');
+                        if (labelEl) {
+                            labelEl.textContent = this.CONTENT.comparisons[key].label;
+                        }
+
+                        optionButtons.forEach(item => {
+                            const selected = item.getAttribute('data-value') === key;
+                            item.classList.toggle('is-selected', selected);
+                            item.setAttribute('aria-selected', String(selected));
+                        });
+
+                        this._renderComparisonGrid();
+                        setOpen(false);
+                    };
+                    btn.addEventListener('click', handler);
+                    return { btn, handler };
+                });
+
+                const onDocumentClick = (e) => {
+                    if (!this._dropdownOpen) return;
+                    const path = e.composedPath();
+                    const inside =
+                        (triggerBtn && path.includes(triggerBtn)) ||
+                        (menuEl && path.includes(menuEl));
+                    if (!inside) {
+                        setOpen(false);
+                    }
+                };
+
+                const onKeyDown = (e) => {
+                    if (e.key === 'Escape' && this._dropdownOpen) {
+                        setOpen(false);
+                        if (triggerBtn) triggerBtn.focus();
+                    }
+                };
+
+                if (triggerBtn) triggerBtn.addEventListener('click', onTriggerClick);
+                document.addEventListener('click', onDocumentClick);
+                document.addEventListener('keydown', onKeyDown);
+
+                this._unbindEvents = () => {
+                    if (triggerBtn) triggerBtn.removeEventListener('click', onTriggerClick);
+                    optionHandlers.forEach(({ btn, handler }) => btn.removeEventListener('click', handler));
+                    document.removeEventListener('click', onDocumentClick);
+                    document.removeEventListener('keydown', onKeyDown);
+                };
+            }
+
+            _renderComparisonGrid() {
+                const gridEl = this.shadowRoot.getElementById('cronos-psCompareGrid');
+                const current = this.CONTENT.comparisons[this._selectedBaselineKey];
+                if (!gridEl || !current) return;
+
+                gridEl.innerHTML = current.grid.map(item => `
+                    <div class="cronos-ps-cmp-cell">
+                        <span class="cronos-ps-micro">${item.prefix}</span>
+                        <div class="cronos-ps-cmp-stat">${item.stat}</div>
+                        <span class="cronos-ps-micro">${item.sub}</span>
+                    </div>
+                `).join('');
+            }
+
+            render() {
+                const {
+                    eyebrow,
+                    heading,
+                    introCopy,
+                    topMetrics,
+                    deviceImageSrc,
+                    deviceImageAlt,
+                    coupledHeading,
+                    coupledCopy,
+                    coupledMetrics,
+                    compareLabel,
+                    comparisons
+                } = this.CONTENT;
+
+                const topMetricsHtml = topMetrics.map(m => `
+                    <div class="cronos-ps-top-stat-item">
+                        <span class="cronos-ps-micro">${m.prefix}</span>
+                        <div class="cronos-ps-stat-lg">${m.stat}</div>
+                        <div class="cronos-ps-stat-title">${m.title}</div>
+                        ${m.suffix ? `<span class="cronos-ps-micro">${m.suffix}</span>` : ''}
+                    </div>
+                `).join('');
+
+                const deviceFrameHtml = deviceImageSrc
+                    ? `<img class="cronos-ps-device-img" src="${deviceImageSrc}" alt="${deviceImageAlt}" loading="lazy">`
+                    : `<div class="cronos-ps-device-placeholder" aria-label="${deviceImageAlt}">
+                           <span>Full-Width Device / Workspace Image Placeholder (100% Width)</span>
+                       </div>`;
+
+                const coupledMetricsHtml = coupledMetrics.map(m => `
+                    <div class="cronos-ps-coupled-stat">
+                        <span class="cronos-ps-micro">${m.prefix}</span>
+                        <div class="cronos-ps-stat-lg">${m.stat}</div>
+                        <span class="cronos-ps-micro">${m.suffix}</span>
+                    </div>
+                `).join('');
+
+                const activeCmp = comparisons[this._selectedBaselineKey] || Object.values(comparisons)[0];
+
+                const dropdownOptionsHtml = Object.entries(comparisons).map(([key, cfg]) => {
+                    const selected = key === this._selectedBaselineKey;
+                    return `
+                        <button
+                            type="button"
+                            role="option"
+                            class="cronos-ps-dd-option ${selected ? 'is-selected' : ''}"
+                            aria-selected="${selected}"
+                            data-value="${key}"
+                        >
+                            <span>${cfg.label}</span>
+                            <svg class="cronos-ps-dd-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/>
+                            </svg>
+                        </button>
+                    `;
+                }).join('');
+
+                const cmpCellsHtml = activeCmp.grid.map(item => `
+                    <div class="cronos-ps-cmp-cell">
+                        <span class="cronos-ps-micro">${item.prefix}</span>
+                        <div class="cronos-ps-cmp-stat">${item.stat}</div>
+                        <span class="cronos-ps-micro">${item.sub}</span>
+                    </div>
+                `).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-ps-root,
+                    .cronos-ps-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-ps-root {
+                        width: 100%;
+                        background-color: #ffffff;
+                        padding-top: clamp(64px, 8vw, 112px);
+                        padding-bottom: clamp(80px, 9vw, 120px);
+                    }
+
+                    .cronos-ps-inner {
+                        max-width: 980px;
+                        margin: 0 auto;
+                        padding: 0 24px;
+                    }
+
+                    /* Top Intro Block */
+                    .cronos-ps-intro {
+                        max-width: 720px;
+                    }
+
+                    .cronos-ps-eyebrow {
+                        margin: 0 0 12px 0;
+                        font-size: 0.92rem;
+                        font-weight: 600;
+                        letter-spacing: -0.01em;
+                        color: #1d1f24;
+                    }
+
+                    .cronos-ps-heading {
+                        margin: 0 0 20px 0;
+                        font-size: clamp(2.3rem, 4.4vw, 3.45rem);
+                        font-weight: 600;
+                        line-height: 1.06;
+                        letter-spacing: -0.028em;
+                        color: #16171a;
+                    }
+
+                    .cronos-ps-copy {
+                        margin: 0;
+                        font-size: 0.96rem;
+                        font-weight: 400;
+                        line-height: 1.54;
+                        color: #52565e;
+                    }
+
+                    .cronos-ps-copy strong {
+                        color: #16171a;
+                        font-weight: 600;
+                    }
+
+                    /* Top Two Metric Callouts */
+                    .cronos-ps-top-stats {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: clamp(36px, 8vw, 96px);
+                        margin-top: 44px;
+                        margin-bottom: 48px;
+                    }
+
+                    .cronos-ps-top-stat-item {
+                        min-width: 180px;
+                    }
+
+                    .cronos-ps-micro {
+                        display: block;
+                        font-size: 0.78rem;
+                        font-weight: 400;
+                        line-height: 1.35;
+                        color: #6e737b;
+                    }
+
+                    .cronos-ps-stat-lg {
+                        margin: 2px 0 3px 0;
+                        font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+                        font-weight: 600;
+                        line-height: 1.1;
+                        letter-spacing: -0.025em;
+                        color: #16171a;
+                    }
+
+                    .cronos-ps-stat-title {
+                        font-size: clamp(1.1rem, 1.65vw, 1.38rem);
+                        font-weight: 600;
+                        line-height: 1.18;
+                        letter-spacing: -0.02em;
+                        color: #16171a;
+                        margin-bottom: 3px;
+                    }
+
+                    /* 100% Full-Width Device / Workspace Frame */
+                    .cronos-ps-device-frame {
+                        width: 100%;
+                        height: clamp(300px, 46vw, 560px);
+                        overflow: hidden;
+                        background-color: #0d1527;
+                        margin-bottom: clamp(56px, 7vw, 88px);
+                    }
+
+                    .cronos-ps-device-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    .cronos-ps-device-placeholder {
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(135deg, #080d1b 0%, #0f1d3a 60%, #13294b 100%);
+                        border-top: 1px solid rgba(0, 145, 255, 0.25);
+                        border-bottom: 1px solid rgba(0, 145, 255, 0.25);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #95d1ff;
+                        font-size: 0.96rem;
+                        font-weight: 500;
+                        padding: 24px;
+                        text-align: center;
+                    }
+
+                    /* Power Coupled Two-Column Section */
+                    .cronos-ps-coupled {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+                        gap: clamp(32px, 6vw, 84px);
+                        align-items: start;
+                        margin-bottom: clamp(56px, 7vw, 88px);
+                    }
+
+                    .cronos-ps-battery-icon {
+                        display: inline-flex;
+                        align-items: center;
+                        margin-bottom: 14px;
+                        color: #6b7078;
+                    }
+
+                    .cronos-ps-coupled-heading {
+                        margin: 0 0 14px 0;
+                        font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+                        font-weight: 600;
+                        line-height: 1.15;
+                        letter-spacing: -0.022em;
+                        color: #16171a;
+                    }
+
+                    .cronos-ps-coupled-stats {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 28px;
+                        padding-top: 8px;
+                    }
+
+                    /* Interactive Compare With Card */
+                    .cronos-ps-compare-card {
+                        background-color: #f2f2f3;
+                        border-radius: 26px;
+                        padding: clamp(36px, 5vw, 56px) clamp(24px, 5vw, 64px);
+                        text-align: center;
+                    }
+
+                    .cronos-ps-compare-label {
+                        margin: 0 0 14px 0;
+                        font-size: 0.96rem;
+                        font-weight: 600;
+                        letter-spacing: -0.01em;
+                        color: #16171a;
+                    }
+
+                    /* Custom Dropdown (Deep Navy & Electric Blue SaaS Style) */
+                    .cronos-ps-dd-wrap {
+                        position: relative;
+                        display: inline-block;
+                        margin-bottom: 42px;
+                        text-align: left;
+                    }
+
+                    .cronos-ps-dd-btn {
+                        appearance: none;
+                        -webkit-appearance: none;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 14px;
+                        min-width: 230px;
+                        background-color: #080d1b;
+                        color: #ffffff;
+                        border: 1.5px solid rgba(0, 145, 255, 0.35);
+                        border-radius: 999px;
+                        padding: 11px 18px 11px 22px;
+                        font-family: inherit;
+                        font-size: 0.94rem;
+                        font-weight: 500;
+                        line-height: 1.2;
+                        cursor: pointer;
+                        outline: none;
+                        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+                    }
+
+                    .cronos-ps-dd-btn:hover,
+                    .cronos-ps-dd-btn:focus-visible,
+                    .cronos-ps-dd-btn.is-open {
+                        background-color: #0d1527;
+                        border-color: #0091ff;
+                        box-shadow: 0 0 0 3px rgba(0, 145, 255, 0.18);
+                    }
+
+                    .cronos-ps-dd-chevron {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #68beff;
+                        transition: transform 0.2s ease;
+                        flex-shrink: 0;
+                    }
+
+                    .cronos-ps-dd-btn.is-open .cronos-ps-dd-chevron {
+                        transform: rotate(180deg);
+                    }
+
+                    .cronos-ps-dd-menu {
+                        position: absolute;
+                        top: calc(100% + 8px);
+                        left: 50%;
+                        transform: translateX(-50%) translateY(-6px);
+                        min-width: 256px;
+                        background-color: #0d1527;
+                        border: 1px solid rgba(0, 145, 255, 0.28);
+                        border-radius: 16px;
+                        padding: 6px;
+                        box-shadow: 0 18px 40px rgba(8, 13, 27, 0.28);
+                        opacity: 0;
+                        visibility: hidden;
+                        pointer-events: none;
+                        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+                        z-index: 40;
+                    }
+
+                    .cronos-ps-dd-menu.is-open {
+                        opacity: 1;
+                        visibility: visible;
+                        pointer-events: auto;
+                        transform: translateX(-50%) translateY(0);
+                    }
+
+                    .cronos-ps-dd-option {
+                        appearance: none;
+                        -webkit-appearance: none;
+                        width: 100%;
+                        border: none;
+                        background: transparent;
+                        color: #e2e8f0;
+                        font-family: inherit;
+                        font-size: 0.9rem;
+                        font-weight: 400;
+                        padding: 10px 14px;
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 10px;
+                        cursor: pointer;
+                        text-align: left;
+                        transition: background-color 0.15s ease, color 0.15s ease;
+                    }
+
+                    .cronos-ps-dd-option:hover,
+                    .cronos-ps-dd-option:focus-visible {
+                        background-color: rgba(0, 145, 255, 0.14);
+                        color: #ffffff;
+                        outline: none;
+                    }
+
+                    .cronos-ps-dd-option.is-selected {
+                        background-color: rgba(0, 145, 255, 0.2);
+                        color: #68beff;
+                        font-weight: 500;
+                    }
+
+                    .cronos-ps-dd-check {
+                        opacity: 0;
+                        color: #68beff;
+                        flex-shrink: 0;
+                    }
+
+                    .cronos-ps-dd-option.is-selected .cronos-ps-dd-check {
+                        opacity: 1;
+                    }
+
+                    .cronos-ps-compare-grid {
+                        max-width: 680px;
+                        margin: 0 auto;
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 36px 48px;
+                    }
+
+                    .cronos-ps-cmp-cell {
+                        text-align: center;
+                    }
+
+                    .cronos-ps-cmp-stat {
+                        margin: 2px 0 3px 0;
+                        font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+                        font-weight: 600;
+                        line-height: 1.12;
+                        letter-spacing: -0.025em;
+                        color: #16171a;
+                    }
+
+                    @media (max-width: 768px) {
+                        .cronos-ps-root {
+                            padding-top: 52px;
+                            padding-bottom: 68px;
+                        }
+
+                        .cronos-ps-top-stats {
+                            gap: 24px 36px;
+                            margin-top: 32px;
+                            margin-bottom: 36px;
+                        }
+
+                        .cronos-ps-device-frame {
+                            height: 250px;
+                            margin-bottom: 48px;
+                        }
+
+                        .cronos-ps-coupled {
+                            grid-template-columns: 1fr;
+                            gap: 28px;
+                        }
+
+                        .cronos-ps-compare-card {
+                            border-radius: 20px;
+                            padding: 32px 20px;
+                        }
+
+                        .cronos-ps-compare-grid {
+                            grid-template-columns: 1fr;
+                            gap: 24px;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-ps-root" aria-label="Performance and uptime metrics">
+                    <div class="cronos-ps-inner">
+                        <div class="cronos-ps-intro">
+                            <p class="cronos-ps-eyebrow">${eyebrow}</p>
+                            <h2 class="cronos-ps-heading">${heading}</h2>
+                            <p class="cronos-ps-copy">${introCopy}</p>
+                        </div>
+
+                        <div class="cronos-ps-top-stats">
+                            ${topMetricsHtml}
+                        </div>
+                    </div>
+
+                    <div class="cronos-ps-device-frame">
+                        ${deviceFrameHtml}
+                    </div>
+
+                    <div class="cronos-ps-inner">
+                        <div class="cronos-ps-coupled">
+                            <div>
+                                <span class="cronos-ps-battery-icon" aria-hidden="true">
+                                    <svg width="36" height="20" viewBox="0 0 36 20" fill="none">
+                                        <rect x="1" y="2" width="30" height="16" rx="3.5" stroke="currentColor" stroke-width="1.6" fill="#d8dce2" fill-opacity="0.45"/>
+                                        <path d="M33 7.5v5a2 2 0 0 0 0-5z" fill="currentColor"/>
+                                    </svg>
+                                </span>
+                                <h3 class="cronos-ps-coupled-heading">${coupledHeading}</h3>
+                                <p class="cronos-ps-copy">${coupledCopy}</p>
+                            </div>
+
+                            <div class="cronos-ps-coupled-stats">
+                                ${coupledMetricsHtml}
+                            </div>
+                        </div>
+
+                        <div class="cronos-ps-compare-card">
+                            <p class="cronos-ps-compare-label">${compareLabel}</p>
+
+                            <div class="cronos-ps-dd-wrap">
+                                <button
+                                    type="button"
+                                    id="cronos-psDropdownBtn"
+                                    class="cronos-ps-dd-btn"
+                                    aria-haspopup="listbox"
+                                    aria-expanded="false"
+                                    aria-controls="cronos-psDropdownMenu"
+                                >
+                                    <span id="cronos-psDropdownValue">${activeCmp.label}</span>
+                                    <span class="cronos-ps-dd-chevron" aria-hidden="true">
+                                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="4 6 8 10 12 6"/>
+                                        </svg>
+                                    </span>
+                                </button>
+
+                                <div
+                                    id="cronos-psDropdownMenu"
+                                    class="cronos-ps-dd-menu"
+                                    role="listbox"
+                                    aria-label="Select baseline to compare against"
+                                >
+                                    ${dropdownOptionsHtml}
+                                </div>
+                            </div>
+
+                            <div id="cronos-psCompareGrid" class="cronos-ps-compare-grid">
+                                ${cmpCellsHtml}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-performance-showcase')) {
+            customElements.define('cronos-performance-showcase', CronosPerformanceShowcase);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

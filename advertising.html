@@ -52,6 +52,1583 @@
 
 
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Telemetry & Cloud Observability Scroll Stage</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-telemetry-scroll-stage></cronos-telemetry-scroll-stage>
+
+    <script>
+        class CronosTelemetryScrollStage extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._activeTabIndex = 0;
+                this._rafId = null;
+            }
+
+            get CONTENT() {
+                return {
+                    videoSrc: 'https://assets.mixkit.co/videos/41513/41513-720.mp4',
+                    videoPoster: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85',
+                    heading: 'Witness your systems\nlike never before.',
+                    leadCopy: 'Tap into real-time observability across your cloud nodes and AI chatbots. Track live latency, token throughput, and page-view spikes with instant anomaly alerts and automated trace insights. With Cronos Telemetry at your fingertips, your engineering team gets a more <strong>capable observability engine</strong>. Time to ship.',
+                    cardImage: 'thumbnails/pexels-theo-decker-5447398.jpg',
+                    cardImageAlt: 'High-speed hardware and systems telemetry visual',
+                    cardTitle: 'P99 response stayed under 42ms during peak traffic bursts.',
+                    cardDescription: 'Automated trace routing and dedicated node isolation keep critical endpoints and AI inference pipelines fast even when concurrent requests surge.',
+                    tabs: [
+                        {
+                            id: 'page-views',
+                            label: 'Page views',
+                            captionText: 'Monitor real-time session flow, referrer paths, and regional spikes across static and full-stack deployments without heavy client scripts. Track conversion funnels and route latency in one clean view.'
+                        },
+                        {
+                            id: 'ai-usage',
+                            label: 'AI usage',
+                            captionText: 'Measure every Gemini API prompt and response across your chatbots and workflows. Inspect token consumption, model response times, and conversation volume per endpoint to optimize prompts and control inference spend.'
+                        },
+                        {
+                            id: 'live-alerts',
+                            label: 'Live alerts in apps',
+                            captionText: 'Surface real-time anomaly signals directly inside your admin dashboards and ops workflows. Catch elevated error rates, traffic surges, and token spikes right when they happen—so your team can respond before users feel the slowdown.'
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._updateScrollFade();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                }
+            }
+
+            _bindEvents() {
+                const toggleBtn = this.shadowRoot.getElementById('cronos-tsToggleBtn');
+                const videoEl = this.shadowRoot.getElementById('cronos-tsVideo');
+                const tabButtons = Array.from(this.shadowRoot.querySelectorAll('.cronos-ts-tab'));
+
+                const syncPlayIcon = () => {
+                    if (!toggleBtn || !videoEl) return;
+                    const paused = videoEl.paused;
+                    toggleBtn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+                    toggleBtn.innerHTML = paused
+                        ? `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2v9.6l8.2-4.8-8.2-4.8z"/></svg>`
+                        : `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="0.8"/><rect x="9.5" y="3" width="3" height="10" rx="0.8"/></svg>`;
+                };
+
+                const onToggleClick = () => {
+                    if (!videoEl) return;
+                    if (videoEl.paused) {
+                        videoEl.play().catch(() => {});
+                    } else {
+                        videoEl.pause();
+                    }
+                    syncPlayIcon();
+                };
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', onToggleClick);
+                }
+                if (videoEl) {
+                    videoEl.addEventListener('play', syncPlayIcon);
+                    videoEl.addEventListener('pause', syncPlayIcon);
+                    syncPlayIcon();
+                }
+
+                const tabListeners = tabButtons.map((btn, idx) => {
+                    const handler = () => this._selectTab(idx);
+                    btn.addEventListener('click', handler);
+                    return { btn, handler };
+                });
+
+                const onScrollOrResize = () => {
+                    if (this._rafId) return;
+                    this._rafId = window.requestAnimationFrame(() => {
+                        this._rafId = null;
+                        this._updateScrollFade();
+                    });
+                };
+
+                window.addEventListener('scroll', onScrollOrResize, { passive: true });
+                window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+                this._unbindEvents = () => {
+                    if (toggleBtn) toggleBtn.removeEventListener('click', onToggleClick);
+                    if (videoEl) {
+                        videoEl.removeEventListener('play', syncPlayIcon);
+                        videoEl.removeEventListener('pause', syncPlayIcon);
+                    }
+                    tabListeners.forEach(({ btn, handler }) => btn.removeEventListener('click', handler));
+                    window.removeEventListener('scroll', onScrollOrResize);
+                    window.removeEventListener('resize', onScrollOrResize);
+                };
+            }
+
+            _updateScrollFade() {
+                const scrollTrack = this.shadowRoot.getElementById('cronos-tsScrollTrack');
+                const darkFade = this.shadowRoot.getElementById('cronos-tsDarkFade');
+                const videoEl = this.shadowRoot.getElementById('cronos-tsVideo');
+                if (!scrollTrack || !darkFade) return;
+
+                const rect = scrollTrack.getBoundingClientRect();
+                const vh = window.innerHeight || 1;
+                const travel = Math.max(1, scrollTrack.offsetHeight - vh);
+                const scrolledPastHero = Math.max(0, -rect.top - vh * 0.25);
+                const progress = Math.max(0, Math.min(1, scrolledPastHero / (travel * 0.75)));
+
+                darkFade.style.opacity = String(progress);
+
+                if (videoEl) {
+                    videoEl.style.opacity = String(Math.max(0.08, 1 - progress * 0.92));
+                }
+            }
+
+            _selectTab(index) {
+                const { tabs } = this.CONTENT;
+                if (index < 0 || index >= tabs.length) return;
+                this._activeTabIndex = index;
+
+                const tabButtons = this.shadowRoot.querySelectorAll('.cronos-ts-tab');
+                tabButtons.forEach((btn, i) => {
+                    const active = i === index;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                });
+
+                const captionEl = this.shadowRoot.getElementById('cronos-tsTabCaption');
+                if (captionEl) {
+                    captionEl.textContent = tabs[index].captionText;
+                }
+            }
+
+            render() {
+                const {
+                    videoSrc,
+                    videoPoster,
+                    heading,
+                    leadCopy,
+                    cardImage,
+                    cardImageAlt,
+                    cardTitle,
+                    cardDescription,
+                    tabs
+                } = this.CONTENT;
+
+                const formattedHeading = heading.replace(/\n/g, '<br>');
+                const initialTab = tabs[this._activeTabIndex] || tabs[0];
+
+                const tabsHtml = tabs.map((tab, idx) => {
+                    const active = idx === this._activeTabIndex;
+                    return `
+                        <button
+                            type="button"
+                            role="tab"
+                            class="cronos-ts-tab ${active ? 'is-active' : ''}"
+                            aria-selected="${active}"
+                            data-tab-index="${idx}"
+                        >
+                            ${tab.label}
+                        </button>
+                    `;
+                }).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #000000;
+                        color: #ffffff;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-ts-root,
+                    .cronos-ts-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-ts-root {
+                        position: relative;
+                        width: 100%;
+                        background-color: #000000;
+                        color: #ffffff;
+                    }
+
+                    /* Play/Pause Button in Top-Right Corner */
+                    .cronos-ts-playback-btn {
+                        position: fixed;
+                        top: 22px;
+                        right: 24px;
+                        z-index: 60;
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 50%;
+                        border: 1px solid rgba(255, 255, 255, 0.22);
+                        background-color: rgba(34, 34, 38, 0.78);
+                        backdrop-filter: blur(8px);
+                        color: #ffffff;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        padding: 0;
+                        transition: background-color 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
+                    }
+
+                    .cronos-ts-playback-btn:hover,
+                    .cronos-ts-playback-btn:focus-visible {
+                        background-color: rgba(58, 58, 66, 0.92);
+                        border-color: rgba(255, 255, 255, 0.45);
+                        transform: scale(1.06);
+                    }
+
+                    /* Scroll Track holds the sticky video stage in place while the next section slides over */
+                    .cronos-ts-scroll-track {
+                        position: relative;
+                        width: 100%;
+                        height: 155vh;
+                        background-color: #000000;
+                    }
+
+                    .cronos-ts-video-stage {
+                        position: sticky;
+                        top: 0;
+                        width: 100%;
+                        height: 100vh;
+                        overflow: hidden;
+                        background-color: #000000;
+                        z-index: 1;
+                    }
+
+                    .cronos-ts-video {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                        filter: saturate(1.25) contrast(1.05);
+                        transition: opacity 0.08s linear;
+                    }
+
+                    .cronos-ts-video-tint {
+                        position: absolute;
+                        inset: 0;
+                        background:
+                            radial-gradient(circle at 24% 48%, rgba(255, 58, 47, 0.28) 0%, rgba(128, 24, 96, 0.18) 38%, rgba(0, 0, 0, 0.35) 100%),
+                            linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.65) 100%);
+                        pointer-events: none;
+                        z-index: 2;
+                    }
+
+                    /* Fades sticky video into pure black as user scrolls down */
+                    .cronos-ts-dark-fade {
+                        position: absolute;
+                        inset: 0;
+                        background-color: #000000;
+                        opacity: 0;
+                        pointer-events: none;
+                        z-index: 3;
+                    }
+
+                    /* Second Section: Overlays on top of the stuck/darkening video */
+                    .cronos-ts-overlay-section {
+                        position: relative;
+                        z-index: 10;
+                        margin-top: -62vh;
+                        padding: 40px 0 96px 0;
+                        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%);
+                    }
+
+                    .cronos-ts-intro {
+                        max-width: 720px;
+                        margin: 0 auto 56px auto;
+                        text-align: center;
+                        padding: 24px 24px 0 24px;
+                    }
+
+                    .cronos-ts-heading {
+                        margin: 0 0 22px 0;
+                        font-size: clamp(2.15rem, 3.9vw, 3.1rem);
+                        font-weight: 600;
+                        line-height: 1.09;
+                        letter-spacing: -0.028em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-ts-lead {
+                        margin: 0 auto;
+                        max-width: 810px;
+                        font-size: 1.1rem;
+                        font-weight: 400;
+                        line-height: 1.54;
+                        color: #8e929b;
+                    }
+
+                    .cronos-ts-lead strong {
+                        color: #ffffff;
+                        font-weight: 500;
+                    }
+
+                    /* Full-Bleed Card Block: Split Header + 100% Edge-to-Edge Image */
+                    .cronos-ts-card-wrap {
+                        width: 100%;
+                        margin: 0 0 48px 0;
+                    }
+
+                    .cronos-ts-card-header {
+                        max-width: 1200px;
+                        margin: 0 auto 24px auto;
+                        padding: 0 24px;
+                        display: flex;
+                        align-items: flex-end;
+                        justify-content: space-between;
+                        gap: 24px 48px;
+                    }
+
+                    .cronos-ts-card-title {
+                        margin: 0;
+                        max-width: 540px;
+                        font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+                        font-weight: 600;
+                        line-height: 1.18;
+                        letter-spacing: -0.022em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-ts-card-desc {
+                        margin: 0;
+                        max-width: 440px;
+                        font-size: 0.96rem;
+                        font-weight: 400;
+                        line-height: 1.52;
+                        color: #8e929b;
+                    }
+
+                    .cronos-ts-card {
+                        width: 100%;
+                        height: clamp(320px, 46vw, 670px);
+                        border-radius: 0;
+                        overflow: hidden;
+                        background-color: #121316;
+                    }
+
+                    .cronos-ts-card-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    /* Reference-Style Underline Tab Switcher */
+                    .cronos-ts-tabs-block {
+                        max-width: 820px;
+                        margin: 0 auto;
+                        padding: 0 24px;
+                    }
+
+                    .cronos-ts-tablist {
+                        display: flex;
+                        align-items: flex-end;
+                        justify-content: center;
+                        flex-wrap: wrap;
+                        gap: clamp(24px, 5vw, 56px);
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+                    }
+
+                    .cronos-ts-tab {
+                        position: relative;
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #7c818a;
+                        font-family: inherit;
+                        font-size: clamp(1.05rem, 1.75vw, 1.38rem);
+                        font-weight: 600;
+                        line-height: 1.25;
+                        letter-spacing: -0.02em;
+                        padding: 8px 2px 14px 2px;
+                        cursor: pointer;
+                        transition: color 0.2s ease;
+                        white-space: nowrap;
+                    }
+
+                    .cronos-ts-tab::after {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        bottom: -1px;
+                        height: 2px;
+                        background-color: #ffffff;
+                        transform: scaleX(0);
+                        transform-origin: center;
+                        transition: transform 0.22s ease;
+                    }
+
+                    .cronos-ts-tab:hover {
+                        color: #c7ccd4;
+                    }
+
+                    .cronos-ts-tab.is-active {
+                        color: #ffffff;
+                    }
+
+                    .cronos-ts-tab.is-active::after {
+                        transform: scaleX(1);
+                    }
+
+                    .cronos-ts-active-caption {
+                        max-width: 680px;
+                        margin: 24px auto 0 auto;
+                        text-align: center;
+                        font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+                        font-weight: 500;
+                        line-height: 1.52;
+                        color: #8e929b;
+                    }
+
+                    @media (max-width: 768px) {
+                        .cronos-ts-scroll-track {
+                            height: 145vh;
+                        }
+
+                        .cronos-ts-overlay-section {
+                            margin-top: -55vh;
+                            padding: 28px 0 76px 0;
+                        }
+
+                        .cronos-ts-card-header {
+                            flex-direction: column;
+                            align-items: flex-start;
+                            gap: 10px;
+                            padding: 0 18px;
+                        }
+
+                        .cronos-ts-card {
+                            height: 280px;
+                        }
+
+                        .cronos-ts-tablist {
+                            gap: 16px 24px;
+                        }
+
+                        .cronos-ts-tab {
+                            padding: 6px 2px 12px 2px;
+                            font-size: 1rem;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-ts-root" aria-label="Telemetry and observability showcase">
+                    <button
+                        type="button"
+                        class="cronos-ts-playback-btn"
+                        id="cronos-tsToggleBtn"
+                        aria-label="Pause background video"
+                    >
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <rect x="3.5" y="3" width="3" height="10" rx="0.8"/>
+                            <rect x="9.5" y="3" width="3" height="10" rx="0.8"/>
+                        </svg>
+                    </button>
+
+                    <div class="cronos-ts-scroll-track" id="cronos-tsScrollTrack">
+                        <div class="cronos-ts-video-stage" id="cronos-tsVideoStage">
+                            <video
+                                class="cronos-ts-video"
+                                id="cronos-tsVideo"
+                                src="${videoSrc}"
+                                poster="${videoPoster}"
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                            ></video>
+                            <div class="cronos-ts-video-tint" aria-hidden="true"></div>
+                            <div class="cronos-ts-dark-fade" id="cronos-tsDarkFade" aria-hidden="true"></div>
+                        </div>
+                    </div>
+
+                    <div class="cronos-ts-overlay-section">
+                        <div class="cronos-ts-intro">
+                            <h2 class="cronos-ts-heading">${formattedHeading}</h2>
+                            <p class="cronos-ts-lead">${leadCopy}</p>
+                        </div>
+
+                        <div class="cronos-ts-card-wrap">
+                            <div class="cronos-ts-card-header">
+                                <h3 class="cronos-ts-card-title">${cardTitle}</h3>
+                                <p class="cronos-ts-card-desc">${cardDescription}</p>
+                            </div>
+                            <div class="cronos-ts-card">
+                                <img
+                                    class="cronos-ts-card-img"
+                                    src="${cardImage}"
+                                    alt="${cardImageAlt}"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="cronos-ts-tabs-block">
+                            <div class="cronos-ts-tablist" role="tablist" aria-label="Telemetry features">
+                                ${tabsHtml}
+                            </div>
+
+                            <p class="cronos-ts-active-caption" id="cronos-tsTabCaption" role="tabpanel">
+                                ${initialTab.captionText}
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-telemetry-scroll-stage')) {
+            customElements.define('cronos-telemetry-scroll-stage', CronosTelemetryScrollStage);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Vision Showcase</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3f5f8;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-vision-showcase></cronos-vision-showcase>
+
+    <script>
+        class CronosVisionShowcase extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._currentIndex = 0;
+                this._intervalId = null;
+                this._isTransitioning = false;
+            }
+
+            get SLIDES() {
+                return [
+                    {
+                        title: 'Solar Portrait',
+                        src: 'https://images.unsplash.com/photo-1497366412874-3415097a27e7?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                        alt: 'Warm editorial portrait in dramatic amber and orange light'
+                    },
+                    {
+                        title: 'Dune Drift',
+                        src: 'https://plus.unsplash.com/premium_photo-1681400745727-c69f8e47f524?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                        alt: 'Sweeping desert ridges with soft coastal light and shadow'
+                    },
+                    {
+                        title: 'Cobalt Horizon',
+                        src: 'https://images.unsplash.com/photo-1662633271540-b7e2f4df2bcb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                        alt: 'Ocean waves meeting a bright sky at golden hour'
+                    },
+                    {
+                        title: 'Monolith Glass',
+                        src: 'https://images.unsplash.com/photo-1656066834927-5c1e3f5d6fe9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                        alt: 'Architectural glass facade reflecting sky and city lines'
+                    },
+                    {
+                        title: 'Midnight Studio',
+                        src: 'https://images.unsplash.com/photo-1617791160505-6f00504e3519?q=80&w=1228&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                        alt: 'Precision hardware and dark studio lighting detail'
+                    }
+                ];
+            }
+
+            connectedCallback() {
+                this.render();
+                this._preloadSlides();
+                this._startAutoCycle();
+            }
+
+            disconnectedCallback() {
+                this._stopAutoCycle();
+            }
+
+            _preloadSlides() {
+                this.SLIDES.forEach((slide) => {
+                    const img = new Image();
+                    img.src = slide.src;
+                });
+            }
+
+            _startAutoCycle() {
+                this._stopAutoCycle();
+                this._intervalId = window.setInterval(() => {
+                    this.nextSlide();
+                }, 6000);
+            }
+
+            _stopAutoCycle() {
+                if (this._intervalId !== null) {
+                    window.clearInterval(this._intervalId);
+                    this._intervalId = null;
+                }
+            }
+
+            nextSlide() {
+                if (this._isTransitioning || this.SLIDES.length < 2) return;
+                this._isTransitioning = true;
+
+                const stage = this.shadowRoot.querySelector('.cronos-vs-stage');
+                const mainCard = this.shadowRoot.querySelector('.cronos-vs-main-card');
+                const rightCard = this.shadowRoot.querySelector('.cronos-vs-right-card');
+                const mainCurrentImg = this.shadowRoot.querySelector('.cronos-vs-main-current');
+                const mainIncomingImg = this.shadowRoot.querySelector('.cronos-vs-main-incoming');
+                const rightCurrentImg = this.shadowRoot.querySelector('.cronos-vs-right-current');
+                const rightIncomingImg = this.shadowRoot.querySelector('.cronos-vs-right-incoming');
+
+                if (
+                    !stage ||
+                    !mainCard ||
+                    !rightCard ||
+                    !mainCurrentImg ||
+                    !mainIncomingImg ||
+                    !rightCurrentImg ||
+                    !rightIncomingImg
+                ) {
+                    this._isTransitioning = false;
+                    return;
+                }
+
+                const nextIndex = (this._currentIndex + 1) % this.SLIDES.length;
+                const afterNextIndex = (nextIndex + 1) % this.SLIDES.length;
+
+                const incomingMainSlide = this.SLIDES[nextIndex];
+                const incomingRightSlide = this.SLIDES[afterNextIndex];
+
+                const stageRect = stage.getBoundingClientRect();
+                const startRect = rightCard.getBoundingClientRect();
+                const endRect = mainCard.getBoundingClientRect();
+
+                // Prepare incoming images underneath so the hand-off at the end is seamless
+                mainIncomingImg.src = incomingMainSlide.src;
+                mainIncomingImg.alt = incomingMainSlide.alt;
+                mainIncomingImg.style.opacity = '1';
+
+                rightIncomingImg.src = incomingRightSlide.src;
+                rightIncomingImg.alt = incomingRightSlide.alt;
+
+                // Create a whole card clone that physically glides over and overlays onto the main card
+                const mover = document.createElement('div');
+                mover.className = 'cronos-vs-mover';
+
+                const startX = startRect.left - stageRect.left;
+                const startY = startRect.top - stageRect.top;
+                const endX = endRect.left - stageRect.left;
+                const endY = endRect.top - stageRect.top;
+
+                mover.style.width = `${startRect.width}px`;
+                mover.style.height = `${startRect.height}px`;
+                mover.style.transform = `translate3d(${startX}px, ${startY}px, 0)`;
+
+                const moverImg = document.createElement('img');
+                moverImg.className = 'cronos-vs-mover-img';
+                moverImg.src = incomingMainSlide.src;
+                moverImg.alt = incomingMainSlide.alt;
+
+                mover.appendChild(moverImg);
+                stage.appendChild(mover);
+
+                // Force initial paint before animating
+                mover.getBoundingClientRect();
+
+                let finished = false;
+                const finalizeTransition = () => {
+                    if (finished) return;
+                    finished = true;
+
+                    mainCurrentImg.style.transition = 'none';
+                    rightCurrentImg.style.transition = 'none';
+                    mover.style.transition = 'none';
+
+                    mainCurrentImg.src = incomingMainSlide.src;
+                    mainCurrentImg.alt = incomingMainSlide.alt;
+                    mainCurrentImg.classList.remove('is-underlaid');
+
+                    rightCurrentImg.src = incomingRightSlide.src;
+                    rightCurrentImg.alt = incomingRightSlide.alt;
+                    rightCurrentImg.classList.remove('is-sliding-away');
+
+                    mover.style.opacity = '0';
+
+                    mainCurrentImg.getBoundingClientRect();
+                    rightCurrentImg.getBoundingClientRect();
+
+                    mainCurrentImg.style.transition = '';
+                    rightCurrentImg.style.transition = '';
+
+                    mover.remove();
+                    this._currentIndex = nextIndex;
+                    this._isTransitioning = false;
+                };
+
+                mover.addEventListener(
+                    'transitionend',
+                    (e) => {
+                        if (e.target === mover && (e.propertyName === 'transform' || e.propertyName === 'width')) {
+                            finalizeTransition();
+                        }
+                    },
+                    { once: true }
+                );
+
+                window.setTimeout(finalizeTransition, 950);
+
+                requestAnimationFrame(() => {
+                    mainCurrentImg.classList.add('is-underlaid');
+                    rightCurrentImg.classList.add('is-sliding-away');
+
+                    // Glide as a whole unit into the exact bounds of the big left card
+                    mover.style.width = `${endRect.width}px`;
+                    mover.style.height = `${endRect.height}px`;
+                    mover.style.transform = `translate3d(${endX}px, ${endY}px, 0)`;
+                });
+            }
+
+            render() {
+                const first = this.SLIDES[0];
+                const second = this.SLIDES[1 % this.SLIDES.length];
+                const third = this.SLIDES[2 % this.SLIDES.length];
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #f3f5f8;
+                        color: #0b0d12;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-vs-root,
+                    .cronos-vs-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-vs-root {
+                        width: 100%;
+                        padding: 150px 28px 150px 28px;
+                    }
+
+                    .cronos-vs-container {
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                    }
+
+                    .cronos-vs-subrow {
+                        display: flex;
+                        align-items: flex-start;
+                        justify-content: space-between;
+                        gap: 24px;
+                        margin-bottom: 26px;
+                    }
+
+                    .cronos-vs-meta-strip {
+                        margin: 0;
+                        font-size: 3.5rem;
+                        font-weight: 500;
+                        letter-spacing: -0.02em;
+                        line-height: 1; 
+                        color: #000;
+                        white-space: nowrap;
+                    }
+
+                    .cronos-vs-statement {
+                        margin: 0;
+                        max-width: 390px;
+                        font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+                        font-weight: 400;
+                        line-height: 1.28;
+                        letter-spacing: -0.02em;
+                        color: #111827;
+                    }
+
+                    .cronos-vs-stage {
+                        position: relative;
+                        display: grid;
+                        grid-template-columns: minmax(0, 1.88fr) minmax(240px, 1fr);
+                        gap: 14px;
+                        align-items: stretch;
+                    }
+
+                    .cronos-vs-main-card,
+                    .cronos-vs-right-card {
+                        position: relative;
+                        z-index: 2;
+                        width: 100%;
+                        height: clamp(310px, 44vw, 520px);
+                        border-radius: 16px;
+                        overflow: hidden;
+                        background-color: #111827;
+                    }
+
+                    .cronos-vs-right-card {
+                        background-color: #e5e7eb;
+                    }
+
+                    .cronos-vs-img {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                        will-change: transform, opacity;
+                    }
+
+                    .cronos-vs-main-incoming,
+                    .cronos-vs-right-incoming {
+                        z-index: 1;
+                        opacity: 1;
+                    }
+
+                    .cronos-vs-main-current,
+                    .cronos-vs-right-current {
+                        z-index: 2;
+                        opacity: 1;
+                        transform: translate3d(0, 0, 0) scale(1);
+                        transition:
+                            transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-vs-main-current.is-underlaid {
+                        opacity: 0.25;
+                        transform: translate3d(-18px, 0, 0) scale(0.97);
+                    }
+
+                    .cronos-vs-right-current.is-sliding-away {
+                        opacity: 0;
+                        transform: translate3d(-28px, 0, 0) scale(0.96);
+                    }
+
+                    /* Whole card moving cleanly over and overlaying into the main card */
+                    .cronos-vs-mover {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        z-index: 6;
+                        border-radius: 16px;
+                        overflow: hidden;
+                        pointer-events: none;
+                        box-shadow: 0 24px 54px rgba(7, 9, 14, 0.22);
+                        transition:
+                            transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                            width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                            height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.2s ease;
+                        will-change: transform, width, height;
+                    }
+
+                    .cronos-vs-mover-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    @media (max-width: 900px) {
+                        .cronos-vs-root {
+                            padding: 130px 18px 130px 18px;
+                        }
+
+                        .cronos-vs-subrow {
+                            flex-direction: column;
+                            gap: 14px;
+                            margin-bottom: 20px;
+                        }
+
+                        .cronos-vs-statement {
+                            max-width: 100%;
+                        }
+
+                        .cronos-vs-stage {
+                            grid-template-columns: 1fr;
+                            gap: 12px;
+                        }
+
+                        .cronos-vs-main-card {
+                            height: clamp(240px, 56vw, 380px);
+                        }
+
+                        .cronos-vs-right-card {
+                            height: clamp(190px, 44vw, 280px);
+                        }
+                    }
+
+                    @media (max-width: 540px) {
+                        .cronos-vs-meta-strip {
+                            font-size: 3rem;
+                            white-space: normal;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-vs-root" aria-label="Vision showcase">
+                    <div class="cronos-vs-container">
+
+                        <div class="cronos-vs-subrow">
+                            <p class="cronos-vs-meta-strip">
+                              <span>Vision</span>
+                            </p>
+                            <p class="cronos-vs-statement">
+                                We craft strategic brand identities that empower businesses to engage.
+                            </p>
+                        </div>
+
+                        <div class="cronos-vs-stage">
+                            <div class="cronos-vs-main-card">
+                                <img
+                                    class="cronos-vs-img cronos-vs-main-incoming"
+                                    src="${second.src}"
+                                    alt="${second.alt}"
+                                >
+                                <img
+                                    class="cronos-vs-img cronos-vs-main-current"
+                                    src="${first.src}"
+                                    alt="${first.alt}"
+                                >
+                            </div>
+
+                            <div class="cronos-vs-right-card">
+                                <img
+                                    class="cronos-vs-img cronos-vs-right-incoming"
+                                    src="${third.src}"
+                                    alt="${third.alt}"
+                                >
+                                <img
+                                    class="cronos-vs-img cronos-vs-right-current"
+                                    src="${second.src}"
+                                    alt="${second.alt}"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-vision-showcase')) {
+            customElements.define('cronos-vision-showcase', CronosVisionShowcase);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surface Features Accordion Showcase</title>
+  <style>
+    /* ==========================================================================
+       SCOPED ACCORDION HERO CSS (Namespace: ms-ac-)
+       ========================================================================== */
+    .ms-ac-hero-wrapper {
+      --ms-ac-font: "Circular Std", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --ms-ac-white: #ffffff;
+      --ms-ac-panel-bg: rgb(27, 27, 27);
+      --ms-ac-panel-border: rgba(255, 255, 255, 0.1);
+      
+      font-family: var(--ms-ac-font);
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 650px;
+      background-color: #000;
+      overflow: hidden;
+      color: var(--ms-ac-white);
+      box-sizing: border-box;
+    }
+
+    .ms-ac-hero-wrapper *,
+    .ms-ac-hero-wrapper *::before,
+    .ms-ac-hero-wrapper *::after {
+      box-sizing: border-box;
+    }
+
+    /* Continuous Background Video Layer */
+    .ms-ac-video-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .ms-ac-bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Top-Left Global Pause Button Position */
+    .ms-ac-top-controls {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      z-index: 4;
+    }
+
+    .ms-ac-global-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ms-ac-global-toggle:hover {
+      background: rgba(0, 0, 0, 0.7);
+      transform: scale(1.05);
+    }
+
+    .ms-ac-global-toggle svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--ms-ac-white);
+    }
+
+    /* Core Layout Interface Grid */
+    .ms-ac-interface-container {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center; /* Vertically centers the accordion card pile */
+    }
+
+    /* Accordion Stack Box Wrapper */
+    .ms-ac-menu-holder {
+      width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Single Accordion Card Cardboard Component */
+    .ms-ac-card {
+      background: var(--ms-ac-panel-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Clickable Header Area */
+    .ms-ac-card-header {
+      width: 100%;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      color: var(--ms-ac-white);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .ms-ac-card-title {
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+      font-family: 'Circular Std', sans-serif;
+    }
+
+    .ms-ac-card-icon {
+      font-size: 1.5rem;
+      font-weight: 300;
+      line-height: 1;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: transform 0.3s ease;
+    }
+
+    /* Hidden Content Body Panel Container */
+    .ms-ac-card-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 0 24px;
+    }
+
+    .ms-ac-card-desc {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin: 0;
+      padding-bottom: 24px;
+      font-weight: 400;
+      color: #aaa;
+    }
+
+    /* Progress Timeline Track Bar Container */
+    .ms-ac-progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      display: none;
+    }
+
+    .ms-ac-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0078d4, #00c2ff);
+    }
+
+    /* Active Component States configuration overrides */
+    .ms-ac-card.ms-ac-open {
+      background-color: rgb(20, 20, 20);
+    }
+
+    .ms-ac-card.ms-ac-open .ms-ac-card-body {
+      max-height: 200px; /* Provides sufficient expand clearance safely */
+    }
+
+    .ms-ac-card.ms-ac-open .ms-ac-card-icon {
+      display: none;
+    }
+
+    .ms-ac-card.ms-ac-open .ms-ac-progress-track {
+      display: block;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS MOBILE SCALING OVERRIDES
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .ms-ac-hero-wrapper {
+        height: auto;
+        min-height: 100vh;
+      }
+      .ms-ac-top-controls {
+        top: 24px;
+        left: 24px;
+      }
+      .ms-ac-interface-container {
+        padding: 100px 20px 48px 20px;
+        align-items: flex-end;
+      }
+      .ms-ac-menu-holder {
+        width: 100%;
+      }
+      .ms-ac-card-header {
+        padding: 20px;
+      }
+      .ms-ac-card-body {
+        padding: 0 20px;
+      }
+      .ms-ac-card-desc {
+        padding-bottom: 20px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ms-ac-hero-wrapper">
+  
+  <div class="ms-ac-video-container">
+    <video class="ms-ac-bg-video" id="msAcVideo" autoplay loop muted playsinline>
+      <source src="videos/146944-790648611_medium.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="ms-ac-top-controls">
+    <button class="ms-ac-global-toggle" id="msAcGlobalToggle" aria-label="Pause interactive feature transition loop">
+      <svg id="msAcToggleIcon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+  </div>
+
+  <div class="ms-ac-interface-container">
+    
+    <div class="ms-ac-menu-holder" id="msAcMenuHolder">
+      
+      <div class="ms-ac-card ms-ac-open">
+        <button class="ms-ac-card-header" aria-expanded="true">
+          <h3 class="ms-ac-card-title">Find files faster</h3>
+          <span class="ms-ac-card-icon">+</span>
+        </button>
+        <div class="ms-ac-card-body">
+          <p class="ms-ac-card-desc">
+            Looking for your "budget spreadsheet" or "Paris photos"? On Copilot+ PCs, just type a description and improved Windows search can find it.<sup>4,5</sup>
+          </p>
+        </div>
+        <div class="ms-ac-progress-track">
+          <div class="ms-ac-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="ms-ac-card">
+        <button class="ms-ac-card-header" aria-expanded="false">
+          <h3 class="ms-ac-card-title">All the apps you need</h3>
+          <span class="ms-ac-card-icon">+</span>
+        </button>
+        <div class="ms-ac-card-body">
+          <p class="ms-ac-card-desc">
+            Run all your critical applications natively with hyper-optimized efficiency and unmatched responsiveness designed for intensive multitasking.
+          </p>
+        </div>
+        <div class="ms-ac-progress-track">
+          <div class="ms-ac-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="ms-ac-card">
+        <button class="ms-ac-card-header" aria-expanded="false">
+          <h3 class="ms-ac-card-title">Create pics in a flash</h3>
+          <span class="ms-ac-card-icon">+</span>
+        </button>
+        <div class="ms-ac-card-body">
+          <p class="ms-ac-card-desc">
+            Generate and iterate stunning high-fidelity visual assets locally on device via deep learning execution cores without cloud latency wait times.
+          </p>
+        </div>
+        <div class="ms-ac-progress-track">
+          <div class="ms-ac-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="ms-ac-card">
+        <button class="ms-ac-card-header" aria-expanded="false">
+          <h3 class="ms-ac-card-title">Get your game on</h3>
+          <span class="ms-ac-card-icon">+</span>
+        </button>
+        <div class="ms-ac-card-body">
+          <p class="ms-ac-card-desc">
+            Immerse yourself completely within demanding real-time dynamic rendering pipelines designed to support ultra-smooth high-refresh gaming execution.
+          </p>
+        </div>
+        <div class="ms-ac-progress-track">
+          <div class="ms-ac-progress-fill"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  // ==========================================================================
+  // VANILLA JS INTERACTIVE PROGRESS ACCORDION LOGIC ENGINE
+  // ==========================================================================
+  document.addEventListener("DOMContentLoaded", () => {
+    const holder = document.getElementById("msAcMenuHolder");
+    const cards = Array.from(holder.querySelectorAll(".ms-ac-card"));
+    const globalToggle = document.getElementById("msAcGlobalToggle");
+    const toggleIcon = document.getElementById("msAcToggleIcon");
+    
+    let activeIndex = 0;
+    let autoTransitionActive = true;
+    
+    let progress = 0;
+    let lastTime = null;
+    const duration = 9000; // Duration each accordion segment remains open (9 seconds)
+    let animationFrameId = null;
+
+    // Changes the active accordion pane cleanly
+    const setActiveAccordion = (targetIndex) => {
+      // Clear progress filling rules on the previous card panel element
+      const currentActiveCard = cards[activeIndex];
+      if (currentActiveCard) {
+        const pastFill = currentActiveCard.querySelector(".ms-ac-progress-fill");
+        if (pastFill) pastFill.style.width = "0%";
+        currentActiveCard.classList.remove("ms-ac-open");
+        currentActiveCard.querySelector(".ms-ac-card-header").setAttribute("aria-expanded", "false");
+      }
+
+      // Re-assign bounding loops safely
+      if (targetIndex >= cards.length) targetIndex = 0;
+      if (targetIndex < 0) targetIndex = cards.length - 1;
+      
+      activeIndex = targetIndex;
+      progress = 0;
+
+      // Expand the new targeted component section
+      const newActiveCard = cards[activeIndex];
+      newActiveCard.classList.add("ms-ac-open");
+      newActiveCard.querySelector(".ms-ac-card-header").setAttribute("aria-expanded", "true");
+    };
+
+    // Animation loop ticker logic calculation framework
+    const tick = (timestamp) => {
+      if (!lastTime) lastTime = timestamp;
+      const delta = timestamp - lastTime;
+      lastTime = timestamp;
+
+      if (autoTransitionActive) {
+        progress += delta;
+        const currentActiveCard = cards[activeIndex];
+        
+        if (currentActiveCard) {
+          const fillIndicator = currentActiveCard.querySelector(".ms-ac-progress-fill");
+          if (fillIndicator) {
+            const percentage = Math.min((progress / duration) * 100, 100);
+            fillIndicator.style.width = `${percentage}%`;
+          }
+        }
+
+        if (progress >= duration) {
+          setActiveAccordion(activeIndex + 1);
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(tick);
+    };
+
+    // Start execution timing frameworks loops
+    animationFrameId = requestAnimationFrame(tick);
+
+    // Global Pause/Play Action Event Listener
+    globalToggle.addEventListener("click", () => {
+      autoTransitionActive = !autoTransitionActive;
+      
+      if (autoTransitionActive) {
+        toggleIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`; // Show pause symbol
+        lastTime = performance.now(); // Recalibrate delta baseline metrics calculation steps
+      } else {
+        toggleIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`; // Show play symbol
+      }
+    });
+
+    // Manual Accordion Panel Header Click Events
+    cards.forEach((card, index) => {
+      const headerButton = card.querySelector(".ms-ac-card-header");
+      headerButton.addEventListener("click", () => {
+        if (index === activeIndex) {
+          // Clicking an already open card simply toggles the global pause state
+          autoTransitionActive = !autoTransitionActive;
+          globalToggle.click();
+        } else {
+          // Shifting focus manually forces direct jumps and resets the timeline metrics
+          setActiveAccordion(index);
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

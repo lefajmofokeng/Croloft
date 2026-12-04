@@ -352,6 +352,415 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Possibilities Showcase</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <cronos-possibilities-showcase></cronos-possibilities-showcase>
+
+    <script>
+        class CronosPossibilitiesShowcase extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._activeTabIndex = 0;
+            }
+
+            get CONTENT() {
+                return {
+                    heading: 'A whole family of possibilities.',
+                    tabs: [
+                        {
+                            id: 'smart-take',
+                            label: 'Smart take',
+                            imageSrc: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85',
+                            imageAlt: 'Automated architecture snapshot preview',
+                            captionBold: 'Smart take.',
+                            captionText: 'Cronos monitors live traffic and automatically captures clean deployment snapshots when every node is healthy—so you do not have to manually freeze releases before peak hours.'
+                        },
+                        {
+                            id: 'live-preview',
+                            label: 'Live preview',
+                            imageSrc: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1800&q=85',
+                            imageAlt: 'Live multi-screen preview environment',
+                            captionBold: 'Live preview.',
+                            captionText: 'Inspect desktop and mobile views side by side in real time before pushing changes to production, keeping layout regressions out of sight.'
+                        },
+                        {
+                            id: 'guided-rollout',
+                            label: 'Guided rollout',
+                            imageSrc: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1800&q=85',
+                            imageAlt: 'Step-by-step release rollout view',
+                            captionBold: 'Guided rollout.',
+                            captionText: 'Route traffic gradually across cohorts and verify key metrics at each step so every team member experiences a smooth transition.'
+                        },
+                        {
+                            id: 'shared-workspace',
+                            label: 'Shared workspace',
+                            imageSrc: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85',
+                            imageAlt: 'Shared team dashboard and telemetry view',
+                            captionBold: 'Shared workspace.',
+                            captionText: 'Bring product, engineering, and operations into a single unified view with clear permissions, audit trails, and instant status context.'
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _bindEvents() {
+                const tabButtons = Array.from(this.shadowRoot.querySelectorAll('.cronos-ps-tab'));
+                const listeners = tabButtons.map((btn, idx) => {
+                    const handler = () => this._selectTab(idx);
+                    btn.addEventListener('click', handler);
+                    return { btn, handler };
+                });
+
+                this._unbindEvents = () => {
+                    listeners.forEach(({ btn, handler }) => btn.removeEventListener('click', handler));
+                };
+            }
+
+            _selectTab(index) {
+                const { tabs } = this.CONTENT;
+                if (index < 0 || index >= tabs.length) return;
+                this._activeTabIndex = index;
+
+                const tabButtons = this.shadowRoot.querySelectorAll('.cronos-ps-tab');
+                tabButtons.forEach((btn, i) => {
+                    const active = i === index;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                });
+
+                const tab = tabs[index];
+                const imgEl = this.shadowRoot.getElementById('cronos-psMediaImg');
+                if (imgEl) {
+                    imgEl.src = tab.imageSrc;
+                    imgEl.alt = tab.imageAlt;
+                }
+
+                const captionEl = this.shadowRoot.getElementById('cronos-psCaption');
+                if (captionEl) {
+                    captionEl.innerHTML = `<strong>${tab.captionBold}</strong> ${tab.captionText}`;
+                }
+            }
+
+            render() {
+                const { heading, tabs } = this.CONTENT;
+                const activeTab = tabs[this._activeTabIndex] || tabs[0];
+
+                const tabsHtml = tabs.map((tab, idx) => {
+                    const active = idx === this._activeTabIndex;
+                    return `
+                        <button
+                            type="button"
+                            role="tab"
+                            class="cronos-ps-tab ${active ? 'is-active' : ''}"
+                            aria-selected="${active}"
+                            data-tab-index="${idx}"
+                        >
+                            ${tab.label}
+                        </button>
+                    `;
+                }).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-ps-root,
+                    .cronos-ps-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-ps-root {
+                        width: 100%;
+                        background-color: #ffffff;
+                        padding: clamp(72px, 8vw, 112px) 24px clamp(72px, 8vw, 104px) 24px;
+                    }
+
+                    .cronos-ps-container {
+                        max-width: 1040px;
+                        margin: 0 auto;
+                    }
+
+                    .cronos-ps-heading {
+                        margin: 0 0 36px 0;
+                        font-size: clamp(2rem, 3.6vw, 2.95rem);
+                        font-weight: 600;
+                        line-height: 1.1;
+                        letter-spacing: -0.025em;
+                        color: #16171a;
+                        text-align: left;
+                    }
+
+                    .cronos-ps-media-card {
+                        width: 100%;
+                        height: clamp(320px, 44vw, 520px);
+                        border-radius: 26px;
+                        overflow: hidden;
+                        background-color: #f3f3f4;
+                    }
+
+                    .cronos-ps-media-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    /* Underline Tab Switcher matching the earlier requested tab styling */
+                    .cronos-ps-tabs-wrap {
+                        max-width: 820px;
+                        margin: 34px auto 0 auto;
+                    }
+
+                    .cronos-ps-tablist {
+                        display: flex;
+                        align-items: flex-end;
+                        justify-content: center;
+                        flex-wrap: wrap;
+                        gap: clamp(20px, 4.5vw, 48px);
+                        border-bottom: 1px solid rgba(22, 23, 26, 0.14);
+                    }
+
+                    .cronos-ps-tab {
+                        position: relative;
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #7c818a;
+                        font-family: inherit;
+                        font-size: clamp(1rem, 1.55vw, 1.25rem);
+                        font-weight: 600;
+                        line-height: 1.25;
+                        letter-spacing: -0.02em;
+                        padding: 8px 2px 13px 2px;
+                        cursor: pointer;
+                        transition: color 0.2s ease;
+                        white-space: nowrap;
+                    }
+
+                    .cronos-ps-tab::after {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        bottom: -1px;
+                        height: 2px;
+                        background-color: #16171a;
+                        transform: scaleX(0);
+                        transform-origin: center;
+                        transition: transform 0.22s ease;
+                    }
+
+                    .cronos-ps-tab:hover {
+                        color: #3d4148;
+                    }
+
+                    .cronos-ps-tab.is-active {
+                        color: #16171a;
+                    }
+
+                    .cronos-ps-tab.is-active::after {
+                        transform: scaleX(1);
+                    }
+
+                    .cronos-ps-caption {
+                        max-width: 660px;
+                        margin: 22px auto 0 auto;
+                        text-align: center;
+                        font-size: clamp(0.92rem, 1.2vw, 1.02rem);
+                        font-weight: 400;
+                        line-height: 1.52;
+                        color: #6f747d;
+                    }
+
+                    .cronos-ps-caption strong {
+                        color: #16171a;
+                        font-weight: 600;
+                    }
+
+                    @media (max-width: 768px) {
+                        .cronos-ps-root {
+                            padding: 56px 18px 64px 18px;
+                        }
+
+                        .cronos-ps-heading {
+                            margin-bottom: 24px;
+                        }
+
+                        .cronos-ps-media-card {
+                            height: 260px;
+                            border-radius: 18px;
+                        }
+
+                        .cronos-ps-tablist {
+                            gap: 12px 20px;
+                        }
+
+                        .cronos-ps-tab {
+                            font-size: 0.96rem;
+                            padding: 6px 2px 11px 2px;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-ps-root" aria-label="Feature possibilities">
+                    <div class="cronos-ps-container">
+                        <h2 class="cronos-ps-heading">${heading}</h2>
+
+                        <div class="cronos-ps-media-card">
+                            <img
+                                id="cronos-psMediaImg"
+                                class="cronos-ps-media-img"
+                                src="${activeTab.imageSrc}"
+                                alt="${activeTab.imageAlt}"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="cronos-ps-tabs-wrap">
+                            <div class="cronos-ps-tablist" role="tablist" aria-label="Capability tabs">
+                                ${tabsHtml}
+                            </div>
+
+                            <p id="cronos-psCaption" class="cronos-ps-caption" role="tabpanel">
+                                <strong>${activeTab.captionBold}</strong> ${activeTab.captionText}
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-possibilities-showcase')) {
+            customElements.define('cronos-possibilities-showcase', CronosPossibilitiesShowcase);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- HOST PLATFORMS FEATURE SHOWCASE (LEFT SCREEN / RIGHT NAVIGATION) - SCOPED CODEBASE -->
 <div class="cst-hst-wrapper">
   <div class="cst-hst-container">

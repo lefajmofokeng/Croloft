@@ -202,6 +202,659 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Media Services & Sticky TV Stage</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            overflow-x: clip; 
+        }
+    </style>
+</head>
+<body>
+    <cronos-tv-showcase></cronos-tv-showcase>
+
+    <script>
+        class CronosTvShowcase extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._rafId = null;
+                this._isPaused = false;
+            }
+
+            get CONTENT() {
+                return {
+                    // 3 rows of 5 plain media cards (insert your own image URLs in imageSrc)
+                    bentoRows: [
+                        [
+                            { alt: 'Brand identity and art direction reel', imageSrc: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Studio color grading workspace', imageSrc: 'https://images.unsplash.com/photo-1574717024653-61fd3114674c?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Commercial campaign production set', imageSrc: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Motion graphics timeline preview', imageSrc: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Digital storefront visual direction', imageSrc: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80' }
+                        ],
+                        [
+                            { alt: 'Audio mixing and post-production console', imageSrc: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Editorial photography lighting rig', imageSrc: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Social content storyboard frames', imageSrc: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Product launch film frame', imageSrc: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Multi-screen broadcast monitoring', imageSrc: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80' }
+                        ],
+                        [
+                            { alt: 'Typography and visual system layout', imageSrc: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80' },
+                            { alt: '3D rendering and visual effects frame', imageSrc: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Creative direction review session', imageSrc: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Campaign key visual frame', imageSrc: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80' },
+                            { alt: 'Visual asset pipeline and delivery', imageSrc: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80' }
+                        ]
+                    ],
+                    // Media Services panels (each shifts background color & wipes its matching video on the sticky TV)
+                    channels: [
+                        {
+                            id: 'cronos-media',
+                            theme: 'light',
+                            bgColor: '#f4f6f9',
+                            eyebrow: 'Cronos Media',
+                            leadBold: 'Cronos Media.',
+                            leadText: 'Produce high-impact brand films, social campaigns, and visual identities — crafted for businesses and institutions looking to stand out across digital and broadcast screens.',
+                            primaryLinkLabel: 'Explore media services',
+                            primaryLinkHref: '#media-services',
+                            secondaryLinkLabel: '',
+                            secondaryLinkHref: '',
+                            badgeSvg: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#080d1b"/><path d="M11 9.5L19.5 14L11 18.5V9.5Z" fill="#0091ff"/></svg>`,
+                            videoSrc: 'https://assets.mixkit.co/videos/41513/41513-720.mp4',
+                            videoPoster: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=85'
+                        },
+                        {
+                            id: 'motion-production',
+                            theme: 'dark',
+                            bgColor: '#8200ed',
+                            eyebrow: 'Motion & Video',
+                            leadBold: 'Motion & Video.',
+                            leadText: 'Turn product launches, promos, and company stories into crisp motion graphics and edited video cuts. Deliver sharp 4K and social-ready formats tailored for every screen ratio.',
+                            primaryLinkLabel: 'See production work',
+                            primaryLinkHref: '#motion-production',
+                            secondaryLinkLabel: 'Book a shoot',
+                            secondaryLinkHref: '#book-shoot',
+                            badgeSvg: `<svg width="52" height="34" viewBox="0 0 52 34" fill="none"><rect width="52" height="34" rx="8" fill="#112042" stroke="rgba(104,190,255,0.35)"/><rect x="15" y="10" width="14" height="14" rx="2.5" stroke="#68beff" stroke-width="2"/><path d="M29 14.5L37 11V23L29 19.5V14.5Z" stroke="#0091ff" stroke-width="2" stroke-linejoin="round"/></svg>`,
+                            videoSrc: 'https://assets.mixkit.co/videos/34563/34563-720.mp4',
+                            videoPoster: 'https://images.unsplash.com/photo-1574717024653-61fd3114674c?auto=format&fit=crop&w=1600&q=85'
+                        },
+                        {
+                            id: 'brand-creative',
+                            theme: 'dark',
+                            bgColor: '#eb9500',
+                            eyebrow: 'Brand & Creative Direction',
+                            leadBold: 'Brand & Creative.',
+                            leadText: 'Build cohesive visual systems, campaign art direction, and marketing assets that connect across web storefronts, presentations, and print — backed by fast turnaround and consistent polish.',
+                            primaryLinkLabel: 'View brand packages',
+                            primaryLinkHref: '#brand-creative',
+                            secondaryLinkLabel: 'Request a brief',
+                            secondaryLinkHref: '#brief',
+                            badgeSvg: `<svg width="52" height="34" viewBox="0 0 52 34" fill="none"><rect width="52" height="34" rx="8" fill="#0091ff"/><path d="M18 22L28 12M28 12H20.5M28 12V19.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                            videoSrc: 'https://assets.mixkit.co/videos/41513/41513-720.mp4',
+                            videoPoster: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1600&q=85'
+                        },
+                        {
+                            id: 'motion-pictures',
+                            theme: 'dark',
+                            bgColor: '#7b7b7b',
+                            eyebrow: 'Brand & Creative Direction',
+                            leadBold: 'Brand & Creative.',
+                            leadText: 'Build cohesive visual systems, campaign art direction, and marketing assets that connect across web storefronts, presentations, and print — backed by fast turnaround and consistent polish.',
+                            primaryLinkLabel: 'View brand packages',
+                            primaryLinkHref: '#brand-creative',
+                            secondaryLinkLabel: 'Request a brief',
+                            secondaryLinkHref: '#brief',
+                            badgeSvg: `<svg width="52" height="34" viewBox="0 0 52 34" fill="none"><rect width="52" height="34" rx="8" fill="#0091ff"/><path d="M18 22L28 12M28 12H20.5M28 12V19.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                            videoSrc: 'https://assets.mixkit.co/videos/41513/41513-720.mp4',
+                            videoPoster: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1600&q=85'
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._syncVideosToScroll();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                }
+            }
+
+            _bindEvents() {
+                const toggleBtn = this.shadowRoot.getElementById('cronos-tvToggleBtn');
+                const videos = Array.from(this.shadowRoot.querySelectorAll('.cronos-tv-video'));
+
+                const syncButtonUi = () => {
+                    if (!toggleBtn) return;
+                    toggleBtn.setAttribute('aria-label', this._isPaused ? 'Play TV videos' : 'Pause TV videos');
+                    toggleBtn.innerHTML = this._isPaused
+                        ? `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2v9.6l8.2-4.8-8.2-4.8z"/></svg>`
+                        : `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.8" y="3" width="2.6" height="10" rx="0.7"/><rect x="9.6" y="3" width="2.6" height="10" rx="0.7"/></svg>`;
+                };
+
+                const onToggleClick = () => {
+                    this._isPaused = !this._isPaused;
+                    videos.forEach(vid => {
+                        if (this._isPaused) {
+                            vid.pause();
+                        } else {
+                            vid.play().catch(() => {});
+                        }
+                    });
+                    syncButtonUi();
+                };
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', onToggleClick);
+                }
+
+                const onScrollOrResize = () => {
+                    this._syncVideosToScroll();
+                    if (!this._rafId) {
+                        this._rafId = window.requestAnimationFrame(() => {
+                            this._rafId = null;
+                            this._syncVideosToScroll();
+                        });
+                    }
+                };
+
+                window.addEventListener('scroll', onScrollOrResize, { passive: true });
+                window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+                this._unbindEvents = () => {
+                    if (toggleBtn) toggleBtn.removeEventListener('click', onToggleClick);
+                    window.removeEventListener('scroll', onScrollOrResize);
+                    window.removeEventListener('resize', onScrollOrResize);
+                };
+            }
+
+            _syncVideosToScroll() {
+                const tvScreen = this.shadowRoot.getElementById('cronos-tvScreen');
+                const panels = Array.from(this.shadowRoot.querySelectorAll('.cronos-tv-panel'));
+                const layers = Array.from(this.shadowRoot.querySelectorAll('.cronos-tv-layer'));
+                if (!tvScreen || panels.length === 0 || layers.length === 0) return;
+
+                const screenRect = tvScreen.getBoundingClientRect();
+                const screenHeight = Math.max(1, screenRect.height);
+
+                layers.forEach((layer, idx) => {
+                    if (idx === 0) {
+                        layer.style.clipPath = 'inset(0px 0px 0px 0px)';
+                        return;
+                    }
+                    const panel = panels[idx];
+                    if (!panel) return;
+                    const panelRect = panel.getBoundingClientRect();
+                    const topInset = Math.max(0, Math.min(screenHeight, panelRect.top - screenRect.top));
+                    layer.style.clipPath = `inset(${topInset.toFixed(1)}px 0px 0px 0px)`;
+                });
+            }
+
+            render() {
+                const { bentoRows, channels } = this.CONTENT;
+
+                const bentoHtml = bentoRows.map((row, rIdx) => {
+                    const cardsHtml = row.map(card => `
+                        <div class="cronos-tv-bento-card">
+                            <img class="cronos-tv-bento-img" src="${card.imageSrc}" alt="${card.alt}" loading="lazy">
+                        </div>
+                    `).join('');
+
+                    return `<div class="cronos-tv-bento-row cronos-tv-bento-row--${rIdx + 1}">${cardsHtml}</div>`;
+                }).join('');
+
+                const panelsHtml = channels.map((ch, idx) => {
+                    const isDark = ch.theme === 'dark';
+                    const secondaryLink = ch.secondaryLinkLabel
+                        ? `<a class="cronos-tv-link" href="${ch.secondaryLinkHref}">${ch.secondaryLinkLabel} <span aria-hidden="true">↗</span></a>`
+                        : '';
+
+                    return `
+                        <article
+                            class="cronos-tv-panel ${isDark ? 'is-dark' : 'is-light'}"
+                            data-panel-index="${idx}"
+                            style="background-color: ${ch.bgColor};"
+                        >
+                            <div class="cronos-tv-panel-inner">
+                                <div class="cronos-tv-panel-copy">
+                                    ${idx === 0
+                                        ? `<div class="cronos-tv-brand-mark">${ch.badgeSvg}<span>${ch.eyebrow}</span></div>`
+                                        : `<div class="cronos-tv-service-badge">${ch.badgeSvg}</div>`
+                                    }
+                                    <p class="cronos-tv-desc">
+                                        <strong>${ch.leadBold}</strong> ${ch.leadText}
+                                    </p>
+                                    <div class="cronos-tv-links">
+                                        <a class="cronos-tv-link" href="${ch.primaryLinkHref}">${ch.primaryLinkLabel} <span aria-hidden="true">›</span></a>
+                                        ${secondaryLink}
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                // Clean, text-free video layers inside the TV
+                const tvLayersHtml = channels.map((ch, idx) => `
+                    <div class="cronos-tv-layer" data-layer-index="${idx}" style="z-index: ${idx + 1};">
+                        <video
+                            class="cronos-tv-video"
+                            src="${ch.videoSrc}"
+                            poster="${ch.videoPoster}"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                        ></video>
+                    </div>
+                `).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-tv-root,
+                    .cronos-tv-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-tv-root {
+                        width: 100%;
+                        background-color: #ffffff;
+                    }
+
+                    /* Top 3-Row Plain Picture Bento Wall */
+                    .cronos-tv-bento-wrap {
+                        width: 100%;
+                        max-width: 1360px;
+                        margin: 0 auto;
+                        padding: clamp(44px, 6vw, 76px) 24px clamp(52px, 7vw, 88px) 24px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                    }
+
+                    .cronos-tv-bento-row {
+                        display: grid;
+                        gap: 8px;
+                    }
+
+                    .cronos-tv-bento-row--1 {
+                        grid-template-columns: 1.45fr 0.85fr 1.45fr 1.45fr 1.45fr;
+                    }
+
+                    .cronos-tv-bento-row--2 {
+                        grid-template-columns: 1.45fr 1.45fr 1.45fr 1.45fr 0.85fr;
+                    }
+
+                    .cronos-tv-bento-row--3 {
+                        grid-template-columns: 0.85fr 1.45fr 1.45fr 1.45fr 1.45fr;
+                    }
+
+                    .cronos-tv-bento-card {
+                        height: clamp(135px, 15vw, 195px);
+                        border-radius: 14px;
+                        overflow: hidden;
+                        background-color: #eef1f5;
+                    }
+
+                    .cronos-tv-bento-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    /* Sticky TV Stage + Full-Bleed Scrolling Color Panels */
+                    .cronos-tv-stage-wrapper {
+                        position: relative;
+                        width: 100%;
+                    }
+
+                    .cronos-tv-panels {
+                        position: relative;
+                        z-index: 1;
+                        width: 100%;
+                    }
+
+                    .cronos-tv-panel {
+                        width: 100%;
+                        min-height: 100vh;
+                        display: flex;
+                        align-items: center;
+                        padding: 72px 24px;
+                    }
+
+                    .cronos-tv-panel-inner {
+                        width: 100%;
+                        max-width: 1220px;
+                        margin: 0 auto;
+                        display: grid;
+                        grid-template-columns: minmax(270px, 360px) 1fr;
+                        gap: 48px;
+                    }
+
+                    .cronos-tv-panel-copy {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+
+                    .cronos-tv-brand-mark {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px;
+                        margin-bottom: 18px;
+                        font-size: 1.75rem;
+                        font-weight: 600;
+                        letter-spacing: -0.03em;
+                        color: #080d1b;
+                    }
+
+                    .cronos-tv-service-badge {
+                        margin-bottom: 18px;
+                        display: inline-flex;
+                    }
+
+                    .cronos-tv-desc {
+                        margin: 0 0 18px 0;
+                        font-size: 1.15rem;
+                        font-weight: 400;
+                        line-height: 1.54;
+                        color: #525866;
+                    }
+
+                    .cronos-tv-desc strong {
+                        color: #080d1b;
+                        font-weight: 600;
+                    }
+
+                    .cronos-tv-panel.is-dark .cronos-tv-desc {
+                        color: rgba(255, 255, 255, 0.84);
+                    }
+
+                    .cronos-tv-panel.is-dark .cronos-tv-desc strong {
+                        color: #ffffff;
+                    }
+
+                    .cronos-tv-links {
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        gap: 18px;
+                    }
+
+                    .cronos-tv-link {
+                        font-size: 1rem;
+                        font-weight: 400;
+                        text-decoration: none;
+                        color: #0077cc;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 4px;
+                        transition: opacity 0.18s ease;
+                    }
+
+                    .cronos-tv-link:hover {
+                        text-decoration: underline;
+                        opacity: 0.9;
+                    }
+
+                    .cronos-tv-panel.is-dark .cronos-tv-link {
+                        color: #68beff;
+                    }
+
+                    /* Sticky TV Overlay Layer */
+                    .cronos-tv-sticky-overlay {
+                        position: absolute;
+                        inset: 0;
+                        z-index: 5;
+                        pointer-events: none;
+                    }
+
+                    .cronos-tv-sticky-viewport {
+                        position: sticky;
+                        top: 0;
+                        width: 100%;
+                        height: 100vh;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-end;
+                        overflow: hidden;
+                    }
+
+                    /* Pushed flush to right edge with zero spacing, slightly larger, with wall-mounted bottom & left shadow */
+                    .cronos-tv-frame-shell {
+                        position: relative;
+                        width: min(62vw, 860px);
+                        aspect-ratio: 16 / 9.8;
+                        margin-right: 0;
+                        background-color: #0b0d12;
+                        border-top: 7px solid #000;
+                        border-bottom: 7px solid #000;
+                        border-left: 7px solid #000;
+                        border-right: none;
+                        border-radius: 1px;
+                        box-shadow:
+                            -14px 32px 52px -12px rgba(3, 6, 15, 0.42),
+                            0 42px 68px -18px rgba(3, 6, 15, 0.48),
+                            0 10px 20px -6px rgba(3, 6, 15, 0.25);
+                        pointer-events: auto;
+                    }
+
+                    .cronos-tv-screen {
+                        position: relative;
+                        width: 100%;
+                        height: 100%;
+                        overflow: hidden;
+                        background-color: #080d1b;
+                        border-radius: 2px 0 0 2px;
+                    }
+
+                    .cronos-tv-layer {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        will-change: clip-path;
+                    }
+
+                    .cronos-tv-video {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    /* Circular Play/Pause Button */
+                    .cronos-tv-playback-btn {
+                        position: absolute;
+                        right: clamp(18px, 3vw, 32px);
+                        bottom: clamp(18px, 3vw, 28px);
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 50%;
+                        border: 1px solid rgba(255, 255, 255, 0.32);
+                        background-color: rgba(13, 21, 39, 0.72);
+                        backdrop-filter: blur(8px);
+                        color: #ffffff;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        padding: 0;
+                        pointer-events: auto;
+                        transition: background-color 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
+                    }
+
+                    .cronos-tv-playback-btn:hover,
+                    .cronos-tv-playback-btn:focus-visible {
+                        background-color: rgba(0, 145, 255, 0.85);
+                        border-color: #ffffff;
+                        transform: scale(1.06);
+                    }
+
+                    @media (max-width: 960px) {
+                        .cronos-tv-bento-row--1,
+                        .cronos-tv-bento-row--2,
+                        .cronos-tv-bento-row--3 {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                        }
+
+                        .cronos-tv-bento-card:last-child {
+                            display: none;
+                        }
+
+                        .cronos-tv-sticky-viewport {
+                            align-items: flex-start;
+                            justify-content: flex-end;
+                            padding-top: 90px;
+                        }
+
+                        .cronos-tv-frame-shell {
+                            width: 94%;
+                            max-width: 620px;
+                            margin-right: 0;
+                        }
+
+                        .cronos-tv-panel {
+                            align-items: flex-end;
+                            padding: 44px 20px 56px 20px;
+                        }
+
+                        .cronos-tv-panel-inner {
+                            grid-template-columns: 1fr;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-tv-root" aria-label="Media services showcase and sticky TV display">
+                    <div class="cronos-tv-bento-wrap">
+                        ${bentoHtml}
+                    </div>
+
+                    <div class="cronos-tv-stage-wrapper">
+                        <div class="cronos-tv-panels">
+                            ${panelsHtml}
+                        </div>
+
+                        <div class="cronos-tv-sticky-overlay">
+                            <div class="cronos-tv-sticky-viewport">
+                                <div class="cronos-tv-frame-shell">
+                                    <div class="cronos-tv-screen" id="cronos-tvScreen">
+                                        ${tvLayersHtml}
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="cronos-tv-playback-btn"
+                                    id="cronos-tvToggleBtn"
+                                    aria-label="Pause TV videos"
+                                >
+                                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                        <rect x="3.8" y="3" width="2.6" height="10" rx="0.7"/>
+                                        <rect x="9.6" y="3" width="2.6" height="10" rx="0.7"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-tv-showcase')) {
+            customElements.define('cronos-tv-showcase', CronosTvShowcase);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- =============================================
      PAGE VIDEO
      ============================================= -->
