@@ -18161,3 +18161,717 @@ cronos-cs-author {
     });
 })();
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Docked Pricing Calculator Banner</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 220vh;
+            background-color: #ffffff;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-pricing-banner
+        href="/pricing"
+        eyebrow="Tailored Estimates"
+        heading="Avoid paying for features you don’t need—estimate your exact build in under a minute"
+        description="Every project has different moving parts. Configure only the capabilities, integrations, and scale you actually plan to use to see a clear estimate before you commit."
+        cta-label="Configure your pricing"
+        pill-label="Pricing"
+        hover-label="Configure your pricing"
+        scroll-threshold="0.4"
+        linger-delay="4500"
+    ></cronos-pricing-banner>
+
+    <script>
+        class CronosPricingBanner extends HTMLElement {
+            static get observedAttributes() {
+                return [
+                    'href',
+                    'eyebrow',
+                    'heading',
+                    'description',
+                    'cta-label',
+                    'pill-label',
+                    'hover-label',
+                    'scroll-threshold',
+                    'linger-delay'
+                ];
+            }
+
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._isOpen = false;
+                this._hasTriggeredOnce = false;
+                this._dismissedByUser = false;
+                this._lingerTimerId = null;
+                this._scrollRafId = null;
+            }
+
+            connectedCallback() {
+                this.render();
+                this._showQuietTrigger();
+                this._bindIntentTriggers();
+            }
+
+            disconnectedCallback() {
+                if (this._lingerTimerId !== null) {
+                    window.clearTimeout(this._lingerTimerId);
+                    this._lingerTimerId = null;
+                }
+                if (this._scrollRafId !== null) {
+                    window.cancelAnimationFrame(this._scrollRafId);
+                    this._scrollRafId = null;
+                }
+                if (this._cleanupTriggers) {
+                    this._cleanupTriggers();
+                }
+            }
+
+            attributeChangedCallback() {
+                if (this.shadowRoot && this.shadowRoot.innerHTML) {
+                    const wasOpen = this._isOpen;
+                    this.render();
+                    if (wasOpen) {
+                        this.open(true);
+                    } else {
+                        this._showQuietTrigger();
+                    }
+                }
+            }
+
+            _showQuietTrigger() {
+                const trigger = this.shadowRoot.querySelector('.cronos-pb-reopen');
+                if (trigger) {
+                    trigger.classList.add('is-visible');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            _bindIntentTriggers() {
+                const thresholdRaw = parseFloat(this.getAttribute('scroll-threshold') || '0.4');
+                const threshold = Number.isFinite(thresholdRaw)
+                    ? Math.min(0.95, Math.max(0.05, thresholdRaw))
+                    : 0.4;
+
+                const lingerRaw = parseInt(this.getAttribute('linger-delay') || '4500', 10);
+                const lingerDelay = Number.isFinite(lingerRaw) ? Math.max(500, lingerRaw) : 4500;
+
+                const triggerAutoOpen = () => {
+                    if (this._hasTriggeredOnce || this._dismissedByUser || this._isOpen) return;
+                    this._hasTriggeredOnce = true;
+                    this.open(true);
+                };
+
+                const checkScroll = () => {
+                    this._scrollRafId = null;
+                    if (this._hasTriggeredOnce || this._dismissedByUser) return;
+
+                    const docEl = document.documentElement;
+                    const scrollable = Math.max(1, docEl.scrollHeight - window.innerHeight);
+                    const progress = window.scrollY / scrollable;
+
+                    if (progress >= threshold) {
+                        triggerAutoOpen();
+                    }
+                };
+
+                const onScroll = () => {
+                    if (this._scrollRafId !== null) return;
+                    this._scrollRafId = window.requestAnimationFrame(checkScroll);
+                };
+
+                this._lingerTimerId = window.setTimeout(() => {
+                    triggerAutoOpen();
+                }, lingerDelay);
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                checkScroll();
+
+                this._cleanupTriggers = () => {
+                    window.removeEventListener('scroll', onScroll);
+                    if (this._lingerTimerId !== null) {
+                        window.clearTimeout(this._lingerTimerId);
+                    }
+                };
+            }
+
+            open(fromIntent = false) {
+                if (fromIntent) {
+                    this._hasTriggeredOnce = true;
+                }
+                this._dismissedByUser = false;
+                this._isOpen = true;
+
+                const dock = this.shadowRoot.querySelector('.cronos-pb-dock');
+                const trigger = this.shadowRoot.querySelector('.cronos-pb-reopen');
+                if (dock) {
+                    dock.classList.add('is-open');
+                    dock.setAttribute('aria-hidden', 'false');
+                }
+                if (trigger) {
+                    trigger.classList.remove('is-visible');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            close() {
+                this._dismissedByUser = true;
+                this._isOpen = false;
+
+                const dock = this.shadowRoot.querySelector('.cronos-pb-dock');
+                const trigger = this.shadowRoot.querySelector('.cronos-pb-reopen');
+                if (dock) {
+                    dock.classList.remove('is-open');
+                    dock.setAttribute('aria-hidden', 'true');
+                }
+                if (trigger) {
+                    trigger.classList.add('is-visible');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            render() {
+                const href = this.getAttribute('href') || '/pricing';
+                const heading =
+                    this.getAttribute('heading') ||
+                    'Avoid paying for features you don’t need—estimate your exact build in under a minute';
+                const description =
+                    this.getAttribute('description') ||
+                    'Every project has different moving parts. Configure only the capabilities, integrations, and scale you actually plan to use to see a clear estimate before you commit.';
+                const ctaLabel = this.getAttribute('cta-label') || 'Configure your pricing';
+                const pillLabel = this.getAttribute('pill-label') || 'Pricing';
+                const hoverLabel = this.getAttribute('hover-label') || 'Configure your pricing';
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-pb-dock,
+                    .cronos-pb-dock *,
+                    .cronos-pb-reopen,
+                    .cronos-pb-reopen * {
+                        box-sizing: border-box;
+                    }
+
+                    /* Fixed Bottom Pop-up Dock */
+                    .cronos-pb-dock {
+                        position: fixed;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        z-index: 9990;
+                        padding: 14px 20px 20px 20px;
+                        pointer-events: none;
+                        transform: translate3d(0, calc(100% + 36px), 0);
+                        opacity: 0;
+                        transition:
+                            transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.35s ease;
+                    }
+
+                    .cronos-pb-dock.is-open {
+                        transform: translate3d(0, 0, 0);
+                        opacity: 1;
+                    }
+
+                    /* Outer 1200px frame holds the banner and the external close button */
+                    .cronos-pb-frame {
+                        position: relative;
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        pointer-events: auto;
+                    }
+
+                    /* Close Button seated cleanly outside the top-right edge of the banner */
+                    .cronos-pb-close {
+                        position: absolute;
+                        top: -35px;
+                        right: 0;
+                        z-index: 4;
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 999px;
+                        border: 1px solid #cbd5e1;
+                        background-color: #ffffff;
+                        color: #0f172a;
+                        font-size: 1.05rem;
+                        line-height: 1;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+                        transition:
+                            background-color 0.2s ease,
+                            border-color 0.2s ease,
+                            color 0.2s ease,
+                            transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-pb-close:hover {
+                        background-color: #0f172a;
+                        border-color: #0f172a;
+                        color: #ffffff;
+                        transform: scale(1.08);
+                    }
+
+                    .cronos-pb-shell {
+                        position: relative;
+                        width: 100%;
+                        padding: 26px 36px 26px 32px;
+                        border-radius: 16px;
+                        background: linear-gradient(135deg, #0077cc 0%, #0066b3 100%);
+                        box-shadow: 0 18px 40px rgba(0, 102, 179, 0.24);
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 28px;
+                        overflow: hidden;
+                    }
+
+                    .cronos-pb-shell::after {
+                        content: '';
+                        position: absolute;
+                        right: -70px;
+                        top: -70px;
+                        width: 240px;
+                        height: 240px;
+                        border-radius: 50%;
+                        background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+                        pointer-events: none;
+                    }
+
+                    .cronos-pb-copy {
+                        position: relative;
+                        z-index: 1;
+                        max-width: 710px;
+                        text-align: left;
+                    }
+
+                    .cronos-pb-heading {
+                        margin: 0 0 8px 0;
+                        font-size: clamp(1.12rem, 1.85vw, 1.42rem);
+                        font-weight: 500;
+                        line-height: 1.2;
+                        letter-spacing: -0.02em;
+                        color: #ffffff;
+                    }
+
+                    .cronos-pb-description {
+                        margin: 0;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        line-height: 1.48;
+                        color: rgba(255, 255, 255, 0.9);
+                    }
+
+                    .cronos-pb-actions {
+                        position: relative;
+                        z-index: 1;
+                        flex-shrink: 0;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-end;
+                        gap: 6px;
+                    }
+
+                    .cronos-pb-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 9px;
+                        padding: 13px 24px;
+                        border-radius: 999px;
+                        background-color: #0f172a;
+                        color: #ffffff;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        letter-spacing: -0.01em;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        transition:
+                            background-color 0.22s ease,
+                            transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                            box-shadow 0.22s ease;
+                    }
+
+                    .cronos-pb-btn:hover {
+                        background-color: #1d4ed8;
+                        transform: translateY(-2px);
+                        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.28);
+                    }
+
+                    .cronos-pb-arrow {
+                        display: inline-block;
+                        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-pb-btn:hover .cronos-pb-arrow {
+                        transform: translateX(3px);
+                    }
+
+                    /* Bottom-Right Pricing Chip Pill (stretches on hover to reveal full CTA) */
+                    .cronos-pb-reopen {
+                        position: fixed;
+                        right: 24px;
+                        bottom: 24px;
+                        z-index: 9989;
+                        height: 46px;
+                        padding: 0 16px 0 12px;
+                        border-radius: 999px;
+                        transform: translate3d(0, 24px, 0);
+                        opacity: 0;
+                        pointer-events: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 9px;
+                        overflow: hidden;
+                        border: 1px solid #bfdbfe;
+                        background: linear-gradient(135deg, #eef6ff 0%, #dbeafe 100%);
+                        color: #0f172a;
+                        font-family: inherit;
+                        font-size: 0.85rem;
+                        font-weight: 500;
+                        letter-spacing: -0.01em;
+                        white-space: nowrap;
+                        cursor: pointer;
+                        box-shadow:
+                            0 12px 28px rgba(15, 23, 42, 0.14),
+                            0 2px 8px rgba(37, 99, 235, 0.12);
+                        transition:
+                            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.25s ease,
+                            padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            background-color 0.22s ease,
+                            border-color 0.22s ease,
+                            color 0.22s ease,
+                            box-shadow 0.25s ease;
+                    }
+
+                    .cronos-pb-reopen.is-visible {
+                        transform: translate3d(0, 0, 0);
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+
+                    .cronos-pb-reopen:hover,
+                    .cronos-pb-reopen:focus-visible {
+                        padding: 0 18px 0 12px;
+                        background: #0f172a;
+                        border-color: #0f172a;
+                        color: #ffffff;
+                        transform: translate3d(0, -2px, 0);
+                        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22);
+                        outline: none;
+                    }
+
+                    .cronos-pb-reopen-icon {
+                        width: 26px;
+                        height: 26px;
+                        border-radius: 999px;
+                        background-color: rgba(255, 255, 255, 0.9);
+                        border: 1px solid #bfdbfe;
+                        color: #1d4ed8;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-shrink: 0;
+                        transition:
+                            background-color 0.22s ease,
+                            border-color 0.22s ease,
+                            color 0.22s ease;
+                    }
+
+                    .cronos-pb-reopen:hover .cronos-pb-reopen-icon,
+                    .cronos-pb-reopen:focus-visible .cronos-pb-reopen-icon {
+                        background-color: #2563eb;
+                        border-color: #2563eb;
+                        color: #ffffff;
+                    }
+
+                    .cronos-pb-reopen-short {
+                        display: inline-block;
+                        max-width: 80px;
+                        opacity: 1;
+                        overflow: hidden;
+                        transition:
+                            max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.2s ease,
+                            margin 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-pb-reopen:hover .cronos-pb-reopen-short,
+                    .cronos-pb-reopen:focus-visible .cronos-pb-reopen-short {
+                        max-width: 0;
+                        opacity: 0;
+                        margin-right: -9px;
+                    }
+
+                    .cronos-pb-reopen-expanded {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 7px;
+                        max-width: 0;
+                        opacity: 0;
+                        overflow: hidden;
+                        transition:
+                            max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.28s ease 0.06s;
+                    }
+
+                    .cronos-pb-reopen:hover .cronos-pb-reopen-expanded,
+                    .cronos-pb-reopen:focus-visible .cronos-pb-reopen-expanded {
+                        max-width: 210px;
+                        opacity: 1;
+                    }
+
+                    .cronos-pb-reopen-arrow {
+                        display: inline-block;
+                        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-pb-reopen:hover .cronos-pb-reopen-arrow,
+                    .cronos-pb-reopen:focus-visible .cronos-pb-reopen-arrow {
+                        transform: translateX(2px);
+                    }
+
+                    @media (max-width: 900px) {
+                        .cronos-pb-dock {
+                            padding: 14px 14px 14px 14px;
+                        }
+
+                        .cronos-pb-close {
+                            top: -35px;
+                            right: 0;
+                        }
+
+                        .cronos-pb-shell {
+                            flex-direction: column;
+                            align-items: flex-start;
+                            padding: 22px 24px;
+                            gap: 16px;
+                        }
+
+                        .cronos-pb-actions {
+                            align-items: flex-start;
+                            width: 100%;
+                        }
+
+                        .cronos-pb-reopen {
+                            right: 16px;
+                            bottom: 16px;
+                        }
+                    }
+
+                    @media (max-width: 540px) {
+                        .cronos-pb-description {
+                            font-size: 0.82rem;
+                        }
+
+                        .cronos-pb-btn {
+                            width: 100%;
+                        }
+
+                        .cronos-pb-reopen:hover,
+                        .cronos-pb-reopen:focus-visible {
+                            font-size: 0.8rem;
+                        }
+                    }
+                </style>
+
+                <!-- Bottom Pop-Up Banner -->
+                <aside
+                    class="cronos-pb-dock"
+                    role="region"
+                    aria-label="Pricing calculator banner"
+                    aria-hidden="true"
+                >
+                    <div class="cronos-pb-frame">
+                        <button
+                            type="button"
+                            class="cronos-pb-close"
+                            aria-label="Minimize pricing banner"
+                            title="Minimize"
+                        >
+                            &times;
+                        </button>
+
+                        <div class="cronos-pb-shell">
+                            <div class="cronos-pb-copy">
+                                <h2 class="cronos-pb-heading">${heading}</h2>
+                                <p class="cronos-pb-description">${description}</p>
+                            </div>
+
+                            <div class="cronos-pb-actions">
+                                <a class="cronos-pb-btn" href="${href}">
+                                    <span>${ctaLabel}</span>
+                                    <span class="cronos-pb-arrow" aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Bottom-Right Pricing Chip Pill (stretches smoothly on hover) -->
+                <button
+                    type="button"
+                    class="cronos-pb-reopen"
+                    aria-label="Configure your pricing"
+                    title="Configure your pricing"
+                    aria-expanded="false"
+                >
+                    <span class="cronos-pb-reopen-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                            <rect x="2.5" y="1.5" width="11" height="13" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                            <rect x="4.75" y="3.75" width="6.5" height="2.5" rx="0.75" fill="currentColor"/>
+                            <circle cx="5.5" cy="8.75" r="0.9" fill="currentColor"/>
+                            <circle cx="8" cy="8.75" r="0.9" fill="currentColor"/>
+                            <circle cx="10.5" cy="8.75" r="0.9" fill="currentColor"/>
+                            <circle cx="5.5" cy="11.5" r="0.9" fill="currentColor"/>
+                            <circle cx="8" cy="11.5" r="0.9" fill="currentColor"/>
+                            <circle cx="10.5" cy="11.5" r="0.9" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <span class="cronos-pb-reopen-short">${pillLabel}</span>
+                    <span class="cronos-pb-reopen-expanded">
+                        <span>${hoverLabel}</span>
+                        <span class="cronos-pb-reopen-arrow" aria-hidden="true">&rarr;</span>
+                    </span>
+                </button>
+                `;
+
+                const closeBtn = this.shadowRoot.querySelector('.cronos-pb-close');
+                const reopenBtn = this.shadowRoot.querySelector('.cronos-pb-reopen');
+
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => this.close());
+                }
+                if (reopenBtn) {
+                    reopenBtn.addEventListener('click', () => this.open(false));
+                }
+            }
+        }
+
+        if (!customElements.get('cronos-pricing-banner')) {
+            customElements.define('cronos-pricing-banner', CronosPricingBanner);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
