@@ -481,7 +481,1314 @@ function itcScrollSlide(direction) {
 
 
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Intelligence Showcase Grid</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-intelligence-showcase-grid></cronos-intelligence-showcase-grid>
 
+    <script>
+        class CronosIntelligenceShowcaseGrid extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            get CONTENT() {
+                return {
+                    ariaLabel: 'Cronos AI capabilities showcase',
+                    eyebrow: 'Cronos Intelligence',
+                    heading: 'Built to think alongside\nyour entire workflow.',
+                    items: [
+                        {
+                            id: 'creative-synthesis',
+                            imageSrc: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=85',
+                            imageAlt: 'Minimalist studio visual generation and product concept',
+                            captionHtml: '<strong>Do more with Cronos Studio and AI.</strong> Generate clean visual concepts, ask questions about files and specs, and bring added creative clarity to every launch.'
+                        },
+                        {
+                            id: 'workflow-automation',
+                            imageSrc: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85',
+                            imageAlt: 'Automated workflow actions and code summarization',
+                            captionHtml: '<strong>Accelerate your workflows</strong> with smart automations, structured actions that summarize documents, generate assets, or connect directly into Cronos AI models.'
+                        },
+                        {
+                            id: 'visual-cleanup',
+                            imageSrc: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=900&q=85',
+                            imageAlt: 'Desert landscape photography with precision retouching',
+                            captionHtml: 'Use Smart Retouch to instantly <strong>remove unwanted distractions</strong> in your photos. Highlight any object and clear it in one click—or refine edges with pixel-level precision.'
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            render() {
+                const { ariaLabel, eyebrow, heading, items } = this.CONTENT;
+                const formattedHeading = heading.replace(/\n/g, '<br>');
+
+                const cardsHtml = items.map((item) => `
+                    <article class="cronos-ig-item">
+                        <div class="cronos-ig-media">
+                            <img
+                                class="cronos-ig-img"
+                                src="${item.imageSrc}"
+                                alt="${item.imageAlt}"
+                                loading="lazy"
+                            >
+                        </div>
+                        <p class="cronos-ig-caption">${item.captionHtml}</p>
+                    </article>
+                `).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #000000;
+                        color: #ffffff;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-ig-root,
+                    .cronos-ig-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-ig-root {
+                        width: 100%;
+                        background-color: #000000;
+                        padding: clamp(56px, 7vw, 96px) 24px;
+                    }
+
+                    .cronos-ig-container {
+                        max-width: 1060px;
+                        margin: 0 auto;
+                    }
+
+                    .cronos-ig-header {
+                        text-align: left;
+                        margin-bottom: clamp(32px, 4vw, 48px);
+                    }
+
+                    .cronos-ig-eyebrow {
+                        margin: 0 0 10px 0;
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        letter-spacing: -0.01em;
+                        color: #86868b;
+                    }
+
+                    .cronos-ig-heading {
+                        margin: 0;
+                        max-width: 680px;
+                        font-size: clamp(2rem, 3.6vw, 2.95rem);
+                        font-weight: 600;
+                        line-height: 1.08;
+                        letter-spacing: -0.028em;
+                        color: #f5f5f7;
+                    }
+
+                    .cronos-ig-grid {
+                        display: grid;
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                        gap: clamp(22px, 2.6vw, 32px);
+                    }
+
+                    .cronos-ig-item {
+                        display: flex;
+                        flex-direction: column;
+                    }
+
+                    .cronos-ig-media {
+                        width: 100%;
+                        aspect-ratio: 4 / 4.85;
+                        border-radius: 26px;
+                        overflow: hidden;
+                        background-color: #16171b;
+                        margin-bottom: 22px;
+                    }
+
+                    .cronos-ig-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .cronos-ig-item:hover .cronos-ig-img {
+                        transform: scale(1.025);
+                    }
+
+                    .cronos-ig-caption {
+                        margin: 0;
+                        font-size: clamp(0.95rem, 1.15vw, 1.04rem);
+                        font-weight: 500;
+                        line-height: 1.44;
+                        letter-spacing: -0.012em;
+                        color: #86868b;
+                    }
+
+                    .cronos-ig-caption strong {
+                        color: #f5f5f7;
+                        font-weight: 600;
+                    }
+
+                    @media (max-width: 860px) {
+                        .cronos-ig-container {
+                            max-width: 440px;
+                        }
+
+                        .cronos-ig-grid {
+                            grid-template-columns: 1fr;
+                            gap: 44px;
+                        }
+
+                        .cronos-ig-media {
+                            border-radius: 22px;
+                            margin-bottom: 18px;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-ig-root" aria-label="${ariaLabel}">
+                    <div class="cronos-ig-container">
+                        <header class="cronos-ig-header">
+                            ${eyebrow ? `<p class="cronos-ig-eyebrow">${eyebrow}</p>` : ''}
+                            <h2 class="cronos-ig-heading">${formattedHeading}</h2>
+                        </header>
+
+                        <div class="cronos-ig-grid">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-intelligence-showcase-grid')) {
+            customElements.define('cronos-intelligence-showcase-grid', CronosIntelligenceShowcaseGrid);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croloft Open Source & GitHub Contribution Counter</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3f3f4;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <croloft-github-counter></croloft-github-counter>
+
+    <script>
+        class CroloftGithubCounter extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._rafId = null;
+                this._animStart = null;
+                this._animDuration = 1750;
+                this._currentNumeric = 0;
+                this._targetNumeric = 115.5;
+                this._hasAnimated = false;
+                this._observer = null;
+            }
+
+            get CONTENT() {
+                return {
+                    heading: 'Open source from day one',
+                    description: 'Croloft builds modular UI primitives, full-stack templates, and developer tooling in the open so teams can inspect, customize, and ship with confidence. Read the code, contribute improvements, and stay in control of your stack.',
+                    ctaLabel: 'View on GitHub',
+                    ctaHref: 'https://github.com/lefajmofokeng',
+                    targetNumeric: 115.5,
+                    suffix: 'K',
+                    decimals: 1
+                };
+            }
+
+            // 5 columns x 7 rows glyph patterns (1 = active tile, 0 = off)
+            get GLYPHS() {
+                return {
+                    '0': [
+                        [0,1,1,1,0],
+                        [1,0,0,0,1],
+                        [1,0,0,1,1],
+                        [1,0,1,0,1],
+                        [1,1,0,0,1],
+                        [1,0,0,0,1],
+                        [0,1,1,1,0]
+                    ],
+                    '1': [
+                        [0,0,1,0,0],
+                        [0,1,1,0,0],
+                        [0,0,1,0,0],
+                        [0,0,1,0,0],
+                        [0,0,1,0,0],
+                        [0,0,1,0,0],
+                        [0,1,1,1,0]
+                    ],
+                    '2': [
+                        [0,1,1,1,0],
+                        [1,0,0,0,1],
+                        [0,0,0,0,1],
+                        [0,0,1,1,0],
+                        [0,1,0,0,0],
+                        [1,0,0,0,0],
+                        [1,1,1,1,1]
+                    ],
+                    '3': [
+                        [1,1,1,1,0],
+                        [0,0,0,0,1],
+                        [0,0,0,0,1],
+                        [0,1,1,1,0],
+                        [0,0,0,0,1],
+                        [0,0,0,0,1],
+                        [1,1,1,1,0]
+                    ],
+                    '4': [
+                        [0,0,0,1,0],
+                        [0,0,1,1,0],
+                        [0,1,0,1,0],
+                        [1,0,0,1,0],
+                        [1,1,1,1,1],
+                        [0,0,0,1,0],
+                        [0,0,0,1,0]
+                    ],
+                    '5': [
+                        [1,1,1,1,1],
+                        [1,0,0,0,0],
+                        [1,1,1,1,0],
+                        [0,0,0,0,1],
+                        [0,0,0,0,1],
+                        [1,0,0,0,1],
+                        [0,1,1,1,0]
+                    ],
+                    '6': [
+                        [0,1,1,1,0],
+                        [1,0,0,0,0],
+                        [1,0,0,0,0],
+                        [1,1,1,1,0],
+                        [1,0,0,0,1],
+                        [1,0,0,0,1],
+                        [0,1,1,1,0]
+                    ],
+                    '7': [
+                        [1,1,1,1,1],
+                        [0,0,0,0,1],
+                        [0,0,0,1,0],
+                        [0,0,1,0,0],
+                        [0,1,0,0,0],
+                        [0,1,0,0,0],
+                        [0,1,0,0,0]
+                    ],
+                    '8': [
+                        [0,1,1,1,0],
+                        [1,0,0,0,1],
+                        [1,0,0,0,1],
+                        [0,1,1,1,0],
+                        [1,0,0,0,1],
+                        [1,0,0,0,1],
+                        [0,1,1,1,0]
+                    ],
+                    '9': [
+                        [0,1,1,1,0],
+                        [1,0,0,0,1],
+                        [1,0,0,0,1],
+                        [0,1,1,1,1],
+                        [0,0,0,0,1],
+                        [0,0,0,0,1],
+                        [0,1,1,1,0]
+                    ],
+                    '.': [
+                        [0,0,0,0,0],
+                        [0,0,0,0,0],
+                        [0,0,0,0,0],
+                        [0,0,0,0,0],
+                        [0,0,0,0,0],
+                        [0,0,0,0,0],
+                        [0,0,1,0,0]
+                    ],
+                    'K': [
+                        [1,0,0,0,1],
+                        [1,0,0,1,0],
+                        [1,0,1,0,0],
+                        [1,1,0,0,0],
+                        [1,0,1,0,0],
+                        [1,0,0,1,0],
+                        [1,0,0,0,1]
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this._targetNumeric = Number(this.CONTENT.targetNumeric) || 115.5;
+                this.render();
+                this._bindEvents();
+                this._setupObserver();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) this._unbindEvents();
+                if (this._rafId) window.cancelAnimationFrame(this._rafId);
+                if (this._observer) this._observer.disconnect();
+            }
+
+            _setupObserver() {
+                const canvas = this.shadowRoot.getElementById('croloft-ghCanvas');
+                if (!canvas) return;
+
+                if ('IntersectionObserver' in window) {
+                    this._observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting && !this._hasAnimated) {
+                                this._hasAnimated = true;
+                                this._triggerCountAnimation();
+                            }
+                        });
+                    }, { threshold: 0.25 });
+                    this._observer.observe(canvas);
+                } else {
+                    this._hasAnimated = true;
+                    this._triggerCountAnimation();
+                }
+            }
+
+            _bindEvents() {
+                const canvas = this.shadowRoot.getElementById('croloft-ghCanvas');
+                const replayBtn = this.shadowRoot.getElementById('croloft-ghReplayBtn');
+
+                const onCanvasClick = () => this._triggerCountAnimation();
+                const onReplayClick = () => this._triggerCountAnimation();
+                const onResize = () => {
+                    this._resizeCanvas();
+                    this._drawFrame(performance.now(), this._currentNumeric);
+                };
+
+                if (canvas) canvas.addEventListener('click', onCanvasClick);
+                if (replayBtn) replayBtn.addEventListener('click', onReplayClick);
+                window.addEventListener('resize', onResize, { passive: true });
+
+                this._resizeCanvas();
+                this._drawFrame(performance.now(), this._hasAnimated ? this._targetNumeric : 0);
+
+                this._unbindEvents = () => {
+                    if (canvas) canvas.removeEventListener('click', onCanvasClick);
+                    if (replayBtn) replayBtn.removeEventListener('click', onReplayClick);
+                    window.removeEventListener('resize', onResize);
+                };
+            }
+
+            _resizeCanvas() {
+                const canvas = this.shadowRoot.getElementById('croloft-ghCanvas');
+                if (!canvas) return;
+                const rect = canvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const width = Math.max(300, Math.floor(rect.width));
+                const height = Math.max(240, Math.floor(rect.height));
+
+                if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(height * dpr);
+                }
+            }
+
+            _triggerCountAnimation() {
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                }
+                this._animStart = performance.now();
+                this._currentNumeric = 0;
+
+                const step = (now) => {
+                    const elapsed = now - this._animStart;
+                    const rawT = Math.min(1, Math.max(0, elapsed / this._animDuration));
+                    const eased = 1 - Math.pow(1 - rawT, 3.2);
+                    this._currentNumeric = this._targetNumeric * eased;
+
+                    this._drawFrame(now, this._currentNumeric, rawT);
+
+                    if (rawT < 1) {
+                        this._rafId = window.requestAnimationFrame(step);
+                    } else {
+                        this._currentNumeric = this._targetNumeric;
+                        this._startAmbientLoop();
+                    }
+                };
+
+                this._rafId = window.requestAnimationFrame(step);
+            }
+
+            _startAmbientLoop() {
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                }
+                const ambientStep = (now) => {
+                    this._drawFrame(now, this._targetNumeric, 1);
+                    this._rafId = window.requestAnimationFrame(ambientStep);
+                };
+                this._rafId = window.requestAnimationFrame(ambientStep);
+            }
+
+            _formatDisplayString(value) {
+                const { decimals, suffix } = this.CONTENT;
+                const formatted = Number(value).toFixed(decimals);
+                return `${formatted}${suffix}`;
+            }
+
+            _drawRoundedSquare(ctx, centerX, centerY, size, radius) {
+                const half = size / 2;
+                const x = centerX - half;
+                const y = centerY - half;
+                const r = Math.min(radius, half);
+
+                ctx.beginPath();
+                if (typeof ctx.roundRect === 'function') {
+                    ctx.roundRect(x, y, size, size, r);
+                } else {
+                    ctx.moveTo(x + r, y);
+                    ctx.lineTo(x + size - r, y);
+                    ctx.quadraticCurveTo(x + size, y, x + size, y + r);
+                    ctx.lineTo(x + size, y + size - r);
+                    ctx.quadraticCurveTo(x + size, y + size, x + size - r, y + size);
+                    ctx.lineTo(x + r, y + size);
+                    ctx.quadraticCurveTo(x, y + size, x, y + size - r);
+                    ctx.lineTo(x, y + r);
+                    ctx.quadraticCurveTo(x, y, x + r, y);
+                    ctx.closePath();
+                }
+            }
+
+            _drawFrame(now, numericValue, progress = 1) {
+                const canvas = this.shadowRoot.getElementById('croloft-ghCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const width = canvas.width / dpr;
+                const height = canvas.height / dpr;
+
+                ctx.save();
+                ctx.scale(dpr, dpr);
+                ctx.clearRect(0, 0, width, height);
+
+                // Contribution square grid spacing and tile sizing (GitHub calendar feel)
+                const stepSize = width < 520 ? 12 : 14;
+                const baseTileSize = width < 520 ? 7.6 : 9;
+                const cornerRadius = width < 520 ? 1.8 : 2.2;
+
+                const cols = Math.ceil(width / stepSize) + 2;
+                const rows = Math.ceil(height / stepSize) + 2;
+
+                const displayStr = this._formatDisplayString(numericValue);
+                const chars = displayStr.split('');
+                const glyphs = this.GLYPHS;
+
+                const glyphCols = 5;
+                const glyphRows = 7;
+                const glyphGapCols = 2;
+                const totalGlyphCols = chars.length * glyphCols + Math.max(0, chars.length - 1) * glyphGapCols;
+
+                const startCol = Math.floor((cols - totalGlyphCols) / 2);
+                const startRow = Math.floor((rows - glyphRows) / 2);
+
+                const activeCells = new Map();
+                chars.forEach((ch, charIdx) => {
+                    const pattern = glyphs[ch] || glyphs['0'];
+                    const charStartCol = startCol + charIdx * (glyphCols + glyphGapCols);
+                    for (let r = 0; r < glyphRows; r++) {
+                        for (let c = 0; c < glyphCols; c++) {
+                            if (pattern[r] && pattern[r][c] === 1) {
+                                const gridCol = charStartCol + c;
+                                const gridRow = startRow + r;
+                                activeCells.set(`${gridCol},${gridRow}`, {
+                                    charIdx,
+                                    localCol: c,
+                                    localRow: r
+                                });
+                            }
+                        }
+                    }
+                });
+
+                const centerX = width * 0.56;
+                const centerY = height * 0.5;
+                const maxRadius = Math.max(width, height) * 0.54;
+                const timeSec = (now || 0) * 0.0022;
+
+                // GitHub contribution calendar intensity tiers
+                const activeTiers = [
+                    'rgba(155, 233, 168, 0.96)',
+                    'rgba(64, 196, 99, 0.98)',
+                    'rgba(48, 161, 78, 1)',
+                    'rgba(33, 110, 57, 1)'
+                ];
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const x = c * stepSize;
+                        const y = r * stepSize;
+
+                        const dx = x - centerX;
+                        const dy = y - centerY;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        const radialFalloff = Math.max(0, 1 - dist / maxRadius);
+
+                        const cellMeta = activeCells.get(`${c},${r}`);
+
+                        if (cellMeta) {
+                            const wavePhase = timeSec * 2.1 - cellMeta.charIdx * 0.55 - cellMeta.localRow * 0.22;
+                            const pulse = 0.5 + 0.5 * Math.sin(wavePhase);
+                            const tierIndex = Math.min(3, Math.floor(pulse * 4));
+
+                            const scaleBoost = progress < 1
+                                ? 1 + 0.16 * Math.sin(progress * Math.PI - cellMeta.charIdx * 0.35)
+                                : 1 + 0.04 * Math.sin(timeSec * 1.4 - cellMeta.charIdx * 0.6);
+
+                            const size = baseTileSize * 1.06 * scaleBoost;
+                            this._drawRoundedSquare(ctx, x, y, size, cornerRadius);
+                            ctx.fillStyle = activeTiers[tierIndex];
+                            ctx.fill();
+                        } else if (radialFalloff > 0.02) {
+                            const shimmer = 0.5 + 0.5 * Math.sin(timeSec * 1.1 + c * 0.37 + r * 0.29);
+                            const size = baseTileSize * (0.86 + shimmer * 0.08);
+                            const alpha = radialFalloff * (0.28 + shimmer * 0.24);
+
+                            this._drawRoundedSquare(ctx, x, y, size, cornerRadius);
+                            if (shimmer > 0.74) {
+                                ctx.fillStyle = `rgba(155, 233, 168, ${(alpha * 1.25).toFixed(3)})`;
+                            } else {
+                                ctx.fillStyle = `rgba(175, 184, 193, ${alpha.toFixed(3)})`;
+                            }
+                            ctx.fill();
+                        }
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            render() {
+                const { heading, description, ctaLabel, ctaHref } = this.CONTENT;
+                const initialText = this._formatDisplayString(this._targetNumeric);
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #f3f3f4;
+                        color: #16171a;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .croloft-gh-root,
+                    .croloft-gh-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .croloft-gh-root {
+                        width: 100%;
+                        background-color: #f3f3f4;
+                        border-bottom: 1px solid #e5e6e9;
+                        padding: clamp(56px, 7vw, 96px) 24px;
+                    }
+
+                    .croloft-gh-container {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        display: grid;
+                        grid-template-columns: minmax(290px, 440px) minmax(320px, 1fr);
+                        align-items: center;
+                        gap: clamp(32px, 5vw, 72px);
+                    }
+
+                    .croloft-gh-copy {
+                        text-align: left;
+                    }
+
+                    .croloft-gh-heading {
+                        margin: 0 0 16px 0;
+                        font-size: clamp(1.85rem, 3vw, 2.5rem);
+                        font-weight: 600;
+                        line-height: 1.15;
+                        letter-spacing: -0.025em;
+                        color: #16171a;
+                    }
+
+                    .croloft-gh-desc {
+                        margin: 0 0 26px 0;
+                        font-size: 0.94rem;
+                        font-weight: 400;
+                        line-height: 1.56;
+                        color: #676c75;
+                    }
+
+                    .croloft-gh-actions {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        flex-wrap: wrap;
+                    }
+
+                    .croloft-gh-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 8px 14px;
+                        border-radius: 7px;
+                        border: 1px solid #d4d7dd;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: inherit;
+                        font-size: 0.82rem;
+                        font-weight: 500;
+                        text-decoration: none;
+                        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+                        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+                    }
+
+                    .croloft-gh-btn:hover,
+                    .croloft-gh-btn:focus-visible {
+                        background-color: #fafafa;
+                        border-color: #b7bcc6;
+                        transform: translateY(-1px);
+                        outline: none;
+                    }
+
+                    .croloft-gh-replay-btn {
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #676c75;
+                        font-family: inherit;
+                        font-size: 0.8rem;
+                        font-weight: 500;
+                        padding: 8px 10px;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        transition: color 0.16s ease, background-color 0.16s ease;
+                    }
+
+                    .croloft-gh-replay-btn:hover,
+                    .croloft-gh-replay-btn:focus-visible {
+                        color: #16171a;
+                        background-color: rgba(0, 0, 0, 0.04);
+                        outline: none;
+                    }
+
+                    .croloft-gh-visual-wrap {
+                        position: relative;
+                        width: 100%;
+                        height: clamp(280px, 34vw, 390px);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .croloft-gh-canvas {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        cursor: pointer;
+                    }
+
+                    .croloft-gh-sr-value {
+                        position: absolute;
+                        width: 1px;
+                        height: 1px;
+                        overflow: hidden;
+                        clip: rect(0 0 0 0);
+                        white-space: nowrap;
+                    }
+
+                    @media (max-width: 860px) {
+                        .croloft-gh-container {
+                            grid-template-columns: 1fr;
+                            gap: 28px;
+                        }
+
+                        .croloft-gh-visual-wrap {
+                            height: 260px;
+                        }
+                    }
+                </style>
+
+                <section class="croloft-gh-root" aria-label="Open source and GitHub metrics">
+                    <div class="croloft-gh-container">
+                        <div class="croloft-gh-copy">
+                            <h2 class="croloft-gh-heading">${heading}</h2>
+                            <p class="croloft-gh-desc">${description}</p>
+                            <div class="croloft-gh-actions">
+                                <a class="croloft-gh-btn" href="${ctaHref}" target="_blank" rel="noopener noreferrer">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                                    </svg>
+                                    <span>${ctaLabel}</span>
+                                </a>
+                                <button type="button" class="croloft-gh-replay-btn" id="croloft-ghReplayBtn">Replay count</button>
+                            </div>
+                        </div>
+
+                        <div class="croloft-gh-visual-wrap">
+                            <canvas class="croloft-gh-canvas" id="croloft-ghCanvas" aria-hidden="true"></canvas>
+                            <span class="croloft-gh-sr-value" aria-live="polite">${initialText}</span>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-github-counter')) {
+            customElements.define('croloft-github-counter', CroloftGithubCounter);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos & Croloft Apps Directory</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <cronos-apps-directory></cronos-apps-directory>
+
+    <script>
+        class CronosAppsDirectory extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._activeCategory = 'Most popular';
+            }
+
+            get CONTENT() {
+                return {
+                    heading: 'Discover Cronos & Croloft apps.',
+                    categories: ['Most popular', 'Commerce', 'Operations', 'AI & Content', 'All'],
+                    apps: [
+                        {
+                            id: 'hype-commerce',
+                            name: 'HYPE Storefront',
+                            badgeText: 'Hy',
+                            badgeBg: '#0b2545',
+                            badgeFg: '#38bdf8',
+                            description: 'Launch dark-themed online stores with built-in inventory, cart flows, and instant payment integration.',
+                            href: '#hype-storefront',
+                            categories: ['Most popular', 'Commerce']
+                        },
+                        {
+                            id: 'vetted-hire',
+                            name: 'Vetted Talent',
+                            badgeText: 'Vt',
+                            badgeBg: '#2e1065',
+                            badgeFg: '#f59e0b',
+                            description: 'Streamline invite-only hiring with verified candidate screening and structured enterprise workflows.',
+                            href: '#vetted-talent',
+                            categories: ['Most popular', 'Operations']
+                        },
+                        {
+                            id: 'pulse-pos',
+                            name: 'Cronos POS',
+                            badgeText: 'Po',
+                            badgeBg: '#7f1d1d',
+                            badgeFg: '#fca5a5',
+                            description: 'Handle cash and card checkouts, live stock tracking, and printable daily financial summaries.',
+                            href: '#cronos-pos',
+                            categories: ['Most popular', 'Commerce', 'Operations']
+                        },
+                        {
+                            id: 'croloft-studio',
+                            name: 'Croloft AI Studio',
+                            badgeText: 'Ai',
+                            badgeBg: '#b91c1c',
+                            badgeFg: '#ffffff',
+                            description: 'Generate campaign visuals, ad copy, and clean UI assets using everyday prompts and structured templates.',
+                            href: '#croloft-ai-studio',
+                            categories: ['Most popular', 'AI & Content']
+                        },
+                        {
+                            id: 'incubator-hub',
+                            name: 'CfERI Portal',
+                            badgeText: 'Cf',
+                            badgeBg: '#1e1b4b',
+                            badgeFg: '#a5b4fc',
+                            description: 'Manage incubation applications, event schedules, job boards, and internal team updates in one workspace.',
+                            href: '#cferi-portal',
+                            categories: ['Most popular', 'Operations']
+                        },
+                        {
+                            id: 'lingua-press',
+                            name: 'LinguaSA Press',
+                            badgeText: 'Lg',
+                            badgeBg: '#111827',
+                            badgeFg: '#f472b6',
+                            description: 'Publish stories and announcements with instant switching across English, Sesotho, isiZulu, and Afrikaans.',
+                            href: '#linguasa-press',
+                            categories: ['Most popular', 'AI & Content']
+                        },
+                        {
+                            id: 'fleet-ops',
+                            name: 'Fleet & Dispatch',
+                            badgeText: 'Fl',
+                            badgeBg: '#064e3b',
+                            badgeFg: '#6ee7b7',
+                            description: 'Coordinate routes, vehicle schedules, and courier or escort assignments with real-time status tracking.',
+                            href: '#fleet-dispatch',
+                            categories: ['Operations']
+                        },
+                        {
+                            id: 'metrics-lens',
+                            name: 'Cronos Telemetry',
+                            badgeText: 'Tm',
+                            badgeBg: '#172554',
+                            badgeFg: '#93c5fd',
+                            description: 'Monitor page views, API usage, and assistant interactions inside a clean operational console.',
+                            href: '#cronos-telemetry',
+                            categories: ['AI & Content', 'Operations']
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _bindEvents() {
+                const filterButtons = Array.from(this.shadowRoot.querySelectorAll('.cronos-ad-pill'));
+
+                const listeners = filterButtons.map((btn) => {
+                    const handler = () => {
+                        const nextCat = btn.getAttribute('data-category');
+                        if (!nextCat || nextCat === this._activeCategory) return;
+                        this._activeCategory = nextCat;
+                        this._unbindEvents();
+                        this.render();
+                        this._bindEvents();
+                    };
+                    btn.addEventListener('click', handler);
+                    return { btn, handler };
+                });
+
+                this._unbindEvents = () => {
+                    listeners.forEach(({ btn, handler }) => btn.removeEventListener('click', handler));
+                };
+            }
+
+            _getFilteredApps() {
+                const { apps } = this.CONTENT;
+                if (this._activeCategory === 'All') {
+                    return apps;
+                }
+                return apps.filter((app) => app.categories.includes(this._activeCategory));
+            }
+
+            render() {
+                const { heading, categories } = this.CONTENT;
+                const filteredApps = this._getFilteredApps();
+
+                const pillsHtml = categories.map((cat) => {
+                    const isActive = cat === this._activeCategory;
+                    return `
+                        <button
+                            type="button"
+                            class="cronos-ad-pill ${isActive ? 'is-active' : ''}"
+                            data-category="${cat}"
+                            aria-pressed="${isActive ? 'true' : 'false'}"
+                        >${cat}</button>
+                    `;
+                }).join('');
+
+                const appsHtml = filteredApps.map((app) => `
+                    <article class="cronos-ad-card">
+                        <a class="cronos-ad-badge" href="${app.href}" style="background-color:${app.badgeBg};color:${app.badgeFg};" aria-hidden="true" tabindex="-1">
+                            <span>${app.badgeText}</span>
+                        </a>
+                        <div class="cronos-ad-body">
+                            <h3 class="cronos-ad-app-title">
+                                <a class="cronos-ad-app-link" href="${app.href}">${app.name}</a>
+                            </h3>
+                            <p class="cronos-ad-app-desc">${app.description}</p>
+                        </div>
+                    </article>
+                `).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #2c2c2c;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-ad-root,
+                    .cronos-ad-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-ad-root {
+                        width: 100%;
+                        background-color: #ffffff;
+                        padding: clamp(52px, 6.5vw, 88px) 24px clamp(64px, 7.5vw, 104px) 24px;
+                    }
+
+                    .cronos-ad-container {
+                        max-width: 1120px;
+                        margin: 0 auto;
+                    }
+
+                    .cronos-ad-heading {
+                        margin: 0 0 28px 0;
+                        text-align: center;
+                        font-size: clamp(1.75rem, 3vw, 2.45rem);
+                        font-weight: 600;
+                        letter-spacing: -0.025em;
+                        line-height: 1.18;
+                        color: #2c2c2c;
+                    }
+
+                    .cronos-ad-filters-wrap {
+                        display: flex;
+                        justify-content: center;
+                        margin-bottom: clamp(40px, 5vw, 56px);
+                    }
+
+                    .cronos-ad-filters {
+                        display: inline-flex;
+                        align-items: center;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                        gap: 4px;
+                        padding: 4px;
+                        border-radius: 999px;
+                        background-color: #f3f3f4;
+                    }
+
+                    .cronos-ad-pill {
+                        appearance: none;
+                        border: none;
+                        border-radius: 999px;
+                        background-color: transparent;
+                        color: #2c2c2c;
+                        font-family: inherit;
+                        font-size: 0.84rem;
+                        font-weight: 500;
+                        padding: 9px 18px;
+                        cursor: pointer;
+                        transition: background-color 0.16s ease, color 0.16s ease;
+                    }
+
+                    .cronos-ad-pill:hover,
+                    .cronos-ad-pill:focus-visible {
+                        background-color: rgba(0, 0, 0, 0.06);
+                        outline: none;
+                    }
+
+                    .cronos-ad-pill.is-active {
+                        background-color: #242424;
+                        color: #ffffff;
+                        font-weight: 600;
+                    }
+
+                    .cronos-ad-pill.is-active:hover,
+                    .cronos-ad-pill.is-active:focus-visible {
+                        background-color: #141414;
+                    }
+
+                    .cronos-ad-grid {
+                        display: grid;
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                        column-gap: clamp(28px, 3.6vw, 48px);
+                        row-gap: clamp(36px, 4.2vw, 52px);
+                    }
+
+                    .cronos-ad-card {
+                        display: flex;
+                        align-items: flex-start;
+                        gap: 16px;
+                    }
+
+                    .cronos-ad-badge {
+                        flex-shrink: 0;
+                        width: 44px;
+                        height: 44px;
+                        border-radius: 10px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-decoration: none;
+                        font-size: 1.05rem;
+                        font-weight: 600;
+                        letter-spacing: -0.02em;
+                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+                        transition: transform 0.16s ease;
+                    }
+
+                    .cronos-ad-card:hover .cronos-ad-badge {
+                        transform: translateY(-1px);
+                    }
+
+                    .cronos-ad-body {
+                        min-width: 0;
+                    }
+
+                    .cronos-ad-app-title {
+                        margin: 0 0 6px 0;
+                        font-size: 1rem;
+                        font-weight: 500;
+                        line-height: 1.3;
+                    }
+
+                    .cronos-ad-app-link {
+                        color: #222222;
+                        text-decoration: underline;
+                        text-decoration-thickness: 1px;
+                        text-underline-offset: 3px;
+                    }
+
+                    .cronos-ad-app-link:hover,
+                    .cronos-ad-app-link:focus-visible {
+                        color: #000000;
+                        text-decoration-thickness: 1.5px;
+                        outline: none;
+                    }
+
+                    .cronos-ad-app-desc {
+                        margin: 0;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        line-height: 1.48;
+                        color: #4a4d52;
+                    }
+
+                    @media (max-width: 900px) {
+                        .cronos-ad-grid {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                        }
+                    }
+
+                    @media (max-width: 600px) {
+                        .cronos-ad-grid {
+                            grid-template-columns: 1fr;
+                            gap: 28px;
+                        }
+                    }
+                </style>
+
+                <section class="cronos-ad-root" aria-label="${heading}">
+                    <div class="cronos-ad-container">
+                        <h2 class="cronos-ad-heading">${heading}</h2>
+
+                        <div class="cronos-ad-filters-wrap">
+                            <div class="cronos-ad-filters" role="group" aria-label="Filter apps by category">
+                                ${pillsHtml}
+                            </div>
+                        </div>
+
+                        <div class="cronos-ad-grid">
+                            ${appsHtml}
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-apps-directory')) {
+            customElements.define('cronos-apps-directory', CronosAppsDirectory);
+        }
+    </script>
+</body>
+</html>
 
 
 

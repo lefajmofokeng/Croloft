@@ -118,7 +118,12 @@ class CronosHeader extends HTMLElement {
                     { label: 'Graphic Design',      href: 'graphic-design.html' },
                     { label: 'Media Services',      href: 'media-services.html' },
                     { label: 'Content Management',  href: 'content-management.html' },              
-                ]}
+                ]},
+                 { heading: 'Features', links: [
+                    { label: 'Features', href: 'features.html' },
+                    { label: 'Whats new',     href: 'help-center.html' },
+                    { label: 'Products',     href: 'products.html' },
+                ]},
             ]},
             { label: 'Discover', i18nKey: 'nav-discover', megamenu: [
                 { heading: 'Croloft', links: [
