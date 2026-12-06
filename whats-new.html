@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    <title>What's New — Croloft</title>
+
+    <style>
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:700; font-style:normal; font-display:swap; }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --croloft-bg: #ffffff;
+        --croloft-surface: #ffffff;
+        --croloft-muted-surface: #f4f5f7;
+        --croloft-text: #18181b;
+        --croloft-text-secondary: #52525b;
+        --croloft-text-muted: #71717a;
+        --croloft-border: #e4e4e7;
+        --croloft-focus: #007fdf;
+      }
+
+      html, body {
+        background-color: var(--croloft-bg);
+        color: var(--croloft-text);
+        font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+
+      .croloft-wn-page {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(44px, 6vw, 76px) clamp(20px, 4vw, 32px) clamp(72px, 9vw, 120px) clamp(20px, 4vw, 32px);
+      }
+
+      /* Top Page Header */
+      .croloft-wn-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px 48px;
+        flex-wrap: wrap;
+        margin-bottom: 44px;
+      }
+
+      .croloft-wn-title {
+        font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+        color: var(--croloft-text);
+      }
+
+      .croloft-wn-subtitle {
+        font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+        font-weight: 400;
+        color: var(--croloft-text-secondary);
+        line-height: 1.45;
+      }
+
+      /* Top Featured Card */
+      .croloft-featured-card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        margin-bottom: 64px;
+        padding-bottom: 52px;
+        border-bottom: 1px solid var(--croloft-border);
+      }
+
+      .croloft-featured-media {
+        width: 100%;
+        aspect-ratio: 16 / 8.2;
+        border-radius: 26px;
+        overflow: hidden;
+        background-color: var(--croloft-muted-surface);
+        margin-bottom: 24px;
+      }
+
+      .croloft-featured-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.25s ease;
+      }
+
+      .croloft-featured-card:hover .croloft-featured-img {
+        transform: scale(1.015);
+      }
+
+      .croloft-featured-title {
+        font-size: clamp(1.45rem, 2.5vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        color: var(--croloft-text);
+        margin-bottom: 8px;
+      }
+
+      .croloft-featured-card:hover .croloft-featured-title {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .croloft-featured-summary {
+        font-size: 1rem;
+        color: var(--croloft-text-secondary);
+        line-height: 1.5;
+        margin-bottom: 12px;
+        max-width: 780px;
+      }
+
+      /* Section Bar Above Downward Cards: Latest Features (Left) + Filter Dropdown (Right) */
+      .croloft-section-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+
+      .croloft-section-heading {
+        font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        color: var(--croloft-text);
+      }
+
+      .croloft-wn-filter-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .croloft-wn-filter-label {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--croloft-text-secondary);
+        white-space: nowrap;
+      }
+
+      .croloft-dropdown {
+        position: relative;
+        min-width: 210px;
+      }
+
+      .croloft-dropdown-trigger {
+        appearance: none;
+        width: 100%;
+        background-color: var(--croloft-surface);
+        border: 1px solid #d4d4d8;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--croloft-text);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .croloft-dropdown-trigger:hover,
+      .croloft-dropdown-trigger:focus-visible {
+        border-color: var(--croloft-text);
+        outline: none;
+      }
+
+      .croloft-dropdown.is-open .croloft-dropdown-trigger {
+        border-color: var(--croloft-focus);
+        box-shadow: 0 0 0 3px rgba(0, 127, 223, 0.12);
+      }
+
+      .croloft-dropdown-chevron {
+        transition: transform 0.2s ease;
+        color: var(--croloft-text-secondary);
+        flex-shrink: 0;
+      }
+
+      .croloft-dropdown.is-open .croloft-dropdown-chevron {
+        transform: rotate(180deg);
+      }
+
+      .croloft-dropdown-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        min-width: 100%;
+        background-color: var(--croloft-surface);
+        border: 1px solid var(--croloft-border);
+        border-radius: 14px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        padding: 6px;
+        z-index: 60;
+        display: none;
+      }
+
+      .croloft-dropdown.is-open .croloft-dropdown-menu {
+        display: block;
+      }
+
+      .croloft-dropdown-item {
+        appearance: none;
+        width: 100%;
+        border: none;
+        background: transparent;
+        border-radius: 9px;
+        padding: 9px 12px;
+        text-align: left;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 400;
+        color: var(--croloft-text-secondary);
+        cursor: pointer;
+        transition: background-color 0.12s ease, color 0.12s ease;
+      }
+
+      .croloft-dropdown-item:hover {
+        background-color: var(--croloft-muted-surface);
+        color: var(--croloft-text);
+      }
+
+      .croloft-dropdown-item.is-selected {
+        background-color: #eef6ff;
+        color: var(--croloft-focus);
+        font-weight: 600;
+      }
+
+      /* Type Before Date Meta Row */
+      .croloft-meta-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .croloft-dept-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background-color: var(--croloft-muted-surface);
+        color: var(--croloft-text-secondary);
+        font-size: 0.78rem;
+        font-weight: 500;
+      }
+
+      .croloft-date-text {
+        font-size: 0.84rem;
+        color: var(--croloft-text-muted);
+      }
+
+      /* Downward Horizontal Cards */
+      .croloft-list {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .croloft-row-card {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 28px;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+        padding-bottom: 32px;
+        border-bottom: 1px solid #f0f0f2;
+      }
+
+      .croloft-row-card:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .croloft-row-media {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 18px;
+        overflow: hidden;
+        background-color: var(--croloft-muted-surface);
+      }
+
+      .croloft-row-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.22s ease;
+      }
+
+      .croloft-row-card:hover .croloft-row-img {
+        transform: scale(1.02);
+      }
+
+      .croloft-row-body {
+        min-width: 0;
+      }
+
+      .croloft-row-title {
+        font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        color: var(--croloft-text);
+        margin-bottom: 8px;
+      }
+
+      .croloft-row-card:hover .croloft-row-title {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .croloft-row-summary {
+        font-size: 0.94rem;
+        color: var(--croloft-text-secondary);
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+
+      .croloft-empty-state {
+        padding: 44px 24px;
+        text-align: center;
+        border: 1px dashed var(--croloft-border);
+        border-radius: 20px;
+        color: var(--croloft-text-secondary);
+      }
+
+      @media (max-width: 780px) {
+        .croloft-wn-header {
+          flex-direction: column;
+          gap: 8px;
+          margin-bottom: 32px;
+        }
+
+        .croloft-section-bar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .croloft-wn-filter-wrap,
+        .croloft-dropdown {
+          width: 100%;
+        }
+
+        .croloft-row-card {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .croloft-featured-media {
+          aspect-ratio: 16 / 10;
+          border-radius: 20px;
+        }
+      }
+    </style>
+</head>
+<body>
+    <main class="croloft-wn-page">
+        <div class="croloft-wn-header">
+            <h1 class="croloft-wn-title">What's New</h1>
+            <p class="croloft-wn-subtitle">Newest features, integrations, and capabilities across Croloft.</p>
+        </div>
+
+        <div id="croloftFeaturedSlot"></div>
+
+        <div class="croloft-section-bar">
+            <h2 class="croloft-section-heading">Latest features</h2>
+
+            <div class="croloft-wn-filter-wrap">
+                <span class="croloft-wn-filter-label" id="croloftFilterLabel">Filter by category</span>
+
+                <div class="croloft-dropdown" id="croloftCategoryDropdown">
+                    <button
+                        type="button"
+                        class="croloft-dropdown-trigger"
+                        id="croloftDropdownBtn"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-labelledby="croloftFilterLabel croloftDropdownSelected"
+                    >
+                        <span id="croloftDropdownSelected">All</span>
+                        <svg class="croloft-dropdown-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="3.5 6 8 10.5 12.5 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <div class="croloft-dropdown-menu" id="croloftDropdownMenu" role="listbox" aria-labelledby="croloftFilterLabel"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="croloft-list" id="croloftListSlot"></div>
+    </main>
+
+    <script>
+        (function () {
+            const CATEGORIES = [
+                { value: 'All', label: 'All' },
+                { value: 'Apps', label: 'Apps' },
+                { value: 'Design', label: 'Design' },
+                { value: 'IT Infrastructure', label: 'IT Infrastructure' },
+                { value: 'Cloud', label: 'Cloud' },
+                { value: 'DevOps', label: 'DevOps' }
+            ];
+
+            const FEATURED_UPDATE = {
+                id: 'pos-storefront-sync',
+                category: 'Apps',
+                title: 'Croloft POS & HYPE Storefront Real-Time Stock Sync',
+                summary: 'Keep counter sales, online cart checkouts, and daily financial summaries aligned across storefronts and multi-tenant branches.',
+                date: '5 December, 2026',
+                href: '#pos-storefront-sync',
+                image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80',
+                imageAlt: 'Analytics and commerce dashboard workspace'
+            };
+
+            const UPDATES = [
+                {
+                    id: 'shadow-dom-tokens',
+                    category: 'Design',
+                    title: 'Collision-Free UI Kits & Type-Driven Design Tokens',
+                    summary: 'Ship isolated Shadow DOM components and high-contrast interfaces with consistent typography, spacing, and dark-mode surfaces.',
+                    date: '2 December, 2026',
+                    href: '#shadow-dom-tokens',
+                    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80',
+                    imageAlt: 'Interface design and typography layout'
+                },
+                {
+                    id: 'workstation-print-fleet',
+                    category: 'IT Infrastructure',
+                    title: 'Managed Workstation & Print Fleet Health Diagnostics',
+                    summary: 'Standardize endpoint setup, network printer queues, and hardware readiness checks for offices, campuses, and retail counters.',
+                    date: '28 November, 2026',
+                    href: '#workstation-print-fleet',
+                    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+                    imageAlt: 'Hardware and network infrastructure setup'
+                },
+                {
+                    id: 'multi-region-db-routing',
+                    category: 'Cloud',
+                    title: 'Managed Database & Serverless Edge Integrations',
+                    summary: 'Connect web apps, portals, and payment webhooks to resilient cloud databases and low-latency edge deployments.',
+                    date: '22 November, 2026',
+                    href: '#multi-region-db-routing',
+                    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+                    imageAlt: 'Global cloud network and data routing'
+                },
+                {
+                    id: 'preview-pipelines-observability',
+                    category: 'DevOps',
+                    title: 'Automated Preview Builds, Rollbacks & Runtime Logs',
+                    summary: 'Verify every pull request on isolated preview URLs with structured error tracking and fast rollback protection.',
+                    date: '16 November, 2026',
+                    href: '#preview-pipelines-observability',
+                    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+                    imageAlt: 'Software deployment and code pipeline screen'
+                }
+            ];
+
+            let selectedCategory = 'All';
+
+            const dropdown = document.getElementById('croloftCategoryDropdown');
+            const triggerBtn = document.getElementById('croloftDropdownBtn');
+            const selectedText = document.getElementById('croloftDropdownSelected');
+            const menu = document.getElementById('croloftDropdownMenu');
+            const featuredSlot = document.getElementById('croloftFeaturedSlot');
+            const listSlot = document.getElementById('croloftListSlot');
+
+            function renderFeatured() {
+                featuredSlot.innerHTML = `
+                    <a class="croloft-featured-card" href="${FEATURED_UPDATE.href}">
+                        <div class="croloft-featured-media">
+                            <img class="croloft-featured-img" src="${FEATURED_UPDATE.image}" alt="${FEATURED_UPDATE.imageAlt}" loading="eager">
+                        </div>
+                        <h2 class="croloft-featured-title">${FEATURED_UPDATE.title}</h2>
+                        <p class="croloft-featured-summary">${FEATURED_UPDATE.summary}</p>
+                        <div class="croloft-meta-row">
+                            <span class="croloft-dept-tag">${FEATURED_UPDATE.category}</span>
+                            <span class="croloft-date-text">${FEATURED_UPDATE.date}</span>
+                        </div>
+                    </a>
+                `;
+            }
+
+            function renderMenu() {
+                menu.innerHTML = CATEGORIES.map((cat) => {
+                    const isSelected = cat.value === selectedCategory;
+                    return `
+                        <button
+                            type="button"
+                            class="croloft-dropdown-item ${isSelected ? 'is-selected' : ''}"
+                            role="option"
+                            aria-selected="${isSelected ? 'true' : 'false'}"
+                            data-value="${cat.value}"
+                        >
+                            <span>${cat.label}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                const currentObj = CATEGORIES.find((c) => c.value === selectedCategory) || CATEGORIES[0];
+                selectedText.textContent = currentObj.label;
+
+                menu.querySelectorAll('.croloft-dropdown-item').forEach((item) => {
+                    item.addEventListener('click', () => {
+                        selectedCategory = item.getAttribute('data-value');
+                        setDropdownOpen(false);
+                        renderMenu();
+                        renderList();
+                    });
+                });
+            }
+
+            function setDropdownOpen(open) {
+                dropdown.classList.toggle('is-open', open);
+                triggerBtn.setAttribute('aria-expanded', String(open));
+            }
+
+            function renderList() {
+                const filtered = selectedCategory === 'All'
+                    ? UPDATES
+                    : UPDATES.filter((u) => u.category === selectedCategory);
+
+                if (filtered.length === 0) {
+                    listSlot.innerHTML = `<div class="croloft-empty-state">No updates in this category yet.</div>`;
+                    return;
+                }
+
+                listSlot.innerHTML = filtered.map((item) => `
+                    <a class="croloft-row-card" href="${item.href}">
+                        <div class="croloft-row-media">
+                            <img class="croloft-row-img" src="${item.image}" alt="${item.imageAlt}" loading="lazy">
+                        </div>
+                        <div class="croloft-row-body">
+                            <h3 class="croloft-row-title">${item.title}</h3>
+                            <p class="croloft-row-summary">${item.summary}</p>
+                            <div class="croloft-meta-row">
+                                <span class="croloft-dept-tag">${item.category}</span>
+                                <span class="croloft-date-text">${item.date}</span>
+                            </div>
+                        </div>
+                    </a>
+                `).join('');
+            }
+
+            triggerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = dropdown.classList.contains('is-open');
+                setDropdownOpen(!isOpen);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!dropdown.contains(e.target)) {
+                    setDropdownOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    setDropdownOpen(false);
+                }
+            });
+
+            renderFeatured();
+            renderMenu();
+            renderList();
+        })();
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

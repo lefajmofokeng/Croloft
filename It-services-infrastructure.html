@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    
+    <title>Cronos</title>
+
+    <!-- WEB TAB ICON -->
+    <link rel="icon" type="image/png" href="thumbnails/top-1.png">
+
+    <script src="header.js" defer></script>
+    <script src="footer.js" defer></script> 
+
+<style>
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:800; font-style:normal; font-display:swap; }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Circular Std', sans-serif;
+}
+</style>
+
+</head>
+<body>
+
+  <cronos-header></cronos-header>
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  .it-global-section {
+    --max-width: 1200px;
+    --accent-color: #1a1a1a;
+    --text-muted: #757575;
+    --card-bg: #f5f5f5;
+    --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    
+    background-color: #EAEAEA;
+    padding: 100px 0;
+    font-family: 'Circular Std', 'Inter', sans-serif;
+    overflow-x: hidden; /* Prevents horizontal scroll on the body */
+  }
+
+  /* Headline Layout - Centered 1200px */
+  .it-global-header {
+    max-width: var(--max-width);
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+  }
+
+  .it-global-label {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .it-global-h1 {
+    font-size: clamp(40px, 6vw, 54px);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+
+  .it-global-h1 span {
+    display: block;
+    color: var(--text-muted);
+  }
+
+  .it-global-h1 strong {
+    display: block;
+    color: var(--accent-color);
+  }
+
+  /* Card Slider - Bleeds to Right */
+  .it-global-slider-container {
+    /* Aligns start of cards with the 1200px margin */
+    padding-left: calc((100vw - var(--max-width)) / 2 + 20px);
+  }
+
+  /* Fallback for very wide screens */
+  @media (max-width: 1200px) {
+    .it-global-slider-container { padding-left: 20px; }
+  }
+
+  .it-global-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    padding-right: 100px; /* Space at the end */
+  }
+
+  .it-global-track::-webkit-scrollbar { display: none; }
+
+  /* Card Design */
+  .it-global-card {
+    flex: 0 0 420px;
+    height: 420px;
+    background-color: var(--card-bg);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit; 
+  }
+
+  /* Background Image Layer (Hover) */
+  .it-global-card-img {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: var(--transition);
+    z-index: 1;
+  }
+
+  .it-global-card-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.6));
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 2;
+  }
+
+  .it-global-card-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+  }
+
+  .it-global-card:hover {
+    color: #ffffff;
+  }
+
+  .it-global-card:hover .it-global-card-img {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .it-global-card:hover .it-global-card-overlay {
+    opacity: 1;
+  }
+
+  .it-global-card:hover .it-global-meta {
+    color: rgba(255,255,255,0.8);
+  }
+
+  .it-global-tag {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .it-global-card-title {
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .it-global-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  .it-global-meta {
+    color: var(--text-muted);
+    transition: var(--transition);
+  }
+
+  /* Navigation */
+  .it-global-nav {
+    max-width: var(--max-width);
+    margin: 60px auto 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 12px; justify-content: end;
+  }
+
+  .it-global-btn {
+    width: 45px;
+    height: 45px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background: transparent; 
+  }
+
+  .it-global-btn-prev { background: #d5d5d5; }
+  .it-global-btn-next { background: #d5d5d5; }
+
+  .it-global-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  /* Mobile Fixes */
+  @media (max-width: 768px) {
+    .it-global-card { flex: 0 0 85vw; height: 450px; }
+    .it-global-h1 { font-size: 36px; }
+  }
+</style>
+
+<section class="it-global-section">
+  <header class="it-global-header">
+    <div class="it-global-label">+ Newsroom</div>
+    <h1 class="it-global-h1">
+      <span style="color: #000;">Latest News</span>
+    </h1>
+  </header>
+
+  <div class="it-global-slider-container">
+    <div class="it-global-track" id="itTrack">
+      
+      <div class="it-global-card">
+        <div class="it-global-card-img" style="background-image: url('thumbnails/pexels-alp-mmiy-2147670381-29822392.jpg');"></div>
+        <div class="it-global-card-overlay"></div>
+        <div class="it-global-card-content">
+          <div>
+            <span class="it-global-tag">NEWS</span>
+            <h3 class="it-global-card-title">Global IT infrastructure expands across South Africa</h3>
+          </div>
+          <div class="it-global-footer">
+            <span class="it-global-meta">February 13, 2026</span>
+            <span class="it-global-meta">4 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="it-global-card">
+        <div class="it-global-card-img" style="background-image: url('thumbnails/pexels-googledeepmind-17484975.jpg');"></div>
+        <div class="it-global-card-overlay"></div>
+        <div class="it-global-card-content">
+          <div>
+            <span class="it-global-tag">NEWS</span>
+            <h3 class="it-global-card-title">Hybrid cloud solutions reaching 100+ active enterprise clients</h3>
+          </div>
+          <div class="it-global-footer">
+            <span class="it-global-meta">February 10, 2026</span>
+            <span class="it-global-meta">6 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="it-global-card">
+        <div class="it-global-card-img" style="background-image: url('thumbnails/pexels-theo-decker-5447398.jpg');"></div>
+        <div class="it-global-card-overlay"></div>
+        <div class="it-global-card-content">
+          <div>
+            <span class="it-global-tag">TECH</span>
+            <h3 class="it-global-card-title">Next-gen cybersecurity corridor connects London & Johannesburg</h3>
+          </div>
+          <div class="it-global-footer">
+            <span class="it-global-meta">February 05, 2026</span>
+            <span class="it-global-meta">5 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="it-global-card">
+        <div class="it-global-card-img" style="background-image: url('thumbnails/pexels-divinetechygirl-1181318.jpg');"></div>
+        <div class="it-global-card-overlay"></div>
+        <div class="it-global-card-content">
+          <div>
+            <span class="it-global-tag">AI</span>
+            <h3 class="it-global-card-title">Automating multipurpose IT workflows for global scale</h3>
+          </div>
+          <div class="it-global-footer">
+            <span class="it-global-meta">January 28, 2026</span>
+            <span class="it-global-meta">8 min read</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="it-global-nav">
+    <button class="it-global-btn it-global-btn-prev" onclick="scrollSlider(-444)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    </button>
+    <button class="it-global-btn it-global-btn-next" onclick="scrollSlider(444)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+    
+  </div>
+</section>
+
+<script>
+  function scrollSlider(amount) {
+    const track = document.getElementById('itTrack');
+    track.scrollBy({ left: amount, behavior: 'smooth' });
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronos Tech Directory Navigation</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3f3f4;
+        }
+    </style>
+</head>
+<body>
+    <cronos-tech-directory-nav></cronos-tech-directory-nav>
+
+    <script>
+        class CronosTechDirectoryNav extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            get CONTENT() {
+                return {
+                    brandTitle: 'IT Services & Infrastructure',
+                    tagline: 'Ship faster. Scale cleanly.',
+                    columns: [
+                        {
+                            heading: 'Explore Tech',
+                            primaryLinks: [
+                                { label: 'Explore All Tech', href: '#tech-all' },
+                                { label: 'Web & Mobile Apps', href: '#web-mobile-apps' },
+                                { label: 'SaaS & Multi-Tenant', href: '#saas-platforms' },
+                                { label: 'HYPE Storefronts', href: '#hype-commerce' },
+                                { label: 'Vetted Hiring', href: '#vetted-hiring' },
+                                { label: 'Pulse Telemetry', href: '#pulse-telemetry' },
+                                { label: 'Campus & SIS Suite', href: '#campus-sis' },
+                                { label: 'UI Component Library', href: '#ui-components' }
+                            ],
+                            secondaryLinks: [
+                                { label: 'Compare Platforms', href: '#compare-platforms' },
+                                { label: 'Migrate from Legacy Stack', href: '#migrate-stack' }
+                            ]
+                        },
+                        {
+                            heading: 'Build & Deploy',
+                            primaryLinks: [
+                                { label: 'Custom Builds', href: '#custom-builds' },
+                                { label: 'Stack Advisor', href: '#stack-advisor' },
+                                { label: 'Cloud & Hardware Add-ons', href: '#cloud-addons' },
+                                { label: 'Managed Upgrades', href: '#managed-upgrades' },
+                                { label: 'Hardware Trade & Repair', href: '#hardware-repair' },
+                                { label: 'Flexible Retainers', href: '#retainers' },
+                                { label: 'Workspace Onboarding', href: '#onboarding' }
+                            ],
+                            secondaryLinks: []
+                        },
+                        {
+                            heading: 'More from Cronos',
+                            primaryLinks: [
+                                { label: 'IT & System Support', href: '#it-support' },
+                                { label: 'Security & Hardening', href: '#security-hardening' },
+                                { label: 'Go & Next.js Runtime', href: '#go-nextjs-runtime' },
+                                { label: 'AI & Gemini Integrations', href: '#ai-integrations' },
+                                { label: 'Developer Tools', href: '#dev-tools' },
+                                { label: 'Cronos Studio', href: '#cronos-studio' },
+                                { label: 'Supabase & Cloud Sync', href: '#cloud-sync' },
+                                { label: 'Cronos for Business', href: '#cronos-business' },
+                                { label: 'TVET & Campus Tech', href: '#campus-tech' },
+                                { label: 'Enterprise Operations', href: '#enterprise-ops' }
+                            ],
+                            secondaryLinks: []
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            render() {
+                const { brandTitle, tagline, columns } = this.CONTENT;
+
+                const columnsHtml = columns.map((col, idx) => {
+                    const isPrimaryCol = idx === 0;
+                    const primaryItems = col.primaryLinks.map(link => `
+                        <li class="cronos-td-item ${isPrimaryCol ? 'cronos-td-item--lg' : 'cronos-td-item--sm'}">
+                            <a class="cronos-td-link" href="${link.href}">${link.label}</a>
+                        </li>
+                    `).join('');
+
+                    const secondaryItems = col.secondaryLinks && col.secondaryLinks.length
+                        ? `<ul class="cronos-td-list cronos-td-list--secondary">
+                               ${col.secondaryLinks.map(link => `
+                                   <li class="cronos-td-item cronos-td-item--xs">
+                                       <a class="cronos-td-link" href="${link.href}">${link.label}</a>
+                                   </li>
+                               `).join('')}
+                           </ul>`
+                        : '';
+
+                    return `
+                        <div class="cronos-td-col">
+                            <h3 class="cronos-td-col-heading">${col.heading}</h3>
+                            <ul class="cronos-td-list">
+                                ${primaryItems}
+                            </ul>
+                            ${secondaryItems}
+                        </div>
+                    `;
+                }).join('');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #f3f3f4;
+                        color: #1d1e22;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .cronos-td-root,
+                    .cronos-td-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .cronos-td-root {
+                        width: 100%;
+                        background-color: #f3f3f4;
+                        padding: clamp(52px, 6.5vw, 88px) clamp(24px, 5vw, 64px) clamp(64px, 7.5vw, 96px) clamp(24px, 5vw, 64px);
+                    }
+
+                     .cronos-td-container {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        padding: 0 20px;
+                    }
+
+                    .cronos-td-top-bar {
+                        display: flex;
+                        align-items: baseline;
+                        justify-content: space-between;
+                        gap: 24px;
+                        margin-bottom: clamp(32px, 4vw, 48px);
+                    }
+
+                    .cronos-td-brand {
+                        margin: 0;
+                        font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+                        font-weight: 600;
+                        line-height: 1.08;
+                        letter-spacing: -0.028em;
+                        color: #1d1e22;
+                    }
+
+                    .cronos-td-tagline {
+                        margin: 0;
+                        font-size: 1rem;
+                        font-weight: 400;
+                        color: #6f747d;
+                        white-space: nowrap;
+                    }
+
+                    .cronos-td-grid {
+                        display: grid;
+                        grid-template-columns: minmax(210px, 1.15fr) minmax(170px, 0.9fr) minmax(200px, 1.1fr);
+                        gap: clamp(32px, 5vw, 72px);
+                        align-items: start;
+                    }
+
+                    .cronos-td-col-heading {
+                        margin: 0 0 14px 0;
+                        font-size: 0.8rem;
+                        font-weight: 400;
+                        line-height: 1.3;
+                        color: #6f747d;
+                    }
+
+                    .cronos-td-list {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        display: flex;
+                        flex-direction: column;
+                    }
+
+                    .cronos-td-list--secondary {
+                        margin-top: 22px;
+                    }
+
+                    .cronos-td-item--lg {
+                        margin-bottom: 7px;
+                        font-size: clamp(1.12rem, 1.45vw, 1.7rem);
+                        font-weight: 600;
+                        line-height: 1.24;
+                        letter-spacing: -0.02em;
+                    }
+
+                    .cronos-td-item--sm {
+                        margin-bottom: 9px;
+                        font-size: 1.1rem;
+                        font-weight: 500;
+                        line-height: 1.35;
+                        letter-spacing: -0.01em;
+                    }
+
+                    .cronos-td-item--xs {
+                        margin-bottom: 7px;
+                        font-size: 0.8rem;
+                        font-weight: 400;
+                        line-height: 1.35;
+                    }
+
+                    .cronos-td-link {
+                        color: #1d1e22;
+                        text-decoration: none;
+                        transition: color 0.16s ease;
+                    }
+
+                    .cronos-td-item--xs .cronos-td-link {
+                        color: #2b2e35;
+                    }
+
+                    .cronos-td-link:hover,
+                    .cronos-td-link:focus-visible {
+                        color: #0091ff;
+                        text-decoration: underline;
+                        text-underline-offset: 3px;
+                        outline: none;
+                    }
+
+                    @media (max-width: 780px) {
+                        .cronos-td-top-bar {
+                            flex-direction: column;
+                            gap: 6px;
+                            margin-bottom: 28px;
+                        }
+
+                        .cronos-td-tagline {
+                            white-space: normal;
+                        }
+
+                        .cronos-td-grid {
+                            grid-template-columns: 1fr;
+                            gap: 32px;
+                        }
+                    }
+                </style>
+
+                <nav class="cronos-td-root" aria-label="Cronos technology directory">
+                    <div class="cronos-td-container">
+                        <div class="cronos-td-top-bar">
+                            <h2 class="cronos-td-brand">${brandTitle}</h2>
+                            <p class="cronos-td-tagline">${tagline}</p>
+                        </div>
+
+                        <div class="cronos-td-grid">
+                            ${columnsHtml}
+                        </div>
+                    </div>
+                </nav>
+                `;
+            }
+        }
+
+        if (!customElements.get('cronos-tech-directory-nav')) {
+            customElements.define('cronos-tech-directory-nav', CronosTechDirectoryNav);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<cronos-footer></cronos-footer>

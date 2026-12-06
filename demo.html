@@ -26,6 +26,34 @@
 
   <cronos-header></cronos-header>
 
+  <!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    
+    <title>Start a Project with Croloft</title>
+
+    <link rel="icon" type="image/png" href="thumbnails/top-1.png">
+
+    <style>
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:700; font-style:normal; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:800; font-style:normal; font-display:swap; }
+      @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:900; font-style:normal; font-display:swap; }
+    </style>
+    
+    <script src="header.js" defer></script>
+    <script src="footer.js" defer></script> 
+</head>
+<body>
+
+  <cronos-header></cronos-header>
+
   <style>
     /* Global System Resets */
     *, *::before, *::after {
@@ -88,13 +116,13 @@
       font-size: 1.15rem;
       line-height: 1.6;
       color: var(--cronos-text-secondary);
-      max-width: 540px;
-      margin: 0 auto 48px auto;
+      max-width: 580px;
+      margin: 0 auto 40px auto;
     }
 
     .cronos-console-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto;
       overflow: visible; /* Dropdown visibility parent clearance */
     }
@@ -118,7 +146,9 @@
     }
 
     .cronos-init-wrapper {
-      padding: 24px; width: 100%; max-width: 800px;
+      padding: 24px;
+      width: 100%;
+      max-width: 800px;
     }
 
     .cronos-input-field {
@@ -207,9 +237,37 @@
       letter-spacing: 0.04em;
     }
 
-    .cronos-text-input {
+    /* Helper Info Box */
+    .cronos-helper-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background-color: #f0f6fc;
+      border: 1px solid #d4e8fa;
+      color: #2c4357;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 2px;
+      animation: cronosSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cronos-helper-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--cronos-accent);
+    }
+
+    .cronos-helper-text strong {
+      color: var(--cronos-text-primary);
+      font-weight: 600;
+    }
+
+    .cronos-text-input,
+    .cronos-textarea-input {
       width: 100%;
-      padding: 14px;
+      padding: 14px 18px;
       font-size: 0.95rem;
       border: 1px solid var(--cronos-border);
       background-color: var(--cronos-input-bg);
@@ -220,7 +278,14 @@
       transition: all 0.15s ease;
     }
 
-    .cronos-text-input:focus {
+    .cronos-textarea-input {
+      border-radius: 20px;
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .cronos-text-input:focus,
+    .cronos-textarea-input:focus {
       border-color: var(--cronos-accent);
       background-color: var(--cronos-surface);
     }
@@ -276,7 +341,7 @@
       border-radius: 16px;
       box-shadow: 0 8px 32px rgba(0,0,0,0.08);
       z-index: 100;
-      max-height: none; /* Opens fully downward showing all options */
+      max-height: none;
       overflow-y: auto;
       display: none;
     }
@@ -333,8 +398,19 @@
     .cronos-success-desc {
       font-size: 0.95rem;
       color: var(--cronos-text-secondary);
-      max-width: 360px;
+      max-width: 420px;
+      margin: 0 auto 20px auto;
+    }
+
+    .cronos-success-meta {
+      max-width: 420px;
       margin: 0 auto;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background-color: var(--cronos-input-bg);
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--cronos-text-secondary);
     }
 
     @keyframes cronosSlideUp {
@@ -374,9 +450,9 @@
 
   <main class="cronos-main">
     <div class="cronos-hero-container">
-      <h1 class="cronos-title">Request a demo <br> for Croloft Modules</h1>
+      <h1 class="cronos-title">Start a project <br> with Croloft</h1>
       <p class="cronos-subtitle">
-        Book a personalized demonstration to see Croloft strategies and solutions in action.
+        Choose how you want to start—request a demo, ask for a quote or evaluation, book a call or in-person consultation, or scope a custom build.
       </p>
 
       <div id="cronos-protocol-wrapper">
@@ -384,21 +460,22 @@
 
         <div style="max-width: 920px; text-align: left; margin: 0 auto; padding: 0 20px 50px 20px; font-family: inherit; font-size: 0.9rem; line-height: 1.6; color: #555555;">
           <p style="margin-bottom: 12px;">
-            <strong>01. Scope of Authorized Use:</strong> Environments provisioned through this console are intended strictly for evaluation and structural review. Production deployment, commercial exploitation, or reverse-engineering of compiled custom component modules within the sandbox is explicitly prohibited.
+            <strong>01. Scope of Authorized Use:</strong> Demos, evaluations, quotes, and consultations submitted through this console are used to scope technical and commercial work accurately. Unauthorized reproduction or commercial use of evaluation assets prior to agreement is prohibited.
           </p>
           <p style="margin-bottom: 12px;">
-            <strong>02. Infrastructure Isolation:</strong> Demo pipelines run on ephemeral virtual infrastructure. Automated telemetry data, configuration maps, and input logs generated during runtime are processed cleanly for quality auditing and are handled in compliance with regional data security policies.
+            <strong>02. Project Context &amp; Privacy:</strong> Project IDs, technical briefs, and contact details provided here are handled confidentially to route your request to the right Croloft engineering or delivery track.
           </p>
           <p style="margin-bottom: 24px;">
-            <strong>03. Intellectual Property & Design:</strong> All interface layouts, high-contrast typography styling, plain namespaced CSS architectures, and specialized system components remain the exclusive intellectual property of Cronos. Access tokens expire automatically post-compilation.
+            <strong>03. Intellectual Property &amp; Design:</strong> All interface layouts, high-contrast typography styling, plain namespaced CSS architectures, and specialized system components remain the intellectual property of Cronos &amp; Croloft unless otherwise defined in a project agreement.
           </p>
 
           <label style="display: flex; align-items: flex-start; gap: 8px; color: #111111; cursor: pointer;">
             <input type="checkbox" id="protocol-checkbox" onchange="handleProtocolAgreement(this)" style="margin-top: 4px;">
-            <span>I acknowledge the Cronos Sandbox Operational Protocol and authorize the provision of cloud infrastructure.</span>
+            <span>I acknowledge the Croloft &amp; Cronos intake terms and authorize proceeding with my request.</span>
           </label>
         </div>
       </div>
+
       <div class="cronos-console-box">
         
         <div id="stage-email" class="cronos-init-wrapper">
@@ -410,8 +487,8 @@
               placeholder="Enter your professional email" 
               required
             >
-            <button class="cronos-primary-btn" onclick="goToConfig()">
-              Request Demo Access
+            <button type="button" class="cronos-primary-btn" onclick="goToConfig()">
+              Continue
               <svg class="cronos-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -422,38 +499,40 @@
 
         <div id="stage-config" class="cronos-config-pane" style="display: none;">
           <div class="cronos-pane-header">
-            <h3 class="cronos-pane-title">Configure Sandbox Environment</h3>
-            <p class="cronos-pane-desc">Identify the precise engineering application track you want to observe.</p>
+            <h3 class="cronos-pane-title" id="config-pane-title">Configure Your Request</h3>
+            <p class="cronos-pane-desc" id="config-pane-desc">Select what you need and fill in the relevant details so we know how to help.</p>
           </div>
           
           <form onsubmit="submitConsole(event)">
+            <!-- Request Type Dropdown + Dynamic Helper Info -->
             <div class="cronos-field-group">
-              <label class="cronos-field-label">Primary Solution Interest</label>
-              
-              <div class="cronos-custom-select-container" id="custom-select-container">
-                <div class="cronos-custom-select-trigger is-placeholder" id="select-trigger" onclick="toggleCustomDropdown(event)">
-                  <span id="select-trigger-text">Choose pipeline framework...</span>
+              <label class="cronos-field-label">Request Type</label>
+              <div class="cronos-custom-select-container" data-dropdown="request-type">
+                <div class="cronos-custom-select-trigger is-placeholder" id="request-type-trigger" onclick="toggleCustomDropdown(event, this)">
+                  <span class="cronos-trigger-text">Choose request type...</span>
                   <svg class="cronos-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
                 </div>
-                <div class="cronos-custom-options-dropdown" id="options-dropdown">
-                  <div class="cronos-custom-option" data-value="web-app" onclick="selectCustomOption(this)">Custom Web Application Ecosystems</div>
-                  <div class="cronos-custom-option" data-value="mobile-app" onclick="selectCustomOption(this)">Cross-Platform Mobile Applications</div>
-                  <div class="cronos-custom-option" data-value="infrastructure" onclick="selectCustomOption(this)">Managed Cloud Infrastructure & Tooling</div>
-                  <div class="cronos-custom-option" data-value="marketing" onclick="selectCustomOption(this)">Creative High-Conversion Digital Marketing Hubs</div>
-                  <div class="cronos-custom-option" data-value="ecommerce" onclick="selectCustomOption(this)">E-Commerce & Digital Storefronts</div>
-                  <div class="cronos-custom-option" data-value="ai-integration" onclick="selectCustomOption(this)">AI & Machine Learning Integrations</div>
-                  <div class="cronos-custom-option" data-value="custom-other" onclick="selectCustomOption(this)">Other (Please specify...)</div>
+                <div class="cronos-custom-options-dropdown">
+                  <div class="cronos-custom-option" data-value="demo" onclick="selectCustomOption(this)">Request a Demo</div>
+                  <div class="cronos-custom-option" data-value="quote-eval" onclick="selectCustomOption(this)">Project Quote or Evaluation</div>
+                  <div class="cronos-custom-option" data-value="consultation" onclick="selectCustomOption(this)">Consultation (Call or In-Person)</div>
+                  <div class="cronos-custom-option" data-value="custom-scope" onclick="selectCustomOption(this)">Custom Build / Retainer / SLA</div>
                 </div>
               </div>
-              
-              <input type="hidden" id="solution-type" required>
-            </div>
+              <input type="hidden" id="request-type">
 
-            <div id="custom-specification-group" class="cronos-field-group" style="display: none; animation: cronosSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
-              <label class="cronos-field-label">Specify your custom requirement</label>
-              <input type="text" id="custom-solution-text" class="cronos-text-input" placeholder="e.g., Custom Blockchain Dashboard">
+              <div class="cronos-helper-box" id="request-type-helper">
+                <svg class="cronos-helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <div class="cronos-helper-text" id="request-type-helper-text">
+                  <strong>Not sure which fits best?</strong> Pick <em>Consultation</em> if you don't yet know what you really want or how to get started—we help you map out your business and technical scope from scratch.
+                </div>
+              </div>
             </div>
 
             <div class="cronos-field-group">
@@ -461,8 +540,228 @@
               <input type="text" id="user-name" class="cronos-text-input" placeholder="e.g. Lefa Mofokeng" required>
             </div>
 
-            <button type="submit" class="cronos-primary-btn" style="width: 100%; margin-top: 8px;">
-              Initialize Demo Sandbox
+            <!-- =================================================== -->
+            <!-- 1. DEMO OPTIONS                                     -->
+            <!-- =================================================== -->
+            <div id="panel-demo" class="cronos-mode-panel" style="display: none;">
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Demo Format</label>
+                <div class="cronos-custom-select-container" data-dropdown="demo-format">
+                  <div class="cronos-custom-select-trigger is-placeholder" onclick="toggleCustomDropdown(event, this)">
+                    <span class="cronos-trigger-text">Choose demo option...</span>
+                    <svg class="cronos-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="cronos-custom-options-dropdown">
+                    <div class="cronos-custom-option" data-value="live-walkthrough" onclick="selectCustomOption(this)">Live Guided Walkthrough (Screen &amp; Q&amp;A)</div>
+                    <div class="cronos-custom-option" data-value="interactive-sandbox" onclick="selectCustomOption(this)">Interactive Sandbox Preview Link</div>
+                    <div class="cronos-custom-option" data-value="tailored-usecase" onclick="selectCustomOption(this)">Tailored Demo Using My Business Workflow</div>
+                    <div class="cronos-custom-option" data-value="recorded-overview" onclick="selectCustomOption(this)">Recorded Walkthrough + Architecture Notes</div>
+                  </div>
+                </div>
+                <input type="hidden" id="demo-format">
+                <div class="cronos-helper-box">
+                  <svg class="cronos-helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                  <div class="cronos-helper-text">
+                    Choose <strong>Tailored Demo</strong> if you want us to mirror your actual checkout, POS stock flow, portal, or customer journey during the preview.
+                  </div>
+                </div>
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Solution or App to Demo</label>
+                <div class="cronos-custom-select-container" data-dropdown="solution-type">
+                  <div class="cronos-custom-select-trigger is-placeholder" onclick="toggleCustomDropdown(event, this)">
+                    <span class="cronos-trigger-text">Choose Croloft solution...</span>
+                    <svg class="cronos-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="cronos-custom-options-dropdown">
+                    <div class="cronos-custom-option" data-value="web-app" onclick="selectCustomOption(this)">Custom Web Application Ecosystems</div>
+                    <div class="cronos-custom-option" data-value="ecommerce" onclick="selectCustomOption(this)">E-Commerce &amp; Storefront Builders (HYPE)</div>
+                    <div class="cronos-custom-option" data-value="pos-operations" onclick="selectCustomOption(this)">Multi-Tenant POS &amp; Stock Operations</div>
+                    <div class="cronos-custom-option" data-value="portal-admin" onclick="selectCustomOption(this)">Institutional &amp; Incubation Portals</div>
+                    <div class="cronos-custom-option" data-value="ai-integration" onclick="selectCustomOption(this)">AI Workflows &amp; Multi-Language Systems</div>
+                    <div class="cronos-custom-option" data-value="custom-other" onclick="selectCustomOption(this)">Other (Please specify...)</div>
+                  </div>
+                </div>
+                <input type="hidden" id="solution-type">
+              </div>
+
+              <div id="custom-specification-group" class="cronos-field-group" style="display: none; animation: cronosSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+                <label class="cronos-field-label">Specify your custom requirement</label>
+                <input type="text" id="custom-solution-text" class="cronos-text-input" placeholder="e.g., Custom Inventory &amp; Ordering Portal">
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Key Workflows or Questions for the Demo</label>
+                <input type="text" id="demo-focus" class="cronos-text-input" placeholder="e.g. Checkout flow, role permissions, reporting">
+              </div>
+            </div>
+
+            <!-- =================================================== -->
+            <!-- 2. PROJECT QUOTE OR EVALUATION                      -->
+            <!-- =================================================== -->
+            <div id="panel-quote-eval" class="cronos-mode-panel" style="display: none;">
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Request Focus</label>
+                <div class="cronos-custom-select-container" data-dropdown="qe-type">
+                  <div class="cronos-custom-select-trigger is-placeholder" onclick="toggleCustomDropdown(event, this)">
+                    <span class="cronos-trigger-text">Choose quote or evaluation...</span>
+                    <svg class="cronos-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="cronos-custom-options-dropdown">
+                    <div class="cronos-custom-option" data-value="project-quote" onclick="selectCustomOption(this)">Project Quote (Pricing &amp; Milestones)</div>
+                    <div class="cronos-custom-option" data-value="technical-evaluation" onclick="selectCustomOption(this)">Technical / Architecture Evaluation</div>
+                    <div class="cronos-custom-option" data-value="quote-and-evaluation" onclick="selectCustomOption(this)">Both Evaluation &amp; Project Quote</div>
+                  </div>
+                </div>
+                <input type="hidden" id="qe-type">
+                <div class="cronos-helper-box">
+                  <svg class="cronos-helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                  <div class="cronos-helper-text">
+                    <strong>Quote vs. Evaluation:</strong> A <em>Quote</em> breaks down phases, deliverables, and pricing. An <em>Evaluation</em> audits an existing app, codebase, or workflow to spot bottlenecks, risks, and upgrade paths before you commit to a full build.
+                  </div>
+                </div>
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Is This an Existing Project With Us or External?</label>
+                <div class="cronos-custom-select-container" data-dropdown="project-origin">
+                  <div class="cronos-custom-select-trigger is-placeholder" onclick="toggleCustomDropdown(event, this)">
+                    <span class="cronos-trigger-text">Select project origin...</span>
+                    <svg class="cronos-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="cronos-custom-options-dropdown">
+                    <div class="cronos-custom-option" data-value="existing-croloft" onclick="selectCustomOption(this)">Existing Project With Croloft</div>
+                    <div class="cronos-custom-option" data-value="external-project" onclick="selectCustomOption(this)">External / New Project</div>
+                  </div>
+                </div>
+                <input type="hidden" id="project-origin">
+              </div>
+
+              <div id="existing-project-id-group" class="cronos-field-group" style="display: none; animation: cronosSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+                <label class="cronos-field-label">Croloft Project ID</label>
+                <input type="text" id="croloft-project-id" class="cronos-text-input" placeholder="e.g. CRL-2026-042">
+                <div class="cronos-helper-box">
+                  <svg class="cronos-helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                  <div class="cronos-helper-text">
+                    Enter the <strong>Project ID</strong> from your Croloft brief, proposal, or handover reference so we can pull your current architecture and change history.
+                  </div>
+                </div>
+              </div>
+
+              <div id="external-project-group" class="cronos-field-group" style="display: none; animation: cronosSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+                <label class="cronos-field-label">Current URL, Repo, or System Summary</label>
+                <input type="text" id="external-project-ref" class="cronos-text-input" placeholder="e.g. Existing site URL, stack, or new build idea">
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Target Timeline &amp; Budget Band</label>
+                <input type="text" id="qe-timeline-budget" class="cronos-text-input" placeholder="e.g. 4–6 weeks, R25k–R60k or open to estimate">
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Scope, Bottlenecks, or Evaluation Goals</label>
+                <textarea id="qe-details" class="cronos-textarea-input" placeholder="What needs to be built, fixed, audited, or scoped?"></textarea>
+              </div>
+            </div>
+
+            <!-- =================================================== -->
+            <!-- 3. CONSULTATION (CALL OR IN-PERSON)                 -->
+            <!-- =================================================== -->
+            <div id="panel-consultation" class="cronos-mode-panel" style="display: none;">
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Consultation Mode</label>
+                <div class="cronos-custom-select-container" data-dropdown="consult-mode">
+                  <div class="cronos-custom-select-trigger is-placeholder" onclick="toggleCustomDropdown(event, this)">
+                    <span class="cronos-trigger-text">Choose Call or In-Person...</span>
+                    <svg class="cronos-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="cronos-custom-options-dropdown">
+                    <div class="cronos-custom-option" data-value="call" onclick="selectCustomOption(this)">Call (Voice / Video Call)</div>
+                    <div class="cronos-custom-option" data-value="in-person" onclick="selectCustomOption(this)">In-Person Session</div>
+                  </div>
+                </div>
+                <input type="hidden" id="consult-mode">
+                <div class="cronos-helper-box">
+                  <svg class="cronos-helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                  <div class="cronos-helper-text">
+                    <strong>How consultations work:</strong> Ideal if you don't yet know what you really want, how to get started, or what the full scope of your business needs—we help you clarify goals, define practical phases, and pick the right first step.
+                  </div>
+                </div>
+              </div>
+
+              <div id="consult-location-group" class="cronos-field-group" style="display: none; animation: cronosSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+                <label class="cronos-field-label">Preferred In-Person Location / Area</label>
+                <input type="text" id="consult-location" class="cronos-text-input" placeholder="e.g. Phuthaditjhaba / QwaQwa or your office address">
+              </div>
+
+              <div id="consult-call-group" class="cronos-field-group" style="display: none; animation: cronosSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+                <label class="cronos-field-label">Phone / Call Contact (Optional)</label>
+                <input type="text" id="consult-phone" class="cronos-text-input" placeholder="e.g. +27 ... or video meeting preference">
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Preferred Day &amp; Time Window</label>
+                <input type="text" id="consult-slot" class="cronos-text-input" placeholder="e.g. Thursday between 10:00 and 14:00 SAST">
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Where Are You Getting Stuck or Unsure?</label>
+                <textarea id="consult-agenda" class="cronos-textarea-input" placeholder="Even if you only have a rough idea or an operational headache, share it here so we can guide the session..."></textarea>
+              </div>
+            </div>
+
+            <!-- =================================================== -->
+            <!-- 4. CUSTOM BUILD / RETAINER / SLA                    -->
+            <!-- =================================================== -->
+            <div id="panel-custom-scope" class="cronos-mode-panel" style="display: none;">
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Engagement Structure</label>
+                <div class="cronos-custom-select-container" data-dropdown="custom-engagement">
+                  <div class="cronos-custom-select-trigger is-placeholder" onclick="toggleCustomDropdown(event, this)">
+                    <span class="cronos-trigger-text">Choose engagement type...</span>
+                    <svg class="cronos-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="cronos-custom-options-dropdown">
+                    <div class="cronos-custom-option" data-value="end-to-end-build" onclick="selectCustomOption(this)">End-to-End Custom Platform Build</div>
+                    <div class="cronos-custom-option" data-value="monthly-retainer" onclick="selectCustomOption(this)">Ongoing Monthly Retainer &amp; Support</div>
+                    <div class="cronos-custom-option" data-value="white-label-rollout" onclick="selectCustomOption(this)">Multi-Tenant / White-Label Rollout</div>
+                  </div>
+                </div>
+                <input type="hidden" id="custom-engagement">
+                <div class="cronos-helper-box">
+                  <svg class="cronos-helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                  <div class="cronos-helper-text">
+                    Best when your direction is clear and you need dedicated engineering for a bespoke system, continuous feature/IT support, or multi-branch/multi-client deployment.
+                  </div>
+                </div>
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Integrations, Payments, or Stack Needs</label>
+                <input type="text" id="custom-integrations" class="cronos-text-input" placeholder="e.g. PayFast, Supabase/Firebase, POS hardware, APIs">
+              </div>
+
+              <div class="cronos-field-group">
+                <label class="cronos-field-label">Project Brief &amp; Success Outcomes</label>
+                <textarea id="custom-brief" class="cronos-textarea-input" placeholder="Describe the problem, target users, and launch expectations..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="config-submit-btn" class="cronos-primary-btn" style="width: 100%; margin-top: 8px;">
+              Submit Request
             </button>
           </form>
         </div>
@@ -473,10 +772,11 @@
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <h3 class="cronos-success-heading">Pipeline Instantiated</h3>
+          <h3 class="cronos-success-heading" id="success-heading">Request Logged</h3>
           <p class="cronos-success-desc">
-            Thank you, <span id="display-name" style="font-weight: 600;"></span>. We've routed your architecture preferences. A secure preview link is heading to <span id="display-email" style="font-weight: 600; color: var(--cronos-accent);"></span>.
+            Thank you, <span id="display-name" style="font-weight: 600;"></span>. We've logged your request and will follow up at <span id="display-email" style="font-weight: 600; color: var(--cronos-accent);"></span>.
           </p>
+          <div class="cronos-success-meta" id="display-meta"></div>
         </div>
 
       </div>
@@ -484,7 +784,46 @@
   </main>
 
   <script>
-    // Initialize standard interlocking blocker sequence states
+    const REQUEST_TYPE_INFO = {
+      '': {
+        html: '<strong>Not sure which fits best?</strong> Pick <em>Consultation</em> if you don\'t yet know what you really want or how to get started—we help you map out your business and technical scope from scratch.',
+        title: 'Configure Your Request',
+        desc: 'Select a request type above to see tailored options and a quick explanation.',
+        cta: 'Submit Request',
+        successHeading: 'Request Logged'
+      },
+      'demo': {
+        html: '<strong>Demo Request:</strong> Best when you want to see Croloft apps, storefronts, POS, or portals in action before deciding on a build or quote.',
+        title: 'Configure Demo Request',
+        desc: 'Choose how you want to experience the demo and what workflows you want to focus on.',
+        cta: 'Initialize Demo Request',
+        successHeading: 'Demo Request Logged'
+      },
+      'quote-eval': {
+        html: '<strong>Quote or Evaluation:</strong> Get pricing and milestones, or ask us to evaluate an existing Croloft project (using your <em>Project ID</em>) or an external system.',
+        title: 'Project Quote or Evaluation',
+        desc: 'Tell us whether this is an existing Croloft project or an external build so we can scope accurately.',
+        cta: 'Submit Quote / Evaluation Request',
+        successHeading: 'Quote / Evaluation Logged'
+      },
+      'consultation': {
+        html: '<strong>Consultation (Call or In-Person):</strong> Built for clients who aren\'t sure what they really want, don\'t know how to get started, or aren\'t clear on their business scope yet—we help you untangle it and plan next steps.',
+        title: 'Schedule Consultation',
+        desc: 'Choose a call or an in-person session and tell us where you\'d like guidance.',
+        cta: 'Request Consultation',
+        successHeading: 'Consultation Request Logged'
+      },
+      'custom-scope': {
+        html: '<strong>Custom Build / Retainer / SLA:</strong> For tailored software/UI builds, ongoing monthly support/retainers, or multi-tenant rollouts with specific integrations.',
+        title: 'Custom Build, Retainer or SLA',
+        desc: 'Share your engagement model, integration needs, and project goals.',
+        cta: 'Submit Custom Request',
+        successHeading: 'Custom Request Logged'
+      }
+    };
+
+    let activeRequestType = '';
+
     document.addEventListener("DOMContentLoaded", function() {
       const consoleBox = document.querySelector('.cronos-console-box');
       if (consoleBox) {
@@ -503,13 +842,43 @@
       }
     }
 
+    function applyRequestType(typeKey) {
+      activeRequestType = typeKey || '';
+      const info = REQUEST_TYPE_INFO[activeRequestType] || REQUEST_TYPE_INFO[''];
+
+      const helperEl = document.getElementById('request-type-helper-text');
+      if (helperEl) {
+        helperEl.innerHTML = info.html;
+      }
+
+      document.getElementById('config-pane-title').textContent = info.title;
+      document.getElementById('config-pane-desc').textContent = info.desc;
+      document.getElementById('config-submit-btn').textContent = info.cta;
+
+      document.querySelectorAll('.cronos-mode-panel').forEach((panel) => {
+        panel.style.display = 'none';
+      });
+
+      if (activeRequestType) {
+        const panel = document.getElementById('panel-' + activeRequestType);
+        if (panel) {
+          panel.style.display = 'block';
+        }
+      }
+    }
+
     function goToConfig() {
+      const checkbox = document.getElementById('protocol-checkbox');
+      if (checkbox && !checkbox.checked) {
+        checkbox.checked = true;
+        handleProtocolAgreement(checkbox);
+      }
+
       const emailInput = document.getElementById('user-email');
       if (emailInput.checkValidity() && emailInput.value.trim() !== "") {
         document.getElementById('stage-email').style.display = 'none';
         document.getElementById('stage-config').style.display = 'block';
-        
-        // Hide the entire operational protocol writing block as requested
+
         const protocolWrapper = document.getElementById('cronos-protocol-wrapper');
         if (protocolWrapper) {
           protocolWrapper.style.display = 'none';
@@ -520,69 +889,227 @@
     }
 
     /* Custom Dropdown Shell State Operations */
-    function toggleCustomDropdown(event) {
+    function toggleCustomDropdown(event, triggerEl) {
       event.stopPropagation();
-      document.getElementById('custom-select-container').classList.toggle('is-open');
+      const container = triggerEl.closest('.cronos-custom-select-container');
+      const wasOpen = container.classList.contains('is-open');
+      closeAllCustomDropdowns();
+      if (!wasOpen) {
+        container.classList.add('is-open');
+      }
+    }
+
+    function closeAllCustomDropdowns() {
+      document.querySelectorAll('.cronos-custom-select-container.is-open').forEach((c) => {
+        c.classList.remove('is-open');
+      });
     }
 
     function selectCustomOption(element) {
+      const container = element.closest('.cronos-custom-select-container');
+      const fieldKey = container.getAttribute('data-dropdown');
       const selectedValue = element.getAttribute('data-value');
       const selectedText = element.textContent;
-      
-      document.getElementById('solution-type').value = selectedValue;
-      
-      const trigger = document.getElementById('select-trigger');
-      document.getElementById('select-trigger-text').textContent = selectedText;
+
+      const hiddenInput = document.getElementById(fieldKey);
+      if (hiddenInput) hiddenInput.value = selectedValue;
+
+      const trigger = container.querySelector('.cronos-custom-select-trigger');
+      trigger.querySelector('.cronos-trigger-text').textContent = selectedText;
       trigger.classList.remove('is-placeholder');
 
-      document.querySelectorAll('.cronos-custom-option').forEach(opt => opt.classList.remove('is-selected'));
+      container.querySelectorAll('.cronos-custom-option').forEach((opt) => opt.classList.remove('is-selected'));
       element.classList.add('is-selected');
 
-      const customGroup = document.getElementById('custom-specification-group');
-      const customInput = document.getElementById('custom-solution-text');
-      
-      if (selectedValue === 'custom-other') {
-        customGroup.style.display = 'flex';
-        customInput.setAttribute('required', 'required');
-        customInput.focus();
-      } else {
-        customGroup.style.display = 'none';
-        customInput.removeAttribute('required');
+      if (fieldKey === 'request-type') {
+        applyRequestType(selectedValue);
       }
 
-      document.getElementById('custom-select-container').classList.remove('is-open');
+      if (fieldKey === 'solution-type') {
+        const customGroup = document.getElementById('custom-specification-group');
+        const customInput = document.getElementById('custom-solution-text');
+        if (selectedValue === 'custom-other') {
+          customGroup.style.display = 'flex';
+          customInput.setAttribute('required', 'required');
+          customInput.focus();
+        } else {
+          customGroup.style.display = 'none';
+          customInput.removeAttribute('required');
+        }
+      }
+
+      if (fieldKey === 'project-origin') {
+        const existingGroup = document.getElementById('existing-project-id-group');
+        const existingInput = document.getElementById('croloft-project-id');
+        const externalGroup = document.getElementById('external-project-group');
+
+        if (selectedValue === 'existing-croloft') {
+          existingGroup.style.display = 'flex';
+          existingInput.setAttribute('required', 'required');
+          externalGroup.style.display = 'none';
+          existingInput.focus();
+        } else {
+          existingGroup.style.display = 'none';
+          existingInput.removeAttribute('required');
+          externalGroup.style.display = 'flex';
+        }
+      }
+
+      if (fieldKey === 'consult-mode') {
+        const locGroup = document.getElementById('consult-location-group');
+        const locInput = document.getElementById('consult-location');
+        const callGroup = document.getElementById('consult-call-group');
+
+        if (selectedValue === 'in-person') {
+          locGroup.style.display = 'flex';
+          locInput.setAttribute('required', 'required');
+          callGroup.style.display = 'none';
+          locInput.focus();
+        } else {
+          locGroup.style.display = 'none';
+          locInput.removeAttribute('required');
+          callGroup.style.display = 'flex';
+        }
+      }
+
+      container.classList.remove('is-open');
     }
 
     window.addEventListener('click', function() {
-      document.getElementById('custom-select-container').classList.remove('is-open');
+      closeAllCustomDropdowns();
     });
 
     function submitConsole(event) {
       event.preventDefault();
-      
-      const hiddenSelectValue = document.getElementById('solution-type').value;
-      if(!hiddenSelectValue) {
-        alert('Please select a pipeline framework.');
+
+      if (!activeRequestType) {
+        alert('Please select a Request Type first.');
         return;
       }
-      
-      const email = document.getElementById('user-email').value;
-      const name = document.getElementById('user-name').value;
-      let type = hiddenSelectValue;
 
-      if (type === 'custom-other') {
-        type = document.getElementById('custom-solution-text').value;
+      const email = document.getElementById('user-email').value.trim();
+      const name = document.getElementById('user-name').value.trim();
+      if (!name) {
+        alert('Please enter your name.');
+        document.getElementById('user-name').focus();
+        return;
       }
 
+      let submission = { requestType: activeRequestType, email, name };
+      let summaryItems = [];
+
+      if (activeRequestType === 'demo') {
+        const format = document.getElementById('demo-format').value;
+        let solution = document.getElementById('solution-type').value;
+        const focus = document.getElementById('demo-focus').value.trim();
+
+        if (!format) {
+          alert('Please choose a demo format.');
+          return;
+        }
+        if (!solution) {
+          alert('Please choose a solution or app to demo.');
+          return;
+        }
+        if (solution === 'custom-other') {
+          solution = document.getElementById('custom-solution-text').value.trim();
+        }
+
+        submission = { ...submission, format, solution, focus };
+        summaryItems = [
+          ['Request Type', 'Request a Demo'],
+          ['Demo Format', format],
+          ['Solution', solution],
+          ['Focus', focus || 'General walkthrough']
+        ];
+      } else if (activeRequestType === 'quote-eval') {
+        const qeType = document.getElementById('qe-type').value;
+        const origin = document.getElementById('project-origin').value;
+        const projectId = document.getElementById('croloft-project-id').value.trim();
+        const externalRef = document.getElementById('external-project-ref').value.trim();
+        const timelineBudget = document.getElementById('qe-timeline-budget').value.trim();
+        const details = document.getElementById('qe-details').value.trim();
+
+        if (!qeType) {
+          alert('Please choose whether you need a quote, evaluation, or both.');
+          return;
+        }
+        if (!origin) {
+          alert('Please specify whether this project is existing with Croloft or external.');
+          return;
+        }
+        if (origin === 'existing-croloft' && !projectId) {
+          alert('Please enter your Croloft Project ID.');
+          document.getElementById('croloft-project-id').focus();
+          return;
+        }
+
+        submission = { ...submission, qeType, origin, projectId, externalRef, timelineBudget, details };
+        summaryItems = [
+          ['Request Type', qeType],
+          ['Project Origin', origin === 'existing-croloft' ? 'Existing Project With Croloft' : 'External / New Project'],
+          origin === 'existing-croloft' ? ['Croloft Project ID', projectId] : ['Reference', externalRef || 'Not provided'],
+          ['Timeline / Budget', timelineBudget || 'To be scoped']
+        ];
+      } else if (activeRequestType === 'consultation') {
+        const consultMode = document.getElementById('consult-mode').value;
+        const location = document.getElementById('consult-location').value.trim();
+        const phone = document.getElementById('consult-phone').value.trim();
+        const slot = document.getElementById('consult-slot').value.trim();
+        const agenda = document.getElementById('consult-agenda').value.trim();
+
+        if (!consultMode) {
+          alert('Please choose Call or In-Person consultation.');
+          return;
+        }
+        if (consultMode === 'in-person' && !location) {
+          alert('Please enter your preferred in-person location.');
+          document.getElementById('consult-location').focus();
+          return;
+        }
+
+        submission = { ...submission, consultMode, location, phone, slot, agenda };
+        summaryItems = [
+          ['Request Type', 'Consultation'],
+          ['Mode', consultMode === 'in-person' ? 'In-Person Session' : 'Call (Voice / Video)'],
+          consultMode === 'in-person' ? ['Location', location] : ['Contact', phone || email],
+          ['Preferred Slot', slot || 'Flexible']
+        ];
+      } else if (activeRequestType === 'custom-scope') {
+        const engagement = document.getElementById('custom-engagement').value;
+        const integrations = document.getElementById('custom-integrations').value.trim();
+        const brief = document.getElementById('custom-brief').value.trim();
+
+        if (!engagement) {
+          alert('Please choose an engagement structure.');
+          return;
+        }
+
+        submission = { ...submission, engagement, integrations, brief };
+        summaryItems = [
+          ['Request Type', 'Custom Build / Retainer / SLA'],
+          ['Engagement', engagement],
+          ['Integrations', integrations || 'Standard stack']
+        ];
+      }
+
+      document.getElementById('success-heading').textContent = REQUEST_TYPE_INFO[activeRequestType].successHeading;
       document.getElementById('display-name').textContent = name;
       document.getElementById('display-email').textContent = email;
+      document.getElementById('display-meta').innerHTML = summaryItems
+        .map(([label, val]) => `<div style="margin-bottom:4px;"><strong>${label}:</strong> ${val}</div>`)
+        .join('');
 
-      console.log('Cronos Sandbox Pipeline Dispatched:', { email, name, framework: type });
+      console.log('Croloft Request Dispatched:', submission);
 
       document.getElementById('stage-config').style.display = 'none';
       document.getElementById('stage-success').style.display = 'block';
     }
   </script>
+
+  <cronos-footer></cronos-footer>
+</body>
+</html>
 
 
 

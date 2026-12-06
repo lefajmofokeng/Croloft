@@ -96,7 +96,7 @@ class CronosHeader extends HTMLElement {
                 ]},
             ]},
             { label: 'Solutions', i18nKey: 'nav-solutions', href: 'page.html', megamenu: [
-                { heading: 'Software Development', tagline: 'Custom apps & platforms', icon: 'thumbnails/05.png', mobileBtn: 'Learn more', mobileBtnHref: 'index.html', links: [
+                { heading: 'Software Development', tagline: 'Custom apps & platforms', icon: 'thumbnails/05.png', mobileBtn: 'Learn more', mobileBtnHref: 'software-development.html', links: [
                     { label: 'Artificial Intelligence & Automation',         href: 'ai.html' },
                     { label: 'Web & App Development',                 href: 'web-applications.html' },
                     { label: 'Blockchain',                      href: 'blockchain-and-web3.html' },
@@ -104,7 +104,7 @@ class CronosHeader extends HTMLElement {
                     { label: 'Data Science',                       href: 'data-science.html' },
                     { label: 'DevOps',                       href: 'devops.html' },
                 ]},
-                { heading: 'IT Services & Infrastructure', tagline: 'Reliable systems & support', icon: 'thumbnails/05.png', mobileBtn: 'Learn more', mobileBtnHref: 'index.html', links: [
+                { heading: 'IT Services & Infrastructure', tagline: 'Reliable systems & support', icon: 'thumbnails/05.png', mobileBtn: 'Learn more', mobileBtnHref: 'it-services-infrastructure.html', links: [
                     { label: 'Managed IT Infrastructure & Support',   href: 'managed-it-services.html' },
                     { label: 'IT Consulting',                    href: 'it-consulting.html' },
                     { label: 'Networking',                    href: 'networking.html' },
@@ -112,7 +112,7 @@ class CronosHeader extends HTMLElement {
                     { label: 'Cloud Services',                   href: 'cloud-infrastructure.html' },
                     { label: 'Data Center & Storage',                      href: 'data-center.html' },
                 ]},
-                { heading: 'Advertising & Marketing', tagline: 'Creative content & design', icon: 'thumbnails/04 (2).png', mobileBtn: 'Learn more', mobileBtnHref: 'index.html', links: [
+                { heading: 'Advertising & Marketing', tagline: 'Creative content & design', icon: 'thumbnails/04 (2).png', mobileBtn: 'Learn more', mobileBtnHref: 'advertising-marketing.html', links: [
                     { label: 'Advertising',         href: 'advertising.html' },
                     { label: 'Digital Marketing',   href: 'digital-marketing.html' },
                     { label: 'Graphic Design',      href: 'graphic-design.html' },
@@ -120,8 +120,8 @@ class CronosHeader extends HTMLElement {
                     { label: 'Content Management',  href: 'content-management.html' },              
                 ]},
                  { heading: 'Features', links: [
-                    { label: 'Features', href: 'features.html' },
-                    { label: 'Whats new',     href: 'help-center.html' },
+                    { label: 'Capabilities & features', href: 'capabilities.html' },
+                    { label: 'What\'s new',     href: 'help-center.html' },
                     { label: 'Products',     href: 'products.html' },
                 ]},
             ]},

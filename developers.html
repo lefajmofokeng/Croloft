@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croloft Hero — Interactive Dot Matrix</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #16181a;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+    <croloft-agent-hero></croloft-agent-hero>
+
+    <script>
+        class CroloftAgentHero extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._rafId = null;
+                this._pointer = {
+                    x: -9999,
+                    y: -9999,
+                    targetX: -9999,
+                    targetY: -9999,
+                    active: false
+                };
+                this._unbindEvents = null;
+            }
+
+            get CONTENT() {
+                return {
+                    ariaLabel: 'Croloft AI and engineering workspace signup',
+                    headline: 'Any agent. Any\nmodel. One team.',
+                    subcopy: 'Plan, orchestrate, and ship with Croloft, built for modern software and AI workflows.',
+                    ctaLabel: 'Watch the AI SDLC Summit',
+                    ctaHref: '#ai-sdlc-summit',
+                    emailLabel: 'Work email',
+                    emailPlaceholder: 'you@company.com',
+                    emailHelper: 'Use a work email to connect your team and access Croloft workspaces',
+                    submitLabel: 'Sign up',
+                    dividerText: 'Or continue with',
+                    googleLabel: 'Google',
+                    successMessage: 'Workspace invite link prepared for'
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._startLoop();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                    this._rafId = null;
+                }
+            }
+
+            _bindEvents() {
+                const rootEl = this.shadowRoot.getElementById('croloft-heroRoot');
+                const formEl = this.shadowRoot.getElementById('croloft-signupForm');
+                const emailInput = this.shadowRoot.getElementById('croloft-workEmail');
+                const feedbackEl = this.shadowRoot.getElementById('croloft-formFeedback');
+                const googleBtn = this.shadowRoot.getElementById('croloft-googleBtn');
+                const canvas = this.shadowRoot.getElementById('croloft-dotCanvas');
+
+                const updatePointerFromClient = (clientX, clientY) => {
+                    if (!canvas) return;
+                    const rect = canvas.getBoundingClientRect();
+                    this._pointer.targetX = clientX - rect.left;
+                    this._pointer.targetY = clientY - rect.top;
+                    this._pointer.active = true;
+                };
+
+                // Listen on window/document so cursor interaction stays smooth even over text & inputs
+                const onPointerMove = (e) => {
+                    if (!rootEl) return;
+                    const rootRect = rootEl.getBoundingClientRect();
+                    const insideVertically = e.clientY >= rootRect.top - 40 && e.clientY <= rootRect.bottom + 40;
+                    const insideHorizontally = e.clientX >= rootRect.left - 40 && e.clientX <= rootRect.right + 40;
+
+                    if (insideVertically && insideHorizontally) {
+                        updatePointerFromClient(e.clientX, e.clientY);
+                    } else {
+                        this._pointer.active = false;
+                    }
+                };
+
+                const onPointerLeave = () => {
+                    this._pointer.active = false;
+                };
+
+                const onResize = () => {
+                    this._resizeCanvas();
+                };
+
+                const onSubmit = (e) => {
+                    e.preventDefault();
+                    const val = emailInput ? emailInput.value.trim() : '';
+                    if (!val || !val.includes('@')) {
+                        if (feedbackEl) {
+                            feedbackEl.textContent = 'Please enter a valid work email address.';
+                            feedbackEl.className = 'croloft-feedback is-error';
+                        }
+                        if (emailInput) emailInput.focus();
+                        return;
+                    }
+                    if (feedbackEl) {
+                        feedbackEl.textContent = `${this.CONTENT.successMessage} ${val}.`;
+                        feedbackEl.className = 'croloft-feedback is-success';
+                    }
+                    this.dispatchEvent(new CustomEvent('croloft-hero-signup', {
+                        bubbles: true,
+                        detail: { email: val, provider: 'work-email' }
+                    }));
+                };
+
+                const onGoogleClick = () => {
+                    if (feedbackEl) {
+                        feedbackEl.textContent = 'Continuing with Google single sign-on...';
+                        feedbackEl.className = 'croloft-feedback is-success';
+                    }
+                    this.dispatchEvent(new CustomEvent('croloft-hero-signup', {
+                        bubbles: true,
+                        detail: { provider: 'google' }
+                    }));
+                };
+
+                window.addEventListener('pointermove', onPointerMove, { passive: true });
+                document.addEventListener('pointerleave', onPointerLeave);
+                window.addEventListener('resize', onResize, { passive: true });
+                if (formEl) formEl.addEventListener('submit', onSubmit);
+                if (googleBtn) googleBtn.addEventListener('click', onGoogleClick);
+
+                this._resizeCanvas();
+
+                this._unbindEvents = () => {
+                    window.removeEventListener('pointermove', onPointerMove);
+                    document.removeEventListener('pointerleave', onPointerLeave);
+                    window.removeEventListener('resize', onResize);
+                    if (formEl) formEl.removeEventListener('submit', onSubmit);
+                    if (googleBtn) googleBtn.removeEventListener('click', onGoogleClick);
+                };
+            }
+
+            _resizeCanvas() {
+                const canvas = this.shadowRoot.getElementById('croloft-dotCanvas');
+                if (!canvas) return;
+                const rect = canvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const width = Math.max(320, Math.floor(rect.width));
+                const height = Math.max(320, Math.floor(rect.height));
+
+                if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(height * dpr);
+                }
+            }
+
+            _startLoop() {
+                const renderFrame = (now) => {
+                    this._drawMatrix(now || 0);
+                    this._rafId = window.requestAnimationFrame(renderFrame);
+                };
+                this._rafId = window.requestAnimationFrame(renderFrame);
+            }
+
+            _drawMatrix(now) {
+                const canvas = this.shadowRoot.getElementById('croloft-dotCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const width = canvas.width / dpr;
+                const height = canvas.height / dpr;
+
+                ctx.save();
+                ctx.scale(dpr, dpr);
+                ctx.clearRect(0, 0, width, height);
+
+                // Smooth cursor interpolation
+                if (this._pointer.active) {
+                    if (this._pointer.x < -1000) {
+                        this._pointer.x = this._pointer.targetX;
+                        this._pointer.y = this._pointer.targetY;
+                    } else {
+                        this._pointer.x += (this._pointer.targetX - this._pointer.x) * 0.16;
+                        this._pointer.y += (this._pointer.targetY - this._pointer.y) * 0.16;
+                    }
+                } else {
+                    this._pointer.x += (-9999 - this._pointer.x) * 0.06;
+                    this._pointer.y += (-9999 - this._pointer.y) * 0.06;
+                }
+
+                const spacing = width < 640 ? 18 : 22;
+                const baseRadius = 1.15;
+                const cols = Math.ceil(width / spacing) + 1;
+                const rows = Math.ceil(height / spacing) + 1;
+
+                const px = this._pointer.x;
+                const py = this._pointer.y;
+                const influenceRadius = 145;
+                const timeSec = now * 0.0014;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const homeX = c * spacing;
+                        const homeY = r * spacing;
+
+                        let drawX = homeX;
+                        let drawY = homeY;
+                        let radius = baseRadius;
+                        let alpha = 0.22;
+                        let glowBoost = 0;
+
+                        if (px > -2000) {
+                            const dx = homeX - px;
+                            const dy = homeY - py;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+
+                            if (dist < influenceRadius) {
+                                const falloff = 1 - dist / influenceRadius;
+                                const smooth = falloff * falloff * (3 - 2 * falloff);
+
+                                // Subtle magnetic pull/ripple around cursor without harsh jump
+                                const angle = Math.atan2(dy, dx);
+                                const ripple = Math.sin(dist * 0.075 - timeSec * 4.2) * 2.2 * smooth;
+                                const pull = -4.5 * smooth + ripple;
+
+                                drawX = homeX + Math.cos(angle) * pull;
+                                drawY = homeY + Math.sin(angle) * pull;
+                                radius = baseRadius + smooth * 1.45;
+                                alpha = 0.22 + smooth * 0.62;
+                                glowBoost = smooth;
+                            }
+                        }
+
+                        ctx.beginPath();
+                        ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+
+                        if (glowBoost > 0.15) {
+                            // Subtle electric blue & bright slate highlight near cursor
+                            const blueMix = Math.min(1, glowBoost * 1.15);
+                            const red = Math.round(210 - blueMix * 162);
+                            const green = Math.round(216 - blueMix * 84);
+                            const blue = Math.round(226 + blueMix * 29);
+                            ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha.toFixed(3)})`;
+                        } else {
+                            ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+                        }
+
+                        ctx.fill();
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            render() {
+                const {
+                    ariaLabel,
+                    headline,
+                    subcopy,
+                    ctaLabel,
+                    ctaHref,
+                    emailLabel,
+                    emailPlaceholder,
+                    emailHelper,
+                    submitLabel,
+                    dividerText,
+                    googleLabel
+                } = this.CONTENT;
+
+                const formattedHeadline = headline.replace(/\n/g, '<br>');
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #16181a;
+                        color: #f4f5f7;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .croloft-hero-root,
+                    .croloft-hero-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .croloft-hero-root {
+                        position: relative;
+                        width: 100%;
+                        min-height: 100vh;
+                        background-color: #16181a;
+                        overflow: hidden;
+                        display: flex;
+                        align-items: center;
+                        padding: clamp(64px, 8vw, 112px) clamp(24px, 5vw, 64px);
+                    }
+
+                    .croloft-dot-canvas {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        pointer-events: none;
+                        z-index: 0;
+                    }
+
+                    /* Subtle radial vignette so typography & form stay crisp */
+                    .croloft-bg-vignette {
+                        position: absolute;
+                        inset: 0;
+                        background: radial-gradient(circle at 22% 50%, rgba(22, 24, 26, 0.72), rgba(22, 24, 26, 0.25) 55%, rgba(22, 24, 26, 0.68) 100%);
+                        pointer-events: none;
+                        z-index: 1;
+                    }
+
+                    .croloft-hero-inner {
+                        position: relative;
+                        z-index: 2;
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        display: grid;
+                        grid-template-columns: minmax(280px, 1.15fr) minmax(300px, 440px);
+                        align-items: center;
+                        gap: clamp(36px, 6vw, 96px);
+                    }
+
+                    .croloft-hero-left {
+                        text-align: left;
+                    }
+
+                    .croloft-hero-title {
+                        margin: 0 0 22px 0;
+                        font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+                        font-weight: 500;
+                        line-height: 1.04;
+                        letter-spacing: -0.036em;
+                        color: #ffffff;
+                    }
+
+                    .croloft-hero-sub {
+                        margin: 0 0 32px 0;
+                        max-width: 470px;
+                        font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+                        font-weight: 400;
+                        line-height: 1.52;
+                        color: #d0d4da;
+                    }
+
+                    .croloft-hero-link {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        color: #6ea8fe;
+                        font-size: 0.94rem;
+                        font-weight: 500;
+                        text-decoration: none;
+                        transition: color 0.16s ease, transform 0.16s ease;
+                    }
+
+                    .croloft-hero-link:hover,
+                    .croloft-hero-link:focus-visible {
+                        color: #9ec5fe;
+                        outline: none;
+                    }
+
+                    .croloft-hero-link:hover .croloft-link-arrow {
+                        transform: translateX(3px);
+                    }
+
+                    .croloft-link-arrow {
+                        transition: transform 0.16s ease;
+                    }
+
+                    /* Right Sign-Up Card */
+                    .croloft-signup-box {
+                        width: 100%;
+                        text-align: left;
+                    }
+
+                    .croloft-field-label {
+                        display: block;
+                        margin-bottom: 8px;
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                        color: #f4f5f7;
+                        letter-spacing: -0.005em;
+                    }
+
+                    .croloft-email-input {
+                        width: 100%;
+                        padding: 13px 16px;
+                        border-radius: 10px;
+                        border: 1px solid rgba(255, 255, 255, 0.22);
+                        background-color: rgba(24, 27, 30, 0.88);
+                        color: #ffffff;
+                        font-family: inherit;
+                        font-size: 0.94rem;
+                        outline: none;
+                        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+                    }
+
+                    .croloft-email-input::placeholder {
+                        color: #7c828d;
+                    }
+
+                    .croloft-email-input:focus {
+                        border-color: #2f80ed;
+                        background-color: rgba(29, 33, 37, 0.96);
+                        box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.22);
+                    }
+
+                    .croloft-helper-note {
+                        margin: 7px 0 14px 0;
+                        font-size: 0.74rem;
+                        color: #9ba1ab;
+                        line-height: 1.38;
+                    }
+
+                    .croloft-submit-btn {
+                        appearance: none;
+                        width: 100%;
+                        padding: 12px 20px;
+                        border-radius: 999px;
+                        border: none;
+                        background-color: #1877f2;
+                        color: #ffffff;
+                        font-family: inherit;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: background-color 0.15s ease, transform 0.14s ease;
+                    }
+
+                    .croloft-submit-btn:hover,
+                    .croloft-submit-btn:focus-visible {
+                        background-color: #1264d1;
+                        transform: translateY(-1px);
+                        outline: none;
+                    }
+
+                    .croloft-divider {
+                        display: flex;
+                        align-items: center;
+                        gap: 14px;
+                        margin: 18px 0;
+                        color: #c8cdd5;
+                        font-size: 0.78rem;
+                        font-weight: 500;
+                    }
+
+                    .croloft-divider::before,
+                    .croloft-divider::after {
+                        content: '';
+                        flex: 1;
+                        height: 1px;
+                        background-color: rgba(255, 255, 255, 0.14);
+                    }
+
+                    .croloft-google-btn {
+                        appearance: none;
+                        width: 100%;
+                        padding: 11px 18px;
+                        border-radius: 999px;
+                        border: 1px solid rgba(255, 255, 255, 0.22);
+                        background-color: rgba(24, 27, 30, 0.88);
+                        color: #ffffff;
+                        font-family: inherit;
+                        font-size: 0.88rem;
+                        font-weight: 500;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 9px;
+                        transition: background-color 0.15s ease, border-color 0.15s ease;
+                    }
+
+                    .croloft-google-btn:hover,
+                    .croloft-google-btn:focus-visible {
+                        background-color: rgba(36, 40, 45, 0.96);
+                        border-color: rgba(255, 255, 255, 0.36);
+                        outline: none;
+                    }
+
+                    .croloft-feedback {
+                        margin-top: 10px;
+                        font-size: 0.78rem;
+                        min-height: 18px;
+                    }
+
+                    .croloft-feedback.is-error {
+                        color: #f87171;
+                    }
+
+                    .croloft-feedback.is-success {
+                        color: #60a5fa;
+                    }
+
+                    @media (max-width: 900px) {
+                        .croloft-hero-inner {
+                            grid-template-columns: 1fr;
+                            gap: 44px;
+                        }
+
+                        .croloft-signup-box {
+                            max-width: 440px;
+                        }
+                    }
+                </style>
+
+                <section class="croloft-hero-root" id="croloft-heroRoot" aria-label="${ariaLabel}">
+                    <canvas class="croloft-dot-canvas" id="croloft-dotCanvas" aria-hidden="true"></canvas>
+                    <div class="croloft-bg-vignette" aria-hidden="true"></div>
+
+                    <div class="croloft-hero-inner">
+                        <div class="croloft-hero-left">
+                            <h1 class="croloft-hero-title">${formattedHeadline}</h1>
+                            <p class="croloft-hero-sub">${subcopy}</p>
+                            <a class="croloft-hero-link" href="${ctaHref}">
+                                <span>${ctaLabel}</span>
+                                <span class="croloft-link-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+
+                        <div class="croloft-signup-box">
+                            <form id="croloft-signupForm" novalidate>
+                                <label class="croloft-field-label" for="croloft-workEmail">${emailLabel}</label>
+                                <input
+                                    type="email"
+                                    id="croloft-workEmail"
+                                    class="croloft-email-input"
+                                    placeholder="${emailPlaceholder}"
+                                    autocomplete="email"
+                                >
+                                <p class="croloft-helper-note">${emailHelper}</p>
+                                <button type="submit" class="croloft-submit-btn">${submitLabel}</button>
+                            </form>
+
+                            <div class="croloft-divider">
+                                <span>${dividerText}</span>
+                            </div>
+
+                            <button type="button" class="croloft-google-btn" id="croloft-googleBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.19 7.3 24 12 24z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.62H1.26A11.97 11.97 0 0 0 0 12c0 1.93.46 3.76 1.26 5.38l4.02-3.1z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.3 0 3.23 2.81 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+                                </svg>
+                                <span>${googleLabel}</span>
+                            </button>
+
+                            <div class="croloft-feedback" id="croloft-formFeedback" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-agent-hero')) {
+            customElements.define('croloft-agent-hero', CroloftAgentHero);
+        }
+    </script>
+</body>
+</html>
