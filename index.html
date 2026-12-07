@@ -3963,8 +3963,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3999,11 +3997,10 @@ document.addEventListener("DOMContentLoaded", function() {
                     badgeText: 'PR',
                     badgeBg: '#1463ff',
                     badgeFg: '#ffffff',
-                    eyebrow: 'Pricing calculator',
-                    headline: 'Estimate your project scope quickly.',
-                    calloutText: 'Web apps, POS, storefronts & portals.',
-                    ctaLabel: 'Open calculator',
-                    ctaHref: '#pricing-calculator',
+                    headline: 'Avoid paying for features you don’t need—estimate your exact build in under a minute',
+                    calloutText: 'Every project has different moving parts. Configure only the capabilities, integrations, and scale you actually plan to use to see a clear estimate before you commit.',
+                    ctaLabel: 'Open pricing calculator',
+                    ctaHref: 'calculator.html',
                     closeLabel: 'Dismiss pricing calculator banner'
                 };
             }
@@ -4091,7 +4088,6 @@ document.addEventListener("DOMContentLoaded", function() {
                     badgeText,
                     badgeBg,
                     badgeFg,
-                    eyebrow,
                     headline,
                     calloutText,
                     ctaLabel,
@@ -4145,11 +4141,10 @@ document.addEventListener("DOMContentLoaded", function() {
                         right: 0;
                         z-index: 90;
                         width: 100%;
-                        background-color: rgba(255, 255, 255, 0.96);
+                        background-color: #fff;
                         backdrop-filter: blur(10px);
                         -webkit-backdrop-filter: blur(10px);
-                        border-bottom: 1px solid #e6e8ec;
-                        box-shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
+                        
                         padding: 10px clamp(14px, 3vw, 36px);
                         opacity: 0;
                         transform: translateY(-8px);
@@ -4171,46 +4166,23 @@ document.addEventListener("DOMContentLoaded", function() {
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
-                        gap: 14px;
+                        gap: 18px;
+                        padding: 10px 0;
                     }
 
                     .cronos-pb-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
                         min-width: 0;
-                        flex: 1;
-                    }
-
-                    .cronos-pb-meta {
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 6px;
-                        margin-bottom: 2px;
-                    }
-
-                    .cronos-pb-badge {
-                        width: 15px;
-                        height: 15px;
-                        border-radius: 4px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 0.52rem;
-                        font-weight: 700;
-                        letter-spacing: -0.02em;
-                        flex-shrink: 0;
-                    }
-
-                    .cronos-pb-eyebrow {
-                        font-size: 0.7rem;
-                        font-weight: 500;
-                        color: #4b5563;
-                        line-height: 1.1;
+                        flex: 1 1 46%;
                     }
 
                     .cronos-pb-headline {
                         margin: 0;
-                        font-size: clamp(0.95rem, 1.45vw, 1.18rem);
+                        font-size: clamp(0.9rem, 1.3vw, 1.12rem);
                         font-weight: 600;
-                        line-height: 1.2;
+                        line-height: 1.24;
                         letter-spacing: -0.022em;
                         color: #111111;
                     }
@@ -4219,54 +4191,46 @@ document.addEventListener("DOMContentLoaded", function() {
                         display: flex;
                         align-items: center;
                         gap: 8px;
-                        flex-shrink: 0;
+                        flex: 1 1 50%;
+                        max-width: 560px;
+                        justify-content: flex-end; 
                     }
 
                     .cronos-pb-card {
-                        display: inline-flex;
+                        display: flex;
                         align-items: center;
-                        gap: 12px;
-                        background-color: #f3f5f8;
-                        border-radius: 999px;
-                        padding: 5px 6px 5px 14px;
+                        width: 100%;
                     }
 
                     .cronos-pb-card-copy {
                         margin: 0;
-                        font-size: 0.74rem;
+                        font-size: 0.75rem;
                         font-weight: 400;
-                        line-height: 1.25;
+                        line-height: 1.35;
                         color: #374151;
+                        display: -webkit-box;
+                        overflow: hidden;
                     }
 
-                    .cronos-pb-cta {
-                        flex-shrink: 0;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        padding: 7px 14px;
-                        border-radius: 999px;
-                        background-color: #1463ff;
-                        color: #ffffff;
-                        font-family: inherit;
-                        font-size: 0.74rem;
+                    .cronos-pb-inline-link {
+                        color: #1463ff;
                         font-weight: 500;
                         text-decoration: none;
-                        line-height: 1;
                         white-space: nowrap;
-                        transition: background-color 0.15s ease;
+                        margin-left: 4px;
                     }
 
-                    .cronos-pb-cta:hover,
-                    .cronos-pb-cta:focus-visible {
-                        background-color: #0b4fd6;
+                    .cronos-pb-inline-link:hover,
+                    .cronos-pb-inline-link:focus-visible {
+                        color: #0b4fd6;
+                        text-decoration: underline;
                         outline: none;
                     }
 
                     .cronos-pb-close {
                         appearance: none;
                         border: 1px solid transparent;
-                        background: transparent;
+                        background: #g5g5g5;
                         color: #4b5563;
                         width: 28px;
                         height: 28px;
@@ -4286,45 +4250,53 @@ document.addEventListener("DOMContentLoaded", function() {
                         outline: none;
                     }
 
-                    @media (max-width: 780px) {
-                        .cronos-pb-card-copy {
-                            display: none;
+                    @media (max-width: 860px) {
+                        .cronos-pb-inner {
+                            flex-direction: column;
+                            align-items: stretch;
+                            gap: 8px;
+                        }
+
+                        .cronos-pb-left {
+                            flex: none;
+                            padding-right: 28px;
+                        }
+
+                        .cronos-pb-right {
+                            flex: none;
+                            max-width: 100%;
+                            position: static; 
+                        }
+
+                        .cronos-pb-root {
+                            position: fixed;
+                        }
+
+                        .cronos-pb-close {
+                            position: absolute;
+                            top: 8px;
+                            right: 10px;
                         }
                     }
 
-                    @media (max-width: 640px) {
+                    @media (max-width: 540px) {
                         .cronos-pb-root {
                             padding: 8px 12px;
                         }
 
-                        .cronos-pb-inner {
-                            gap: 8px;
-                        }
-
-                        .cronos-pb-meta {
-                            margin-bottom: 1px;
-                        }
-
                         .cronos-pb-headline {
-                            font-size: 0.88rem;
-                            white-space: nowrap;
-                            overflow: hidden;
-                            text-overflow: ellipsis;
+                            font-size: 0.84rem;
+                            line-height: 1.25;
                         }
 
                         .cronos-pb-card {
-                            padding: 0;
-                            background: transparent;
+                            border-radius: 12px;
+                            padding: 7px 0;
                         }
 
-                        .cronos-pb-cta {
-                            padding: 7px 11px;
-                            font-size: 0.72rem;
-                        }
-
-                        .cronos-pb-close {
-                            width: 26px;
-                            height: 26px;
+                        .cronos-pb-card-copy {
+                            font-size: 0.7rem;
+                            line-height: 1.32;
                         }
                     }
                 </style>
@@ -4332,17 +4304,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 <div class="cronos-pb-root" id="cronos-pbRoot" role="region" aria-label="${ariaLabel}" aria-hidden="true">
                     <div class="cronos-pb-inner">
                         <div class="cronos-pb-left">
-                            <div class="cronos-pb-meta">
-                                <span class="cronos-pb-badge" style="background-color:${badgeBg};color:${badgeFg};" aria-hidden="true">${badgeText}</span>
-                                <span class="cronos-pb-eyebrow">${eyebrow}</span>
-                            </div>
                             <p class="cronos-pb-headline">${headline}</p>
                         </div>
 
                         <div class="cronos-pb-right">
                             <div class="cronos-pb-card">
-                                <p class="cronos-pb-card-copy">${calloutText}</p>
-                                <a class="cronos-pb-cta" href="${ctaHref}">${ctaLabel}</a>
+                                <p class="cronos-pb-card-copy">${calloutText}<a class="cronos-pb-inline-link" href="${ctaHref}">${ctaLabel}</a></p>
                             </div>
                             <button type="button" class="cronos-pb-close" id="cronos-pbClose" aria-label="${closeLabel}">
                                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">

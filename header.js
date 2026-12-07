@@ -121,7 +121,7 @@ class CronosHeader extends HTMLElement {
                 ]},
                  { heading: 'Features', links: [
                     { label: 'Capabilities & features', href: 'capabilities.html' },
-                    { label: 'What\'s new',     href: 'help-center.html' },
+                    { label: 'What\'s new',     href: 'whats-new.html' },
                     { label: 'Products',     href: 'products.html' },
                 ]},
             ]},
