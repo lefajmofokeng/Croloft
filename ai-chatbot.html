@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    <title>AI Chatbot Integration — Croloft</title>
+
+    <!-- WEB TAB ICON -->
+    <link rel="icon" type="image/png" href="thumbnails/top-2.png">
+
+    <script src="header.js" defer></script>
+    <script src="footer.js" defer></script>
+
+    <style>
+        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
+        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+        @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Black.woff2') format('woff2'),url('fonts/CircularStd-Black.woff') format('woff'); font-weight:700; font-style:normal; font-display:swap; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html,
+        body {
+            background-color: #ffffff;
+            color: #16171a;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+
+    <cronos-header></cronos-header>
+
+    <croloft-feature-detail header-height="55"></croloft-feature-detail>
+
+    <cronos-footer></cronos-footer>
+
+    <script>
+        class CroloftFeatureDetail extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._activeSectionId = 'overview';
+                this._openFaqIndex = 0;
+                this._rafId = null;
+                this._unbindEvents = null;
+            }
+
+            static get observedAttributes() {
+                return ['header-height'];
+            }
+
+            get _headerHeight() {
+                const val = Number(this.getAttribute('header-height'));
+                return Number.isFinite(val) && val >= 0 ? val : 55;
+            }
+
+            get CONTENT() {
+                return {
+                    backLabel: '← Back to all capabilities',
+                    backHref: 'capabilities.html',
+                    group: 'AI & Telemetry',
+                    badge: 'New',
+                    title: 'AI chatbot integration',
+                    description: 'Embed Gemini-powered assistants trained directly on your institutional prospectus, product catalog, or store knowledge base so visitors get fast, accurate answers 24/7 without manual ticket triage.',
+                    primaryCta: {
+                        label: 'Request this capability',
+                        href: '#request-feature'
+                    },
+                    secondaryCta: {
+                        label: 'Estimate build scope',
+                        href: '#pricing-calculator'
+                    },
+                    sections: [
+                        {
+                            id: 'overview',
+                            navLabel: 'Overview',
+                            heading: 'How it works',
+                            intro: 'Instead of a generic chat box that guesses answers, Croloft connects your approved business content, rules, and escalation paths into a clean assistant built for real customer and staff questions.',
+                            note: {
+                                label: 'Good to know',
+                                text: 'Your assistant never trains public models on your private documents. All knowledge sources stay isolated to your environment and can be updated anytime without rebuilding your website.'
+                            },
+                            blocks: [
+                                {
+                                    title: 'Grounded in your verified sources',
+                                    explanation: 'We index your approved documents, FAQs, service menus, policy sheets, and product info so answers stay tied to what your organization actually offers rather than inventing details.',
+                                    example: 'A prospective student asks about entry requirements and campus registration dates; the assistant pulls directly from your current prospectus and intake schedule.'
+                                },
+                                {
+                                    title: 'Isolated drop-in UI & API routing',
+                                    explanation: 'Deployed as a zero-conflict Shadow DOM component or integrated directly into a Next.js web app, backed by server-side prompt rules, rate limits, and origin checks.'
+                                },
+                                {
+                                    title: 'Usage & token visibility built in',
+                                    explanation: 'Track incoming questions, response behavior, and Gemini API token consumption so you can see what visitors ask most and keep operating costs predictable.'
+                                }
+                            ]
+                        },
+                        {
+                            id: 'use-cases',
+                            navLabel: 'Use Cases',
+                            heading: 'Use cases',
+                            intro: 'Practical workflows where an embedded AI assistant removes repetitive back-and-forth and helps people take action faster.',
+                            blocks: [
+                                {
+                                    title: 'Admissions, prospectus & portal guidance',
+                                    explanation: 'Help applicants, students, and staff navigate programs, campus locations, academic calendars, and internal procedures without waiting for office hours.'
+                                },
+                                {
+                                    title: 'Storefront product discovery & checkout help',
+                                    explanation: 'Assist shoppers comparing items, checking stock or sizing notes, and understanding card/EFT checkout or local delivery steps before they drop off.',
+                                    example: 'A shopper asks which fragrance or product option fits an occasion or how local dispatch works before completing checkout.'
+                                },
+                                {
+                                    title: 'Lead qualification & quote handoff',
+                                    explanation: 'Guide visitors through initial scoping questions and capture their name, email, and project goals when they are ready for a quote, demo, or consultation.'
+                                }
+                            ]
+                        },
+                        {
+                            id: 'for-who',
+                            navLabel: 'For Who',
+                            heading: 'Who it is built for',
+                            intro: 'Designed for teams and operators who field the same questions repeatedly and want a dependable digital front desk.',
+                            note: {
+                                label: 'Human-in-the-loop',
+                                text: 'An AI assistant handles routine, repetitive questions automatically—while complex negotiations, custom quotes, and sensitive support issues are handed off cleanly to your team.'
+                            },
+                            blocks: [
+                                {
+                                    title: 'Founders & lean business teams',
+                                    explanation: 'Ideal when you cannot stay online all day to answer routine product, service, or pricing questions manually.'
+                                },
+                                {
+                                    title: 'Operations, support & admin leads',
+                                    explanation: 'Useful for staff managing high inquiry volumes who want repetitive questions resolved upfront and complex cases routed cleanly.'
+                                },
+                                {
+                                    title: 'Product & engineering teams',
+                                    explanation: 'Suited for teams that want a clean, maintainable AI integration with clear guardrails and usage tracking rather than an unmonitored black-box script.'
+                                }
+                            ]
+                        },
+                        {
+                            id: 'industries',
+                            navLabel: 'Industries',
+                            heading: 'Industries & environments',
+                            intro: 'Adaptable across service, educational, and commerce environments—especially where mobile visitors look for quick answers.',
+                            blocks: [
+                                {
+                                    title: 'Education, TVET & training institutions',
+                                    explanation: 'Supports multi-campus information, course queries, student onboarding guidance, and incubation or resource hubs.'
+                                },
+                                {
+                                    title: 'Retail, e-commerce & hospitality',
+                                    explanation: 'Helps online stores, resellers, and food/service businesses answer catalog, menu, order, and fulfillment questions.'
+                                },
+                                {
+                                    title: 'IT services, agencies & B2B operators',
+                                    explanation: 'Explains technical capabilities, engagement models, and onboarding steps while pre-qualifying incoming project leads.'
+                                }
+                            ]
+                        },
+                        {
+                            id: 'setup-scope',
+                            navLabel: 'Setup & Scope',
+                            heading: 'How we set it up',
+                            intro: 'A straightforward rollout tailored to your current site or web app without overcomplicating your stack.',
+                            note: {
+                                label: 'What you provide',
+                                text: 'Simply share your existing brochures, service menus, FAQs, or policy notes. Croloft handles the structuring, prompt guardrails, UI integration, and launch testing.'
+                            },
+                            blocks: [
+                                {
+                                    title: 'Content preparation & prompt guardrails',
+                                    explanation: 'We structure your key facts, policies, and boundaries so the assistant stays helpful, concise, and aligned with your brand voice.'
+                                },
+                                {
+                                    title: 'UI styling & integration',
+                                    explanation: 'We match the chat launcher and message drawer to your light or dark interface, typography, and mobile layout.'
+                                },
+                                {
+                                    title: 'Testing, telemetry & ongoing tuning',
+                                    explanation: 'We test edge-case questions before launch and refine prompts or knowledge sources over time based on real visitor conversations.'
+                                }
+                            ]
+                        }
+                    ],
+                    faqs: [
+                        {
+                            question: 'Will the chatbot make up pricing or promises it shouldn’t?',
+                            answer: 'We configure strict instructions and ground the assistant in your approved reference content so it sticks to verified facts and routes custom pricing requests to a quote or consultation.'
+                        },
+                        {
+                            question: 'Can it work on an existing website or custom app?',
+                            answer: 'Yes. We can embed it into custom web apps, Next.js platforms, or existing sites using isolated component styling and a dedicated backend endpoint without rewriting your entire site.'
+                        },
+                        {
+                            question: 'What happens when a visitor needs a real person?',
+                            answer: 'We include clear follow-up prompts and lead-capture paths so visitors can request a call, in-person consultation, or project quote directly from the conversation.'
+                        },
+                        {
+                            question: 'How is AI usage and cost monitored after launch?',
+                            answer: 'Requests run through a controlled backend route with rate limits and usage logging, allowing you to monitor conversation volume, response latency, and token consumption.'
+                        }
+                    ],
+                    leadsSidebar: {
+                        heading: 'Leads & Contact',
+                        descriptionHtml: 'Conversations can hand off high-intent visitors to your sales or support desk with context. Reach out via <a href="mailto:accesscronos@gmail.com">accesscronos@gmail.com</a>, <a href="#pricing-calculator">estimate a build scope</a>, or <a href="#request-feature">request a custom walkthrough</a>.'
+                    }
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._syncActiveSectionOnScroll();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                    this._rafId = null;
+                }
+            }
+
+            _getStickyOffset() {
+                const isMobile = window.innerWidth <= 900;
+                if (!isMobile) {
+                    return this._headerHeight + 24;
+                }
+                const aside = this.shadowRoot.querySelector('.croloft-fd-aside');
+                const asideHeight = aside ? aside.getBoundingClientRect().height : 46;
+                return this._headerHeight + asideHeight + 16;
+            }
+
+            _bindEvents() {
+                const navButtons = Array.from(this.shadowRoot.querySelectorAll('.croloft-fd-nav-btn'));
+                const faqButtons = Array.from(this.shadowRoot.querySelectorAll('.croloft-fd-faq-trigger'));
+
+                const onNavClick = (e) => {
+                    const btn = e.target.closest('.croloft-fd-nav-btn');
+                    if (!btn) return;
+                    const targetId = btn.getAttribute('data-target-id');
+                    if (!targetId) return;
+
+                    const sectionEl = this.shadowRoot.getElementById('sec-' + targetId);
+                    if (!sectionEl) return;
+
+                    this._activeSectionId = targetId;
+                    this._highlightNav(targetId, true);
+
+                    const stickyTop = this._getStickyOffset();
+                    const top = window.scrollY + sectionEl.getBoundingClientRect().top - stickyTop;
+                    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                };
+
+                const onFaqClick = (e) => {
+                    const btn = e.target.closest('.croloft-fd-faq-trigger');
+                    if (!btn) return;
+                    const idx = Number(btn.getAttribute('data-faq-index'));
+                    if (!Number.isFinite(idx)) return;
+                    this._openFaqIndex = this._openFaqIndex === idx ? -1 : idx;
+                    this._syncFaqAccordion();
+                };
+
+                const onScroll = () => {
+                    if (this._rafId) return;
+                    this._rafId = window.requestAnimationFrame(() => {
+                        this._rafId = null;
+                        this._syncActiveSectionOnScroll();
+                    });
+                };
+
+                navButtons.forEach((btn) => btn.addEventListener('click', onNavClick));
+                faqButtons.forEach((btn) => btn.addEventListener('click', onFaqClick));
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', onScroll, { passive: true });
+
+                this._unbindEvents = () => {
+                    navButtons.forEach((btn) => btn.removeEventListener('click', onNavClick));
+                    faqButtons.forEach((btn) => btn.removeEventListener('click', onFaqClick));
+                    window.removeEventListener('scroll', onScroll);
+                    window.removeEventListener('resize', onScroll);
+                };
+            }
+
+            _syncFaqAccordion() {
+                const items = this.shadowRoot.querySelectorAll('.croloft-fd-faq-item');
+                items.forEach((item) => {
+                    const idx = Number(item.getAttribute('data-faq-index'));
+                    const isOpen = idx === this._openFaqIndex;
+                    item.classList.toggle('is-open', isOpen);
+                    const trigger = item.querySelector('.croloft-fd-faq-trigger');
+                    if (trigger) {
+                        trigger.setAttribute('aria-expanded', String(isOpen));
+                    }
+                });
+            }
+
+            _highlightNav(activeId, smoothTabScroll = false) {
+                const navList = this.shadowRoot.querySelector('.croloft-fd-nav-list');
+                const buttons = this.shadowRoot.querySelectorAll('.croloft-fd-nav-btn');
+
+                buttons.forEach((btn) => {
+                    const isActive = btn.getAttribute('data-target-id') === activeId;
+                    btn.classList.toggle('is-active', isActive);
+                    if (isActive) {
+                        btn.setAttribute('aria-current', 'true');
+                        if (navList && window.innerWidth <= 900) {
+                            const targetScrollLeft = btn.offsetLeft - (navList.clientWidth / 2) + (btn.offsetWidth / 2);
+                            navList.scrollTo({
+                                left: Math.max(0, targetScrollLeft),
+                                behavior: smoothTabScroll ? 'smooth' : 'auto'
+                            });
+                        }
+                    } else {
+                        btn.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            _syncActiveSectionOnScroll() {
+                const navIds = [...this.CONTENT.sections.map(s => s.id), 'faqs'];
+                const activationLine = this._getStickyOffset() + 48;
+                let currentId = navIds[0];
+
+                for (const id of navIds) {
+                    const el = this.shadowRoot.getElementById('sec-' + id);
+                    if (!el) continue;
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top <= activationLine) {
+                        currentId = id;
+                    } else {
+                        break;
+                    }
+                }
+
+                if (currentId !== this._activeSectionId) {
+                    this._activeSectionId = currentId;
+                    this._highlightNav(currentId, true);
+                }
+            }
+
+            render() {
+                const {
+                    backLabel,
+                    backHref,
+                    group,
+                    badge,
+                    title,
+                    description,
+                    primaryCta,
+                    secondaryCta,
+                    sections,
+                    faqs,
+                    leadsSidebar
+                } = this.CONTENT;
+
+                const stickyOffset = this._headerHeight + 24;
+                const navItems = [
+                    ...sections.map(s => ({ id: s.id, label: s.navLabel })),
+                    { id: 'faqs', label: 'FAQs' }
+                ];
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Book.woff2') format('woff2'), url('fonts/CircularStd-Book.woff') format('woff');
+                        font-weight: 400;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Medium.woff2') format('woff2'), url('fonts/CircularStd-Medium.woff') format('woff');
+                        font-weight: 500;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    @font-face {
+                        font-family: 'Circular Std';
+                        src: url('fonts/CircularStd-Bold.woff2') format('woff2'), url('fonts/CircularStd-Bold.woff') format('woff');
+                        font-weight: 600;
+                        font-style: normal;
+                        font-display: swap;
+                    }
+
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .croloft-fd-root,
+                    .croloft-fd-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .croloft-fd-root {
+                        width: 100%;
+                        padding: clamp(40px, 6vw, 84px) clamp(18px, 5vw, 56px) clamp(80px, 10vw, 140px);
+                    }
+
+                    .croloft-fd-container {
+                        max-width: 1100px;
+                        margin: 0 auto;
+                    }
+
+                    .croloft-fd-layout {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1fr) 240px;
+                        gap: clamp(36px, 5vw, 72px);
+                        align-items: start;
+                    }
+
+                    .croloft-fd-main-col {
+                        min-width: 0;
+                    }
+
+                    .croloft-fd-back {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        color: #0077cc;
+                        text-decoration: none;
+                        margin-bottom: 22px;
+                        transition: color 0.16s ease;
+                    }
+
+                    .croloft-fd-back:hover {
+                        color: #0091ff;
+                    }
+
+                    .croloft-fd-meta {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        margin-bottom: 14px;
+                    }
+
+                    .croloft-fd-group {
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        color: #4b4f58;
+                    }
+
+                    .croloft-fd-badge {
+                        display: inline-flex;
+                        align-items: center;
+                        padding: 2px 8px;
+                        background-color: #e7e7e9;
+                        color: #16171a;
+                        font-size: 0.8rem;
+                        font-weight: 500;
+                    }
+
+                    .croloft-fd-title {
+                        margin: 0 0 16px 0;
+                        font-size: clamp(2.15rem, 4.6vw, 3.7rem);
+                        font-weight: 600;
+                        line-height: 1.06;
+                        letter-spacing: -0.03em;
+                        color: #16171a;
+                    }
+
+                    .croloft-fd-desc {
+                        margin: 0 0 26px 0;
+                        font-size: clamp(1rem, 1.35vw, 1.16rem);
+                        font-weight: 400;
+                        line-height: 1.6;
+                        color: #34373e;
+                        max-width: 680px;
+                    }
+
+                    .croloft-fd-cta-row {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 12px;
+                        padding-bottom: 36px;
+                        border-bottom: 1px solid #e6e7ea;
+                    }
+
+                    .croloft-fd-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 11px 20px;
+                        border-radius: 999px;
+                        font-family: inherit;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        text-decoration: none;
+                        transition: background-color 0.16s ease, transform 0.16s ease;
+                    }
+
+                    .croloft-fd-btn--primary {
+                        background-color: #16171a;
+                        color: #ffffff;
+                    }
+
+                    .croloft-fd-btn--primary:hover {
+                        background-color: #2f3238;
+                        transform: translateY(-1px);
+                    }
+
+                    .croloft-fd-btn--secondary {
+                        background-color: #f3f3f4;
+                        color: #16171a;
+                    }
+
+                    .croloft-fd-btn--secondary:hover {
+                        background-color: #e7e7e9;
+                    }
+
+                    .croloft-fd-section {
+                        padding: clamp(34px, 4.5vw, 44px) 0;
+                        border-bottom: 1px solid #e6e7ea;
+                    }
+
+                    .croloft-fd-section:last-child {
+                        border-bottom: none;
+                        padding-bottom: 0;
+                    }
+
+                    .croloft-fd-sec-heading {
+                        font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+                        font-weight: 600;
+                        letter-spacing: -0.025em;
+                        line-height: 1.15;
+                        color: #16171a;
+                        margin-bottom: 10px;
+                    }
+
+                    .croloft-fd-sec-intro {
+                        font-size: 0.98rem;
+                        line-height: 1.58;
+                        color: #4b4f58;
+                        max-width: 680px;
+                        margin-bottom: 24px;
+                    }
+
+                    .croloft-fd-note {
+                        max-width: 680px;
+                        background-color: #f6f6f5;
+                        padding: 16px 20px;
+                        margin-bottom: 28px;
+                        font-size: 0.92rem;
+                        line-height: 1.55;
+                        color: #34373e;
+                    }
+
+                    .croloft-fd-note-label {
+                        display: block;
+                        font-size: 0.78rem;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 0.05em;
+                        color: #16171a;
+                        margin-bottom: 4px;
+                    }
+
+                    .croloft-fd-blocks {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 26px;
+                    }
+
+                    .croloft-fd-block {
+                        max-width: 680px;
+                    }
+
+                    .croloft-fd-block-title {
+                        font-size: 1.14rem;
+                        font-weight: 600;
+                        letter-spacing: -0.015em;
+                        line-height: 1.3;
+                        color: #16171a;
+                        margin-bottom: 6px;
+                    }
+
+                    .croloft-fd-block-explanation {
+                        font-size: 0.96rem;
+                        line-height: 1.6;
+                        color: #34373e;
+                    }
+
+                    .croloft-fd-example {
+                        margin-top: 10px;
+                        padding-left: 14px;
+                        border-left: 2px solid #0077cc;
+                        font-size: 0.9rem;
+                        line-height: 1.52;
+                        color: #4b4f58;
+                    }
+
+                    .croloft-fd-example-label {
+                        font-weight: 600;
+                        color: #16171a;
+                    }
+
+                    /* FAQ Accordion */
+                    .croloft-fd-faq-list {
+                        max-width: 680px;
+                        border-top: 1px solid #e6e7ea;
+                    }
+
+                    .croloft-fd-faq-item {
+                        border-bottom: 1px solid #e6e7ea;
+                    }
+
+                    .croloft-fd-faq-trigger {
+                        appearance: none;
+                        width: 100%;
+                        border: none;
+                        background: transparent;
+                        padding: 18px 4px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 16px;
+                        text-align: left;
+                        font-family: inherit;
+                        font-size: 1.02rem;
+                        font-weight: 500;
+                        line-height: 1.38;
+                        color: #16171a;
+                        cursor: pointer;
+                        transition: color 0.15s ease;
+                    }
+
+                    .croloft-fd-faq-trigger:hover {
+                        color: #0077cc;
+                    }
+
+                    .croloft-fd-faq-icon {
+                        flex-shrink: 0;
+                        color: #4b4f58;
+                        transition: transform 0.2s ease, color 0.15s ease;
+                    }
+
+                    .croloft-fd-faq-item.is-open .croloft-fd-faq-icon {
+                        transform: rotate(180deg);
+                        color: #0077cc;
+                    }
+
+                    .croloft-fd-faq-panel {
+                        display: none;
+                        padding: 0 4px 18px 4px;
+                    }
+
+                    .croloft-fd-faq-item.is-open .croloft-fd-faq-panel {
+                        display: block;
+                    }
+
+                    .croloft-fd-faq-answer {
+                        font-size: 0.95rem;
+                        line-height: 1.6;
+                        color: #34373e;
+                    }
+
+                    /* Right Sticky Section Nav & Leads/Contact Block */
+                    .croloft-fd-aside {
+                        position: sticky;
+                        top: ${stickyOffset}px;
+                    }
+
+                    .croloft-fd-nav-box {
+                        padding-left: 18px;
+                    }
+
+                    .croloft-fd-nav-caption {
+                        font-size: 0.76rem;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 0.06em;
+                        color: #7c8089;
+                        margin-bottom: 12px;
+                    }
+
+                    .croloft-fd-nav-list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
+                        border-left: 1px solid #e6e7ea;
+                    }
+
+                    .croloft-fd-nav-btn {
+                        appearance: none;
+                        width: 100%;
+                        border: none;
+                        border-left: 3px solid transparent;
+                        margin-left: -1px;
+                        background: transparent;
+                        padding: 6px 12px;
+                        text-align: left;
+                        font-family: inherit;
+                        font-size: 0.9rem;
+                        font-weight: 400;
+                        color: #4b4f58;
+                        cursor: pointer;
+                        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+                    }
+
+                    .croloft-fd-nav-btn:hover {
+                        background-color: #f6f6f5;
+                        color: #16171a;
+                    }
+
+                    .croloft-fd-nav-btn.is-active {
+                        border-left-color: #0077ff;
+                        color: #0077cc;
+                        font-weight: 600;
+                    }
+
+                    .croloft-fd-aside-leads {
+                        margin-top: 24px;
+                        padding-top: 20px;
+                        border-top: 1px solid #e6e7ea;
+                    }
+
+                    .croloft-fd-aside-leads-title {
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        color: #16171a;
+                        margin-bottom: 8px;
+                    }
+
+                    .croloft-fd-aside-leads-desc {
+                        font-size: 0.84rem;
+                        line-height: 1.55;
+                        color: #4b4f58;
+                    }
+
+                    .croloft-fd-aside-leads-desc a {
+                        color: #0077cc;
+                        text-decoration: none;
+                        font-weight: 500;
+                    }
+
+                    .croloft-fd-aside-leads-desc a:hover {
+                        color: #0091ff;
+                        text-decoration: underline;
+                    }
+
+                    /* Mobile & Tablet: Top Sticky Tabs with Bottom Border */
+                    @media (max-width: 900px) {
+                        .croloft-fd-root {
+                            padding-top: 0;
+                        }
+
+                        .croloft-fd-layout {
+                            grid-template-columns: 1fr;
+                            gap: 24px;
+                        }
+
+                        .croloft-fd-aside {
+                            order: -1;
+                            position: sticky;
+                            top: ${this._headerHeight}px;
+                            z-index: 30;
+                            background-color: rgba(255, 255, 255, 0.97);
+                            backdrop-filter: blur(10px);
+                            -webkit-backdrop-filter: blur(10px);
+                            margin: 0 calc(-1 * clamp(18px, 5vw, 56px));
+                            padding: 0 clamp(18px, 5vw, 56px);
+                            border-bottom: 1px solid #e6e7ea;
+                        }
+
+                        .croloft-fd-aside-leads {
+                            display: none;
+                        }
+
+                        .croloft-fd-nav-box {
+                            padding-left: 0;
+                        }
+
+                        .croloft-fd-nav-caption {
+                            display: none;
+                        }
+
+                        .croloft-fd-nav-list {
+                            flex-direction: row;
+                            align-items: stretch;
+                            border-left: none;
+                            overflow-x: auto;
+                            gap: 4px;
+                            scrollbar-width: none;
+                            -webkit-overflow-scrolling: touch;
+                        }
+
+                        .croloft-fd-nav-list::-webkit-scrollbar {
+                            display: none;
+                        }
+
+                        .croloft-fd-nav-btn {
+                            width: auto;
+                            white-space: nowrap;
+                            border-left: none;
+                            border-bottom: 2.5px solid transparent;
+                            margin-left: 0;
+                            padding: 13px 12px 11px;
+                            font-size: 0.86rem;
+                            flex-shrink: 0;
+                        }
+
+                        .croloft-fd-nav-btn:hover {
+                            background-color: transparent;
+                        }
+
+                        .croloft-fd-nav-btn.is-active {
+                            border-left-color: transparent;
+                            border-bottom-color: #0077ff;
+                            color: #0077cc;
+                            font-weight: 600;
+                        }
+                    }
+
+                    @media (max-width: 520px) {
+                        .croloft-fd-cta-row {
+                            flex-direction: column;
+                        }
+
+                        .croloft-fd-btn {
+                            width: 100%;
+                        }
+
+                        .croloft-fd-note {
+                            padding: 14px 16px;
+                        }
+                    }
+                </style>
+
+                <article class="croloft-fd-root" aria-label="${title}">
+                    <div class="croloft-fd-container">
+                        <div class="croloft-fd-layout">
+                            <div class="croloft-fd-main-col">
+                                <a class="croloft-fd-back" href="${backHref}">${backLabel}</a>
+
+                                <div class="croloft-fd-meta">
+                                    <span class="croloft-fd-group">${group}</span>
+                                    ${badge ? `<span class="croloft-fd-badge">${badge}</span>` : ''}
+                                </div>
+
+                                <h1 class="croloft-fd-title">${title}</h1>
+                                <p class="croloft-fd-desc">${description}</p>
+
+                                <div class="croloft-fd-cta-row">
+                                    <a class="croloft-fd-btn croloft-fd-btn--primary" href="${primaryCta.href}">${primaryCta.label}</a>
+                                    <a class="croloft-fd-btn croloft-fd-btn--secondary" href="${secondaryCta.href}">${secondaryCta.label}</a>
+                                </div>
+
+                                ${sections.map(sec => `
+                                    <section class="croloft-fd-section" id="sec-${sec.id}" aria-labelledby="heading-${sec.id}">
+                                        <h2 class="croloft-fd-sec-heading" id="heading-${sec.id}">${sec.heading}</h2>
+                                        <p class="croloft-fd-sec-intro">${sec.intro}</p>
+                                        ${sec.note ? `
+                                            <div class="croloft-fd-note" role="note">
+                                                <span class="croloft-fd-note-label">${sec.note.label}</span>
+                                                <p>${sec.note.text}</p>
+                                            </div>
+                                        ` : ''}
+                                        <div class="croloft-fd-blocks">
+                                            ${sec.blocks.map(blk => `
+                                                <div class="croloft-fd-block">
+                                                    <h3 class="croloft-fd-block-title">${blk.title}</h3>
+                                                    <p class="croloft-fd-block-explanation">${blk.explanation}</p>
+                                                    ${blk.example ? `
+                                                        <p class="croloft-fd-example">
+                                                            <span class="croloft-fd-example-label">Example:</span> ${blk.example}
+                                                        </p>
+                                                    ` : ''}
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </section>
+                                `).join('')}
+
+                                <section class="croloft-fd-section" id="sec-faqs" aria-labelledby="heading-faqs">
+                                    <h2 class="croloft-fd-sec-heading" id="heading-faqs">Frequently asked questions</h2>
+                                    <p class="croloft-fd-sec-intro">Quick answers to common questions about how this capability works and integrates.</p>
+                                    <div class="croloft-fd-faq-list">
+                                        ${faqs.map((faq, idx) => {
+                                            const isOpen = idx === this._openFaqIndex;
+                                            return `
+                                                <div class="croloft-fd-faq-item ${isOpen ? 'is-open' : ''}" data-faq-index="${idx}">
+                                                    <button
+                                                        type="button"
+                                                        class="croloft-fd-faq-trigger"
+                                                        data-faq-index="${idx}"
+                                                        aria-expanded="${isOpen ? 'true' : 'false'}"
+                                                    >
+                                                        <span>${faq.question}</span>
+                                                        <svg class="croloft-fd-faq-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                            <polyline points="5 8 10 13 15 8"></polyline>
+                                                        </svg>
+                                                    </button>
+                                                    <div class="croloft-fd-faq-panel">
+                                                        <p class="croloft-fd-faq-answer">${faq.answer}</p>
+                                                    </div>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </section>
+                            </div>
+
+                            <aside class="croloft-fd-aside" aria-label="Section navigation">
+                                <div class="croloft-fd-nav-box">
+                                    <div class="croloft-fd-nav-caption">On this page</div>
+                                    <nav class="croloft-fd-nav-list">
+                                        ${navItems.map((nav) => `
+                                            <button
+                                                type="button"
+                                                class="croloft-fd-nav-btn ${nav.id === this._activeSectionId ? 'is-active' : ''}"
+                                                data-target-id="${nav.id}"
+                                            >${nav.label}</button>
+                                        `).join('')}
+                                    </nav>
+
+                                    <div class="croloft-fd-aside-leads">
+                                        <div class="croloft-fd-aside-leads-title">${leadsSidebar.heading}</div>
+                                        <p class="croloft-fd-aside-leads-desc">${leadsSidebar.descriptionHtml}</p>
+                                    </div>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-feature-detail')) {
+            customElements.define('croloft-feature-detail', CroloftFeatureDetail);
+        }
+    </script>
+</body>
+</html>

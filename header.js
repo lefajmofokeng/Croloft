@@ -119,10 +119,11 @@ class CronosHeader extends HTMLElement {
                     { label: 'Media Services',      href: 'media-services.html' },
                     { label: 'Content Management',  href: 'content-management.html' },              
                 ]},
-                 { heading: 'Features', links: [
+                 { heading: 'Explore', links: [
                     { label: 'Capabilities & features', href: 'capabilities.html' },
                     { label: 'What\'s new',     href: 'whats-new.html' },
                     { label: 'Products',     href: 'products.html' },
+                    { label: 'Case Studies',     href: 'products.html' },
                 ]},
             ]},
             { label: 'Discover', i18nKey: 'nav-discover', megamenu: [
@@ -152,7 +153,7 @@ class CronosHeader extends HTMLElement {
 
     get ACTION_BUTTONS() {
         return [
-            { label: 'Log In', href: 'login.html', style: 'secondary', id: 'cronos-loginTrigger', i18nKey: 'btn-login' },
+            { label: 'Sign in to console', href: 'login.html', style: 'secondary', id: 'cronos-loginTrigger', i18nKey: 'btn-login' },
             { label: 'Get Pricing',  href: 'calculator.html',  style: 'primary', i18nKey: 'btn-contact' },
         ];
     }
@@ -449,15 +450,73 @@ class CronosHeader extends HTMLElement {
         .cronos-desktop-link-icon { display: none; }
 
         .cronos-header-action-buttons { display: flex; align-items: center; position: relative; }
-        .cronos-header-action-btn {
-            background: #0077cc; color: #f7f9fa; border: none; padding: 8px 15px;
-            border-radius: 50px; font-weight: 400; font-size: 15px; cursor: pointer;
-            margin-left: 10px; text-decoration: none; font-family: inherit; white-space: nowrap;
-        }
+        
         .cronos-header-action-btn:hover { background-color: #0081ff; }
 
+        .cronos-header-action-btn {
+  --border-width: 2px;
+  --chase-color: #5020ff; /* light blue */
+  --track-color: rgb(194, 28, 255);
+  --surface-color: #0f172a;
+
+  position: relative;
+  z-index: 0;
+   margin-left: 10px;
+  padding: 8px 15px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #f8fafc;
+  background: transparent;
+  border: none; text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Rotating light-blue beam */
+.cronos-header-action-btn::before {
+  content: "";
+  position: absolute;
+  inset: -120%; /* oversized so corners stay covered during rotation */
+  z-index: -2;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 100deg,
+    var(--track-color) 255deg 190deg, 
+    var(--chase-color) 320deg 360deg
+  );
+  animation: spin-chase 2.5s linear infinite;
+}
+
+/* Inner solid face that carves out the border */
+.cronos-header-action-btn::after {
+  content: "";
+  position: absolute;
+  inset: var(--border-width);
+  z-index: -1;
+  background: #080d1b;
+  border-radius: inherit;
+}
+
+/* Optional: pause or speed up on hover */
+.cronos-header-action-btn:hover::before {
+  animation-duration: 1.4s;
+}
+
+@keyframes spin-chase {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cronos-header-action-btn::before {
+    animation: none;
+  }
+}
+
         .cronos-header-secondary-btn {
-            background-color: #62b8fa32; color: #95d1ff; border: none; padding: 9px 15px;
+            background-color: #0077cc; color: #fff; border: none; padding: 8px 15px;
             border-radius: 50px; font-weight: 400; font-size: 15px; cursor: pointer;
             margin-left: 10px; text-decoration: none; font-family: inherit; white-space: nowrap;
         }

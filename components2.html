@@ -1,0 +1,68 @@
+
+<button class="light-blue-chase-btn">Get Started</button>
+<style>
+    .cronos-header-action-btn {
+  --border-width: 2px;
+  --chase-color: #7dd3fc; /* light blue */
+  --track-color: rgba(125, 211, 252, 0.16);
+  --surface-color: #0f172a;
+
+  position: relative;
+  z-index: 0;
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f8fafc;
+  background: var(--surface-color);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Rotating light-blue beam */
+.cronos-header-action-btn::before {
+  content: "";
+  position: absolute;
+  inset: -120%; /* oversized so corners stay covered during rotation */
+  z-index: -2;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 260deg,
+    var(--track-color) 290deg 320deg,
+    var(--chase-color) 355deg 360deg
+  );
+  animation: spin-chase 2.8s linear infinite;
+}
+
+/* Inner solid face that carves out the border */
+.cronos-header-action-btn::after {
+  content: "";
+  position: absolute;
+  inset: var(--border-width);
+  z-index: -1;
+  background: var(--surface-color);
+  border-radius: inherit;
+}
+
+/* Optional: pause or speed up on hover */
+.cronos-header-action-btn:hover::before {
+  animation-duration: 1.4s;
+}
+
+@keyframes spin-chase {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cronos-header-action-btn::before {
+    animation: none;
+  }
+}
+</style>
+
+
+
+

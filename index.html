@@ -14,6 +14,7 @@
     <script src="footer.js" defer></script> 
 
 <style>
+    
   @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
   @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-BookItalic.woff2') format('woff2'),url('fonts/CircularStd-BookItalic.woff') format('woff'); font-weight:400; font-style:italic; font-display:swap; }
   @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
@@ -23,29 +24,129 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Circular Std', sans-serif;
+  font-family: 'CircularProductMix', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 </style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+</style>
+
+<style>
+ /* ==========================================================================
+   Circular Std + Product Sans ('T', 't') Mixed Font Family
+   ========================================================================== */
+
+/* --- Weight 400 (Book / Regular) --- */
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-Book.woff2') format('woff2'),
+       url('fonts/CircularStd-Book.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Regular.ttf') format('woff2'),
+       url('fonts/ProductSans-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-BookItalic.woff2') format('woff2'),
+       url('fonts/CircularStd-BookItalic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Italic.woff2') format('woff2'),
+       url('fonts/ProductSans-Italic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+/* --- Weight 500 (Medium) --- */
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-Medium.woff2') format('woff2'),
+       url('fonts/CircularStd-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Medium.ttf') format('woff2'),
+       url('fonts/ProductSans-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+/* --- Weight 700 (Bold) --- */
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-Bold.woff2') format('woff2'),
+       url('fonts/CircularStd-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Bold.woff2') format('woff2'),
+       url('fonts/ProductSans-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+/* --- Weight 900 (Black) --- */
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-Black.woff2') format('woff2'),
+       url('fonts/CircularStd-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Black.woff2') format('woff2'),
+       url('fonts/ProductSans-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+/* Apply across your page or Shadow DOM */
+:host,
+body {
+  font-family: 'CircularProductMix', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+</style>
+
 
 </head>
 <body>
 
   <cronos-header></cronos-header>
-
-  <script>
-        (function() {
-          var k = '2263617e-f55a-40b9-8829-a1a5c7d0a96b';
-          var v = localStorage.getItem('croloft_vid');
-          if (!v) { v = crypto.randomUUID(); localStorage.setItem('croloft_vid', v); }
-          fetch('http://localhost:3000/api/track', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ site_key: k, path: location.pathname, visitor_id: v })
-          }).catch(function() {});
-        })();
-        </script>
-  
-    
 </body>
 </html>
 
@@ -3959,10 +4060,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3975,7 +4072,7 @@ document.addEventListener("DOMContentLoaded", function() {
             margin: 0;
             padding: 0;
             background-color: #ffffff;
-            overflow-x: clip;
+            overflow-x: clip; color: #ffe601;
         }
     </style>
 </head>
@@ -3997,8 +4094,8 @@ document.addEventListener("DOMContentLoaded", function() {
                     badgeText: 'PR',
                     badgeBg: '#1463ff',
                     badgeFg: '#ffffff',
-                    headline: 'Avoid paying for features you don’t need—estimate your exact build in under a minute',
-                    calloutText: 'Every project has different moving parts. Configure only the capabilities, integrations, and scale you actually plan to use to see a clear estimate before you commit.',
+                    headline: 'Avoid paying for features you don’t need — get an instant build estimate.',
+                    calloutText: 'Configure only the capabilities, integrations, and scale you actually plan to use to see a clear estimate before you commit.',
                     ctaLabel: 'Open pricing calculator',
                     ctaHref: 'calculator.html',
                     closeLabel: 'Dismiss pricing calculator banner'
@@ -4141,7 +4238,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         right: 0;
                         z-index: 90;
                         width: 100%;
-                        background-color: #fff;
+                        background-color: #f4f4f4;
                         backdrop-filter: blur(10px);
                         -webkit-backdrop-filter: blur(10px);
                         
@@ -4204,7 +4301,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                     .cronos-pb-card-copy {
                         margin: 0;
-                        font-size: 0.75rem;
+                        font-size: 0.85rem;
                         font-weight: 400;
                         line-height: 1.35;
                         color: #374151;
@@ -4230,7 +4327,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     .cronos-pb-close {
                         appearance: none;
                         border: 1px solid transparent;
-                        background: #g5g5g5;
+                        background: #e5e5e5;
                         color: #4b5563;
                         width: 28px;
                         height: 28px;
