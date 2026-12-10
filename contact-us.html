@@ -438,9 +438,7 @@
         .my-it-comp-image-box {
             width: 100%;
             height: 100%;
-            background: var(--my-it-comp-bg-light);
-            border: 1px solid var(--my-it-comp-border);
-            border-radius: 30px;
+           
             display: flex;
             align-items: center;
             justify-content: center;
@@ -557,10 +555,10 @@
         </ul>
 
         <div class="my-it-comp-center" id="my-it-center">
-            <div class="my-it-comp-display-set is-visible"><div class="my-it-comp-image-box"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop" alt="IT Strategy Meeting"></div></div>
-            <div class="my-it-comp-display-set"><div class="my-it-comp-image-box"><img src="https://images.unsplash.com/photo-1573164573938-c9a3db2e84ff?q=80&w=800&auto=format&fit=crop" alt="IT Support Center"></div></div>
-            <div class="my-it-comp-display-set"><div class="my-it-comp-image-box"><img src="https://images.unsplash.com/photo-1581093193856-11f2d65d496e?q=80&w=800&auto=format&fit=crop" alt="Cloud Data Center Servers"></div></div>
-            <div class="my-it-comp-display-set"><div class="my-it-comp-image-box"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop" alt="Software Developer Coding"></div></div>
+            <div class="my-it-comp-display-set is-visible"><div class="my-it-comp-image-box"><img src="thumbnails/002.png" alt="IT Strategy Meeting"></div></div>
+            <div class="my-it-comp-display-set"><div class="my-it-comp-image-box"><img src="thumbnails/005.png" alt="IT Support Center"></div></div>
+            <div class="my-it-comp-display-set"><div class="my-it-comp-image-box"><img src="thumbnails/Screenshot 2026-07-05 152348.png" alt="Cloud Data Center Servers"></div></div>
+            <div class="my-it-comp-display-set"><div class="my-it-comp-image-box"><img src="thumbnails/002.png" alt="Software Developer Coding"></div></div>
         </div>
 
         <div class="my-it-comp-right" id="my-it-right">
@@ -716,6 +714,665 @@
 
 
 
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croloft Maker Spotlight</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0c0e;
+            color: #ffffff;
+            font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+
+    <croloft-maker-spotlight heading="Surface is made for makers" interval="7000"></croloft-maker-spotlight>
+
+    <script>
+        class CroloftMakerSpotlight extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._activeIndex = 0;
+                this._progress = 0;
+                this._rafId = null;
+                this._lastTime = null;
+                this._paused = false;
+                this._unbindEvents = null;
+            }
+
+            static get observedAttributes() {
+                return ['heading', 'interval'];
+            }
+
+            get _intervalMs() {
+                const raw = Number(this.getAttribute('interval'));
+                return Number.isFinite(raw) && raw >= 1500 ? raw : 7000;
+            }
+
+            get CONTENT() {
+                return {
+                    heading: this.getAttribute('heading') || 'Surface is made for makers',
+                    makers: [
+                        {
+                            name: 'Makayla Lysiak',
+                            handle: '@MakaylaLysiak, Surface sponsored partner',
+                            quote: '"All of my tools live on my Microsoft Surface Pro. I can take it with me wherever I want because of its great battery life."',
+                            avatar: 'thumbnails/pexels-safari-consoler-3290243-16850254.jpg',
+                            avatarBg: 'linear-gradient(135deg, #8b4538 0%, #3b2320 100%)',
+                            avatarInitials: 'ML',
+                            bgImage: 'thumbnails/pexels-safari-consoler-3290243-16850254.jpg',
+                            bgGradient: 'radial-gradient(circle at 74% 38%, rgba(168, 72, 68, 0.22), transparent 45%), radial-gradient(circle at 24% 65%, rgba(45, 58, 82, 0.25), transparent 55%), linear-gradient(90deg, #0b0c0e 0%, #151417 48%, #1d191b 100%)',
+                            product: {
+                                title: 'Surface Pro 12-inch',
+                                price: '$1,149.99',
+                                ctaLabel: 'Buy',
+                                href: '#buy-surface-pro-12',
+                                image: 'thumbnails/pexels-safari-consoler-3290243-16850254.jpg',
+                                variant: 'pro'
+                            }
+                        },
+                        {
+                            name: 'Devon Brooks',
+                            handle: '@DevonBrooks, Industrial & 3D Designer',
+                            quote: '"Sketching concepts directly on the screen and testing assemblies in real time keeps my whole studio flow moving without friction."',
+                            avatar: '',
+                            avatarBg: 'linear-gradient(135deg, #2d4f6c 0%, #142230 100%)',
+                            avatarInitials: 'DB',
+                            bgImage: 'thumbnails/pexels-ayush-kumar-907951968-23466423.jpg',
+                            bgGradient: 'radial-gradient(circle at 70% 42%, rgba(37, 99, 145, 0.28), transparent 48%), radial-gradient(circle at 20% 70%, rgba(18, 28, 42, 0.35), transparent 55%), linear-gradient(90deg, #090b0f 0%, #0f1621 52%, #172233 100%)',
+                            product: {
+                                title: 'Surface Laptop 13.8-inch',
+                                price: '$1,299.99',
+                                ctaLabel: 'Buy',
+                                href: '#buy-surface-laptop-13-8',
+                                image: '',
+                                variant: 'laptop'
+                            }
+                        },
+                        {
+                            name: 'Nadia Patel',
+                            handle: '@NadiaPatel, Editorial Illustrator',
+                            quote: '"From rough thumbnails on the train to final color passes at my desk, the pen response feels natural the second I pick it up."',
+                            avatar: '',
+                            avatarBg: 'linear-gradient(135deg, #6b4c7a 0%, #2a1d33 100%)',
+                            avatarInitials: 'NP',
+                            bgImage: 'thumbnails/pexels-divinetechygirl-1181318.jpg',
+                            bgGradient: 'radial-gradient(circle at 72% 40%, rgba(126, 78, 148, 0.24), transparent 48%), linear-gradient(90deg, #0a090d 0%, #14111c 50%, #1e1829 100%)',
+                            product: {
+                                title: 'Surface Pro 13-inch',
+                                price: '$999.99',
+                                ctaLabel: 'Buy',
+                                href: '#buy-surface-pro-13',
+                                image: '',
+                                variant: 'pro'
+                            }
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._startLoop();
+            }
+
+            attributeChangedCallback() {
+                if (this.shadowRoot && this.shadowRoot.innerHTML) {
+                    this._stopLoop();
+                    if (this._unbindEvents) this._unbindEvents();
+                    this._activeIndex = 0;
+                    this._progress = 0;
+                    this.render();
+                    this._bindEvents();
+                    this._startLoop();
+                }
+            }
+
+            disconnectedCallback() {
+                this._stopLoop();
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _startLoop() {
+                this._stopLoop();
+                this._lastTime = performance.now();
+
+                const tick = (now) => {
+                    const dt = now - (this._lastTime || now);
+                    this._lastTime = now;
+
+                    if (!this._paused && !document.hidden) {
+                        this._progress += dt / this._intervalMs;
+                        if (this._progress >= 1) {
+                            const total = this.CONTENT.makers.length;
+                            this._activeIndex = (this._activeIndex + 1) % total;
+                            this._progress = 0;
+                            this._applyActiveMaker();
+                        } else {
+                            this._syncProgressBar();
+                        }
+                    }
+
+                    this._rafId = window.requestAnimationFrame(tick);
+                };
+
+                this._rafId = window.requestAnimationFrame(tick);
+            }
+
+            _stopLoop() {
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                    this._rafId = null;
+                }
+            }
+
+            _selectMaker(index) {
+                const total = this.CONTENT.makers.length;
+                if (index < 0 || index >= total) return;
+                this._activeIndex = index;
+                this._progress = 0;
+                this._lastTime = performance.now();
+                this._applyActiveMaker();
+            }
+
+            _syncProgressBar() {
+                const bar = this.shadowRoot.getElementById('msProgressBar');
+                if (!bar) return;
+                const pct = Math.max(0, Math.min(100, this._progress * 100));
+                bar.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+            }
+
+            _applyActiveMaker() {
+                const makers = this.CONTENT.makers;
+                const maker = makers[this._activeIndex];
+                if (!maker) return;
+
+                // 1. Update background layers
+                const bgLayers = this.shadowRoot.querySelectorAll('.ms-bg-layer');
+                bgLayers.forEach((layer, idx) => {
+                    layer.classList.toggle('is-active', idx === this._activeIndex);
+                });
+
+                // 2. Update avatar active state
+                const avatarBtns = this.shadowRoot.querySelectorAll('.ms-avatar-btn');
+                avatarBtns.forEach((btn, idx) => {
+                    const isActive = idx === this._activeIndex;
+                    btn.classList.toggle('is-active', isActive);
+                    btn.setAttribute('aria-pressed', String(isActive));
+                });
+
+                // 3. Crossfade quote & product text/card
+                const quoteText = this.shadowRoot.getElementById('msQuoteText');
+                const handleText = this.shadowRoot.getElementById('msHandleText');
+                const prodTitle = this.shadowRoot.getElementById('msProductTitle');
+                const prodPrice = this.shadowRoot.getElementById('msProductPrice');
+                const prodBuy = this.shadowRoot.getElementById('msProductBuy');
+                const prodThumb = this.shadowRoot.getElementById('msProductThumb');
+
+                if (quoteText) quoteText.textContent = maker.quote;
+                if (handleText) handleText.textContent = maker.handle;
+                if (prodTitle) prodTitle.textContent = maker.product.title;
+                if (prodPrice) prodPrice.textContent = maker.product.price;
+                if (prodBuy) {
+                    prodBuy.textContent = maker.product.ctaLabel;
+                    prodBuy.setAttribute('href', maker.product.href);
+                }
+                if (prodThumb) {
+                    prodThumb.className = `ms-product-thumb ${maker.product.variant === 'laptop' ? 'is-laptop' : 'is-pro'}`;
+                    if (maker.product.image) {
+                        prodThumb.innerHTML = `<img src="${this._escapeHtml(maker.product.image)}" alt="${this._escapeHtml(maker.product.title)}">`;
+                    } else {
+                        prodThumb.innerHTML = `<div class="ms-device-mock ${maker.product.variant === 'laptop' ? 'is-laptop' : ''}" aria-hidden="true"></div>`;
+                    }
+                }
+
+                this._syncProgressBar();
+            }
+
+            _bindEvents() {
+                const avatarBtns = Array.from(this.shadowRoot.querySelectorAll('.ms-avatar-btn'));
+                const cardsArea = this.shadowRoot.getElementById('msCardsStack');
+
+                const onAvatarClick = (e) => {
+                    const btn = e.currentTarget;
+                    const idx = Number(btn.getAttribute('data-index'));
+                    if (Number.isFinite(idx)) {
+                        this._selectMaker(idx);
+                    }
+                };
+
+                const onMouseEnter = () => {
+                    this._paused = true;
+                };
+
+                const onMouseLeave = () => {
+                    this._paused = false;
+                    this._lastTime = performance.now();
+                };
+
+                avatarBtns.forEach((btn) => btn.addEventListener('click', onAvatarClick));
+                if (cardsArea) {
+                    cardsArea.addEventListener('mouseenter', onMouseEnter);
+                    cardsArea.addEventListener('mouseleave', onMouseLeave);
+                }
+
+                this._unbindEvents = () => {
+                    avatarBtns.forEach((btn) => btn.removeEventListener('click', onAvatarClick));
+                    if (cardsArea) {
+                        cardsArea.removeEventListener('mouseenter', onMouseEnter);
+                        cardsArea.removeEventListener('mouseleave', onMouseLeave);
+                    }
+                };
+            }
+
+            _escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            render() {
+                const { heading, makers } = this.CONTENT;
+                const current = makers[this._activeIndex] || makers[0];
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #0b0c0e;
+                        color: #ffffff;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .ms-root,
+                    .ms-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .ms-root {
+                        position: relative;
+                        width: 100%;
+                        min-height: clamp(500px, 56vw, 680px);
+                        overflow: hidden;
+                        display: flex;
+                        align-items: stretch;
+                    }
+
+                    /* Background Layers with Smooth Crossfade */
+                    .ms-bg-layer {
+                        position: absolute;
+                        inset: 0;
+                        opacity: 0;
+                        transition: opacity 0.65s ease;
+                        background-size: cover;
+                        background-position: center;
+                        pointer-events: none;
+                        z-index: 0;
+                    }
+
+                    .ms-bg-layer.is-active {
+                        opacity: 1;
+                    }
+
+                    .ms-bg-scrim {
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(
+                            90deg,
+                            rgba(9, 10, 13, 0.78) 0%,
+                            rgba(9, 10, 13, 0.44) 48%,
+                            rgba(9, 10, 13, 0.16) 100%
+                        );
+                        z-index: 1;
+                        pointer-events: none;
+                    }
+
+                    /* Right-side visual scene artwork when bgImage is not provided */
+                    .ms-scene-visual {
+                        position: absolute;
+                        right: clamp(24px, 8vw, 130px);
+                        top: 50%;
+                        transform: translateY(-46%);
+                        width: clamp(260px, 34vw, 440px);
+                        height: clamp(280px, 38vw, 460px);
+                        z-index: 1;
+                        pointer-events: none;
+                        opacity: 0.42;
+                        border-radius: 28px;
+                        background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 70%);
+                        border: 1px solid rgba(255, 255, 255, 0.08);
+                    }
+
+                    .ms-container {
+                        position: relative;
+                        z-index: 2;
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        padding: clamp(36px, 5vw, 56px) clamp(18px, 3vw, 24px);
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        gap: 32px;
+                    }
+
+                    /* Top Heading & Avatars */
+                    .ms-top {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 16px;
+                    }
+
+                    .ms-heading {
+                        margin: 0;
+                        font-size: clamp(1.7rem, 3vw, 2.5rem);
+                        font-weight: 400;
+                        letter-spacing: -0.025em;
+                        line-height: 1.15;
+                        color: #ffffff;
+                    }
+
+                    .ms-avatars {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+
+                    .ms-avatar-btn {
+                        appearance: none;
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 50%;
+                        padding: 0;
+                        border: 2px solid rgba(255, 255, 255, 0.35);
+                        background: #22252a;
+                        color: #ffffff;
+                        font-family: inherit;
+                        font-size: 0.72rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        overflow: hidden;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        opacity: 0.68;
+                        transition: transform 0.16s ease, opacity 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+                    }
+
+                    .ms-avatar-btn:hover {
+                        opacity: 0.95;
+                        transform: translateY(-1px);
+                    }
+
+                    .ms-avatar-btn.is-active {
+                        opacity: 1;
+                        border-color: #ffffff;
+                        box-shadow: 0 0 0 2px rgba(0, 145, 255, 0.55);
+                    }
+
+                    .ms-avatar-btn img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    /* Bottom-Left Glass Stack */
+                    .ms-cards-stack {
+                        width: 100%;
+                        max-width: 440px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                    }
+
+                    .ms-quote-card {
+                        position: relative;
+                        border-radius: 10px;
+                        overflow: hidden;
+                        background: rgba(24, 26, 31, 0.72);
+                        backdrop-filter: blur(18px);
+                        -webkit-backdrop-filter: blur(18px);
+                        border: 1px solid rgba(255, 255, 255, 0.12);
+                        padding: 20px 22px 18px;
+                    }
+
+                    /* Animated Blue Progress Line at Top of Quote Card */
+                    .ms-progress-line {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        height: 2px;
+                        background: rgba(255, 255, 255, 0.12);
+                        overflow: hidden;
+                    }
+
+                    .ms-progress-fill {
+                        width: 100%;
+                        height: 100%;
+                        background: #2f80ed;
+                        transform-origin: left center;
+                        transform: scaleX(0);
+                        will-change: transform;
+                    }
+
+                    .ms-quote-text {
+                        margin: 0 0 12px 0;
+                        font-size: 0.92rem;
+                        font-weight: 400;
+                        line-height: 1.48;
+                        color: #f3f4f6;
+                    }
+
+                    .ms-quote-handle {
+                        margin: 0;
+                        font-size: 0.74rem;
+                        font-weight: 400;
+                        color: rgba(255, 255, 255, 0.72);
+                    }
+
+                    /* Attached Product Card */
+                    .ms-product-card {
+                        border-radius: 10px;
+                        background: rgba(24, 26, 31, 0.72);
+                        backdrop-filter: blur(18px);
+                        -webkit-backdrop-filter: blur(18px);
+                        border: 1px solid rgba(255, 255, 255, 0.12);
+                        padding: 12px 14px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 14px;
+                    }
+
+                    .ms-product-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 14px;
+                        min-width: 0;
+                    }
+
+                    .ms-product-thumb {
+                        width: 126px;
+                        height: 94px;
+                        border-radius: 6px;
+                        background: rgba(255, 255, 255, 0.06);
+                        overflow: hidden;
+                        flex-shrink: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .ms-product-thumb img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    .ms-device-mock {
+                        width: 46px;
+                        height: 32px;
+                        border-radius: 4px;
+                        background: linear-gradient(135deg, #4b5563 0%, #1f2937 100%);
+                        border: 1px solid rgba(255, 255, 255, 0.25);
+                    }
+
+                    .ms-device-mock.is-laptop {
+                        width: 52px;
+                        height: 30px;
+                        border-radius: 4px 4px 2px 2px;
+                    }
+
+                    .ms-product-info {
+                        min-width: 0;
+                    }
+
+                    .ms-product-title {
+                        margin: 0 0 3px 0;
+                        font-size: 0.86rem;
+                        font-weight: 500;
+                        color: #ffffff;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    .ms-product-price {
+                        margin: 0;
+                        font-size: 0.76rem;
+                        color: rgba(255, 255, 255, 0.76);
+                    }
+
+                    .ms-buy-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 6px 16px;
+                        border-radius: 60px;
+                        background-color: #1877f2;
+                        color: #ffffff;
+                        font-size: 0.8rem;
+                        font-weight: 400;
+                        letter-spacing: 0.02em;
+                        text-decoration: none;
+                        flex-shrink: 0;
+                        transition: background-color 0.15s ease;
+                    }
+
+                    .ms-buy-btn:hover {
+                        background-color: #1264d1;
+                    }
+
+                    @media (max-width: 768px) {
+                        .ms-root {
+                            min-height: 540px;
+                        }
+
+                        .ms-scene-visual {
+                            display: none;
+                        }
+
+                        .ms-cards-stack {
+                            max-width: 100%;
+                        }
+                    }
+                </style>
+
+                <section class="ms-root" aria-label="${this._escapeHtml(heading)}">
+                    ${makers.map((m, idx) => {
+                        const style = m.bgImage
+                            ? `background-image: url('${this._escapeHtml(m.bgImage)}');`
+                            : `background: ${m.bgGradient};`;
+                        return `<div class="ms-bg-layer ${idx === this._activeIndex ? 'is-active' : ''}" style="${style}" aria-hidden="true"></div>`;
+                    }).join('')}
+
+                    <div class="ms-bg-scrim" aria-hidden="true"></div>
+                    <div class="ms-scene-visual" aria-hidden="true"></div>
+
+                    <div class="ms-container">
+                        <div class="ms-top">
+                            <h2 class="ms-heading">${this._escapeHtml(heading)}</h2>
+
+                            <div class="ms-avatars" role="group" aria-label="Select featured creator">
+                                ${makers.map((m, idx) => {
+                                    const isActive = idx === this._activeIndex;
+                                    return `
+                                        <button
+                                            type="button"
+                                            class="ms-avatar-btn ${isActive ? 'is-active' : ''}"
+                                            data-index="${idx}"
+                                            aria-label="Show ${this._escapeHtml(m.name)}"
+                                            aria-pressed="${isActive ? 'true' : 'false'}"
+                                            style="background: ${m.avatarBg};"
+                                        >
+                                            ${m.avatar
+                                                ? `<img src="${this._escapeHtml(m.avatar)}" alt="${this._escapeHtml(m.name)}">`
+                                                : `<span>${this._escapeHtml(m.avatarInitials)}</span>`
+                                            }
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="ms-cards-stack" id="msCardsStack">
+                            <div class="ms-quote-card">
+                                <div class="ms-progress-line" aria-hidden="true">
+                                    <div class="ms-progress-fill" id="msProgressBar"></div>
+                                </div>
+                                <p class="ms-quote-text" id="msQuoteText">${this._escapeHtml(current.quote)}</p>
+                                <p class="ms-quote-handle" id="msHandleText">${this._escapeHtml(current.handle)}</p>
+                            </div>
+
+                            <div class="ms-product-card">
+                                <div class="ms-product-left">
+                                    <div class="ms-product-thumb ${current.product.variant === 'laptop' ? 'is-laptop' : 'is-pro'}" id="msProductThumb">
+                                        ${current.product.image
+                                            ? `<img src="${this._escapeHtml(current.product.image)}" alt="${this._escapeHtml(current.product.title)}">`
+                                            : `<div class="ms-device-mock ${current.product.variant === 'laptop' ? 'is-laptop' : ''}" aria-hidden="true"></div>`
+                                        }
+                                    </div>
+                                    <div class="ms-product-info">
+                                        <p class="ms-product-title" id="msProductTitle">${this._escapeHtml(current.product.title)}</p>
+                                        <p class="ms-product-price" id="msProductPrice">${this._escapeHtml(current.product.price)}</p>
+                                    </div>
+                                </div>
+                                <a class="ms-buy-btn" id="msProductBuy" href="${this._escapeHtml(current.product.href)}">${this._escapeHtml(current.product.ctaLabel)}</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-maker-spotlight')) {
+            customElements.define('croloft-maker-spotlight', CroloftMakerSpotlight);
+        }
+    </script>
+</body>
+</html>
 
 
 
@@ -726,6 +1383,303 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croloft Next Steps</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #141414;
+            color: #ffffff;
+            font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+
+    <croloft-next-steps label="Next Steps"></croloft-next-steps>
+
+    <script>
+        class CroloftNextSteps extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            static get observedAttributes() {
+                return ['label', 'accent'];
+            }
+
+            get CONTENT() {
+                return {
+                    label: this.getAttribute('label') || 'Next Steps',
+                    accentColor: this.getAttribute('accent') || '#76b900',
+                    primary: {
+                        title: 'Discover NVIDIA DSX OS',
+                        description: 'Operate AI clouds reliably and efficiently at scale with a portfolio of open, modular infrastructure software components.',
+                        ctaLabel: 'Learn More',
+                        href: '#discover-dsx-os'
+                    },
+                    secondary: [
+                        {
+                            title: 'Measure What Matters With Performance Benchmarking',
+                            description: 'Optimize AI workload performance on any NVIDIA infrastructure with NVIDIA performance benchmarking.',
+                            ctaLabel: 'Learn More',
+                            href: '#performance-benchmarking'
+                        },
+                        {
+                            title: 'Become An Exemplar Cloud',
+                            description: 'Achieve optimal AI workload performance per TCO in partnership with NVIDIA with data-driven validated benchmarks.',
+                            ctaLabel: 'Learn More',
+                            href: '#exemplar-cloud'
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            attributeChangedCallback() {
+                if (this.shadowRoot && this.shadowRoot.innerHTML) {
+                    this.render();
+                }
+            }
+
+            _escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            render() {
+                const { label, accentColor, primary, secondary } = this.CONTENT;
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    :host {
+                        --ns-accent: ${this._escapeHtml(accentColor)};
+                        display: block;
+                        width: 100%;
+                        background-color: #000;
+                        color: #ffffff;
+                        font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .ns-root,
+                    .ns-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .ns-root {
+                        width: 100%;
+                        padding: clamp(44px, 6vw, 72px) clamp(20px, 4vw, 48px) clamp(56px, 7.5vw, 92px);
+                    }
+
+                    .ns-container {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                    }
+
+                    .ns-top-label {
+                        margin: 0 0 clamp(36px, 5vw, 60px) 0;
+                        text-align: center;
+                        font-size: 1.1rem;
+                        font-weight: 500;
+                        letter-spacing: -0.01em;
+                        color: #ffffff;
+                    }
+
+                    .ns-grid {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr) minmax(0, 1fr);
+                        gap: clamp(32px, 4.5vw, 56px);
+                        align-items: start;
+                    }
+
+                    /* Left Primary Feature Column */
+                    .ns-primary {
+                        max-width: 490px;
+                    }
+
+                    .ns-primary-title {
+                        margin: 0 0 20px 0;
+                        font-size: clamp(1.75rem, 2.9vw, 2.35rem);
+                        font-weight: 700;
+                        letter-spacing: -0.025em;
+                        line-height: 1.15;
+                        color: #ffffff;
+                    }
+
+                    .ns-primary-desc {
+                        margin: 0 0 28px 0;
+                        font-size: clamp(1rem, 1.35vw, 1.14rem);
+                        font-weight: 400;
+                        line-height: 1.55;
+                        color: #e5e7eb;
+                    }
+
+                    .ns-primary-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 11px 18px;
+                        background-color: #0077cc;
+                        color: #fff;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        text-decoration: none;
+                        border-radius: 0;
+                        transition: filter 0.15s ease, transform 0.15s ease;
+                    }
+
+                    .ns-primary-btn:hover {
+                        filter: brightness(1.08);
+                        transform: translateY(-1px);
+                    }
+
+                    /* Right Secondary Columns */
+                    .ns-sec-item {
+                        padding-top: 2px;
+                    }
+
+                    .ns-sec-title {
+                        margin: 0 0 14px 0;
+                        font-size: clamp(1.15rem, 1.65vw, 1.38rem);
+                        font-weight: 600;
+                        letter-spacing: -0.02em;
+                        line-height: 1.24;
+                        color: #ffffff;
+                    }
+
+                    .ns-sec-desc {
+                        margin: 0 0 18px 0;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        line-height: 1.58;
+                        color: #d1d5db;
+                    }
+
+                    .ns-sec-link {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        font-size: 0.88rem;
+                        font-weight: 400;
+                        color: #ffffff;
+                        text-decoration: none;
+                        transition: opacity 0.15s ease;
+                    }
+
+                    .ns-sec-link:hover {
+                        opacity: 0.85;
+                    }
+
+                    .ns-sec-chevron {
+                        color: #0077cc;
+                        display: inline-flex;
+                        align-items: center;
+                        transition: transform 0.15s ease;
+                    }
+
+                    .ns-sec-link:hover .ns-sec-chevron {
+                        transform: translateX(3px);
+                    }
+
+                    @media (max-width: 960px) {
+                        .ns-grid {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                            gap: 36px 28px;
+                        }
+
+                        .ns-primary {
+                            grid-column: 1 / -1;
+                            max-width: 620px;
+                            padding-bottom: 12px;
+                            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                        }
+                    }
+
+                    @media (max-width: 600px) {
+                        .ns-grid {
+                            grid-template-columns: 1fr;
+                            gap: 32px;
+                        }
+
+                        .ns-top-label {
+                            text-align: left;
+                        }
+                    }
+                </style>
+
+                <section class="ns-root" aria-label="${this._escapeHtml(label)}">
+                    <div class="ns-container">
+                        <h2 class="ns-top-label">${this._escapeHtml(label)}</h2>
+
+                        <div class="ns-grid">
+                            <div class="ns-primary">
+                                <h3 class="ns-primary-title">${this._escapeHtml(primary.title)}</h3>
+                                <p class="ns-primary-desc">${this._escapeHtml(primary.description)}</p>
+                                <a class="ns-primary-btn" href="${this._escapeHtml(primary.href)}">${this._escapeHtml(primary.ctaLabel)}</a>
+                            </div>
+
+                            ${secondary.map((item) => `
+                                <div class="ns-sec-item">
+                                    <h3 class="ns-sec-title">${this._escapeHtml(item.title)}</h3>
+                                    <p class="ns-sec-desc">${this._escapeHtml(item.description)}</p>
+                                    <a class="ns-sec-link" href="${this._escapeHtml(item.href)}">
+                                        <span>${this._escapeHtml(item.ctaLabel)}</span>
+                                        <span class="ns-sec-chevron" aria-hidden="true">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="4 2 8 6 4 10"/>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-next-steps')) {
+            customElements.define('croloft-next-steps', CroloftNextSteps);
+        }
+    </script>
+</body>
+</html>
 
 
 

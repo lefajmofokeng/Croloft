@@ -226,3 +226,279 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Drop this snippet right before your closing </body> tag -->
+<style>
+  /* Scoped Reset & Container */
+  x-promo-spotlight-94x {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999999;
+    display: block;
+    width: calc(100vw - 32px);
+    max-width: 530px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  x-promo-spotlight-94x.xps94-hidden {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    pointer-events: none;
+  }
+
+  x-promo-spotlight-94x *,
+  x-promo-spotlight-94x *::before,
+  x-promo-spotlight-94x *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Main Card Surface */
+  .xps94-card {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background-color: #141414;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.18);
+    min-height: 235px;
+  }
+
+  /* Left Content Column */
+  .xps94-content {
+    flex: 1 1 62%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px 22px 26px 26px;
+    z-index: 2;
+  }
+
+  .xps94-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e4e4e7;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .xps94-headline {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    margin-bottom: 22px;
+  }
+
+  .xps94-cta-wrap {
+    margin-top: auto;
+  }
+
+  .xps94-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #dcdcdc;
+    color: #111111;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.15s ease;
+  }
+
+  .xps94-cta:hover {
+    background-color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .xps94-cta:active {
+    transform: translateY(0);
+  }
+
+  /* Right Visual Media Column */
+  .xps94-media {
+    position: relative;
+    flex: 0 0 38%;
+    min-width: 175px;
+    background-color: #262626;
+    overflow: hidden;
+  }
+
+  .xps94-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* Top-Right Circular Close Button */
+  .xps94-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.15s ease;
+  }
+
+  .xps94-close:hover {
+    background-color: #000000;
+    transform: scale(1.06);
+  }
+
+  .xps94-close svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 520px) {
+    x-promo-spotlight-94x {
+      right: 16px;
+      bottom: 16px;
+    }
+
+    .xps94-card {
+      flex-direction: column-reverse;
+      min-height: auto;
+    }
+
+    .xps94-media {
+      flex: none;
+      width: 100%;
+      height: 145px;
+    }
+
+    .xps94-content {
+      padding: 20px;
+    }
+
+    .xps94-headline {
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+  }
+</style>
+
+<x-promo-spotlight-94x id="xps94-widget" role="region" aria-label="Feature Announcement">
+  <div class="xps94-card">
+    <button type="button" class="xps94-close" id="xps94-dismiss-btn" aria-label="Dismiss announcement">
+      <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M1 1L13 13M13 1L1 13" />
+      </svg>
+    </button>
+
+    <div class="xps94-content">
+      <div>
+        <div class="xps94-eyebrow">NEW IN FIREFLY</div>
+        <h2 class="xps94-headline">Firefly Image: edit any image your way and change just the part you want.</h2>
+      </div>
+      <div class="xps94-cta-wrap">
+        <a href="#try-now" class="xps94-cta">Try now</a>
+      </div>
+    </div>
+
+    <div class="xps94-media">
+      <!-- Replace the src URL below with your own image path -->
+      <img
+        class="xps94-img"
+        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+        alt="Feature preview"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</x-promo-spotlight-94x>
+
+<script>
+  (function () {
+    const widget = document.getElementById('xps94-widget');
+    const closeBtn = document.getElementById('xps94-dismiss-btn');
+
+    if (!widget || !closeBtn) return;
+
+    // Optional: Uncomment the lines below to keep it dismissed during the user's browser session
+    // if (sessionStorage.getItem('xps94_dismissed') === '1') {
+    //   widget.remove();
+    //   return;
+    // }
+
+    closeBtn.addEventListener('click', function () {
+      widget.classList.add('xps94-hidden');
+      // sessionStorage.setItem('xps94_dismissed', '1');
+      setTimeout(function () {
+        widget.remove();
+      }, 260);
+    });
+  })();
+</script>
+
+
+

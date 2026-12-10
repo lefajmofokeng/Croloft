@@ -35,7 +35,7 @@ class CronosHeader extends HTMLElement {
         return [
             { label: 'Contact sales', href: 'contact-sales.html' },
             { label: 'Builders hub', href: 'developers.html' },
-            { label: 'Developer center', href: 'developer-hub.html' },
+            { label: 'Affiliate program', href: 'affiliates.html' },
             { label: 'Help center', href: 'help-center.html' }
         ];
     }
@@ -47,7 +47,7 @@ class CronosHeader extends HTMLElement {
                     { label: 'Startups',       href: 'startups.html' },
                     { label: 'Professional',   href: 'professional.html' },
                     { label: 'Enterprise',     href: 'enterprise.html' },
-                    { label: 'Marketplace',    href: 'marketplace.html', external: true }, 
+                    { label: 'Marketplace',    href: 'store.html', external: true }, 
                     { label: 'Schedule a Demo',  href: 'demo.html' },
                 ]},
                 { heading: 'Compare & Save', links: [
@@ -137,7 +137,7 @@ class CronosHeader extends HTMLElement {
 
     get ACTION_BUTTONS() {
         return [
-            { label: 'Sign in to console', href: 'login.html', style: 'secondary', id: 'cronos-loginTrigger', i18nKey: 'btn-login' },
+            { label: 'Sign In', href: 'login.html', style: 'secondary', id: 'cronos-loginTrigger', i18nKey: 'btn-login' },
             { label: 'Get Pricing',  href: 'calculator.html',  style: 'primary', i18nKey: 'btn-contact' },
         ];
     }
@@ -232,7 +232,6 @@ class CronosHeader extends HTMLElement {
 
     _buildNavList() {
         const downIcon = `<svg class="cronos-desktop-link-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
-        const chevronRight = `<svg class="cronos-mobile-dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="#f2f2f2" d="M8.025 22L6.25 20.225L14.475 12L6.25 3.775L8.025 2l10 10l-10 10Z" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
         return this.NAV_CONFIG.map(item => {
             if (!item.megamenu) {
@@ -247,7 +246,6 @@ class CronosHeader extends HTMLElement {
                     <a href="#" class="cronos-custom-nav-link" data-cronos-megamenu-trigger="${id}">
                         <span class="cronos-nav-label-text" data-i18n="${item.i18nKey || ''}">${this._getMsg(item.i18nKey, item.label)}</span>
                         ${downIcon}
-                        ${chevronRight}
                     </a>
                     <div class="cronos-mega-menu-container">
                         <div class="cronos-mega-menu-panel" data-cronos-megamenu-panel="${id}">
@@ -263,7 +261,6 @@ class CronosHeader extends HTMLElement {
     _buildMobileNavList() {
         let listHtml = this._buildNavList();
         const currentLangLabel = this._getMsg('lang-' + (localStorage.getItem('cronos_lang') || 'en'), 'Language');
-        const chevronRight = `<svg class="cronos-mobile-dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="#f2f2f2" d="M8.025 22L6.25 20.225L14.475 12L6.25 3.775L8.025 2l10 10l-10 10Z" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
         listHtml += `
             <li class="cronos-custom-nav-item--has-megamenu cronos-mobile-lang-drawer-item">
@@ -272,7 +269,6 @@ class CronosHeader extends HTMLElement {
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                         <span>Language: <strong>${currentLangLabel}</strong></span>
                     </span>
-                    ${chevronRight}
                 </a>
                 <div class="cronos-mega-menu-container">
                     <div class="cronos-mega-menu-panel" data-cronos-megamenu-panel="mobile-language-panel">
@@ -347,17 +343,30 @@ class CronosHeader extends HTMLElement {
             </ul>`;
     }
 
-    _buildMobileQuickStripHtml() {
+    _buildMobileDotsDrawerHtml() {
         return `
-            <div class="cronos-mobile-quick-strip" id="cronos-mobileQuickStrip" aria-label="Quick menu links">
-                <ul class="cronos-mobile-quick-strip-list">
+            <div class="cronos-mobile-dots-backdrop" id="cronos-mobileDotsBackdrop" aria-hidden="true"></div>
+            <aside class="cronos-mobile-dots-drawer" id="cronos-mobileDotsDrawer" role="dialog" aria-modal="true" aria-label="More navigation links">
+                <div class="cronos-mobile-dots-drawer-header">
+                    <span class="cronos-mobile-dots-drawer-title">More</span>
+                    <button type="button" class="cronos-mobile-dots-drawer-close" id="cronos-mobileDotsCloseBtn" aria-label="Close menu drawer">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <ul class="cronos-mobile-dots-drawer-list">
                     ${this.THREE_DOT_MENU_LINKS.map(link => `
-                        <li class="cronos-mobile-quick-strip-item">
-                            <a href="${link.href}" class="cronos-mobile-quick-strip-link">${link.label}</a>
+                        <li>
+                            <a href="${link.href}" class="cronos-mobile-dots-drawer-link">
+                                <span>${link.label}</span>
+                                
+                            </a>
                         </li>
                     `).join('')}
                 </ul>
-            </div>`;
+            </aside>`;
     }
 
     connectedCallback() {
@@ -379,7 +388,7 @@ class CronosHeader extends HTMLElement {
         const qr   = this.QR_DROPDOWN;
         const loginBtnConfig = this.ACTION_BUTTONS.find(b => b.id === 'cronos-loginTrigger') || { label: 'Log In', i18nKey: 'btn-login' };
         const dotsLinksHtml = this._buildDotsLinksHtml();
-        const mobileQuickStripHtml = this._buildMobileQuickStripHtml();
+        const mobileDotsDrawerHtml = this._buildMobileDotsDrawerHtml();
 
         this.shadowRoot.innerHTML = `
         <style>
@@ -442,8 +451,6 @@ class CronosHeader extends HTMLElement {
         }
         .cronos-custom-nav-link:hover { color: var(--cronos-color-text-muted); }
         .cronos-desktop-link-icon { display: none; }
-
-        .cronos-mobile-quick-strip { display: none; }
 
         .cronos-header-action-buttons { display: flex; align-items: center; position: relative; }
         
@@ -700,7 +707,6 @@ class CronosHeader extends HTMLElement {
         }
         .cronos-group-cta-btn:hover { border-color: var(--cronos-color-accent); color: var(--cronos-color-accent); }
 
-        .cronos-mobile-dropdown-icon { display: none; transition: transform 0.3s; }
         .cronos-mobile-controls-group { display: none; align-items: center; gap: 10px; z-index: 1010; position: relative; }
 
         .cronos-mobile-top-login-btn {
@@ -728,6 +734,31 @@ class CronosHeader extends HTMLElement {
             cursor: pointer;  border: 2px solid rgb(35, 43, 57); border-radius: 50px;
         }
         .cronos-mobile-header-search-icon-trigger svg { width: 18px; height: 18px; color: #afb4d1; }
+
+        .cronos-mobile-dots-trigger {
+            display: none;
+            background: transparent;
+            border: 2px solid rgb(35, 43, 57);
+            color: var(--cronos-color-text-light);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .cronos-mobile-dots-trigger:hover,
+        .cronos-mobile-dots-trigger.active {
+            background-color: #2b294a;
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .cronos-mobile-dots-backdrop,
+        .cronos-mobile-dots-drawer {
+            display: none;
+        }
 
         .cronos-mobile-toggle {
             background: none; border: none; width: 24px; height: 24px;
@@ -831,13 +862,100 @@ class CronosHeader extends HTMLElement {
             .cronos-header-back-btn { display: none !important; }
             .cronos-mobile-header-active-title { display: none !important; }
             .cronos-mobile-lang-drawer-item { display: none !important; }
-            .cronos-mobile-quick-strip { display: none !important; }
+            .cronos-mobile-dots-trigger,
+            .cronos-mobile-dots-backdrop,
+            .cronos-mobile-dots-drawer { display: none !important; }
         }
 
         @media (max-width: 1024px) {
             .cronos-custom-header-container { padding: 0 16px; }
             .cronos-mobile-toggle { display: block; }
-            .cronos-mobile-controls-group { display: flex; }
+            .cronos-mobile-controls-group { display: flex; gap: 8px; }
+            .cronos-mobile-dots-trigger { display: inline-flex; }
+
+            .cronos-mobile-dots-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(3, 5, 10, 0.65);
+                z-index: 2500;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.2s ease, visibility 0.2s ease;
+            }
+            .cronos-mobile-dots-backdrop.open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .cronos-mobile-dots-drawer {
+                display: block;
+                position: fixed;
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                background-color: #0d1527;
+                
+                border-radius: 25px;
+                padding: 16px;
+                z-index: 2600;
+                transform: translateY(calc(100% + 24px));
+                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+               
+            }
+            .cronos-mobile-dots-drawer.open {
+                transform: translateY(0);
+            }
+
+            .cronos-mobile-dots-drawer-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 12px 10px 12px;
+                margin-bottom: 8px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .cronos-mobile-dots-drawer-title {
+                color: var(--cronos-color-text-muted);
+                font-size: 0.9rem;
+                font-weight: 500;
+            }
+            .cronos-mobile-dots-drawer-close {
+                background: rgba(255, 255, 255, 0.05);
+                border: none;
+                color: #ffffff;
+                width: 30px;
+                height: 30px;
+                border-radius: 50px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+            .cronos-mobile-dots-drawer-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            .cronos-mobile-dots-drawer-link {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 12px;
+                border-radius: 8px;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 1rem;
+                font-weight: 400;
+                transition: background-color 0.15s ease;
+            }
+            .cronos-mobile-dots-drawer-link:hover,
+            .cronos-mobile-dots-drawer-link:active {
+                background-color: rgba(255, 255, 255, 0.07);
+            }
 
             .cronos-custom-main-nav {
                 position: fixed; top: var(--cronos-header-height); left: 0; width: 100%;
@@ -846,58 +964,10 @@ class CronosHeader extends HTMLElement {
                 transition: transform 0.3s ease; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; z-index: 900;
             }
             .cronos-header-wrapper.cronos-mobile-menu-open .cronos-custom-main-nav { transform: translateX(0); }
-
-            /* Horizontal quick strip: visible only when hamburger menu is open, hidden when a subpanel/nav link is open */
-            .cronos-mobile-quick-strip {
-                display: none;
-                width: 100%;
-                padding: 14px 20px 14px 20px;
-                border-bottom: 2px solid rgba(255, 255, 255, 0.08);
-                border-top: 2px solid rgba(255, 255, 255, 0.08);
-            }
-            .cronos-header-wrapper.cronos-mobile-menu-open:not(.cronos-subpanel-header-open) .cronos-mobile-quick-strip {
-                display: block;
-            }
-            .cronos-mobile-quick-strip-list {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                gap: 35px;
-                list-style: none;
-                margin: 0;
-                padding: 0;
-                overflow-x: auto;
-                overflow-y: hidden;
-                white-space: nowrap;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-            }
-            .cronos-mobile-quick-strip-list::-webkit-scrollbar {
-                display: none;
-            }
-            .cronos-mobile-quick-strip-item {
-                flex: 0 0 auto;
-            }
-            .cronos-mobile-quick-strip-link {
-                display: inline-flex;
-                align-items: center;
-                color: #fff;
-                font-size: 0.9rem;
-                font-weight: 400;
-                text-decoration: none;
-                white-space: nowrap;
-                transition: background-color 0.2s ease, border-color 0.2s ease;
-            }
-            .cronos-mobile-quick-strip-link:hover,
-            .cronos-mobile-quick-strip-link:active {
-                background-color: rgba(255, 255, 255, 0.14);
-                border-color: rgba(255, 255, 255, 0.22);
-            }
             
             .cronos-custom-nav-list { flex-direction: column; align-items: flex-start; padding: 0 20px; margin-left: 0; width: 100%; }
             .cronos-custom-nav-list li { margin: 0; width: 100%; position: static; }
-            .cronos-custom-nav-link { padding: 15px 0; font-size: 1.1rem; width: 100%; justify-content: space-between; }
-            .cronos-mobile-dropdown-icon { display: inline-block; }
+            .cronos-custom-nav-link { padding: 15px 0; font-size: 1.1rem; width: 100%; justify-content: flex-start; }
 
             .cronos-header-action-buttons { flex-direction: column; width: 100%; padding: 20px 20px 0 20px; margin-top: auto; }
             .cronos-header-action-btn, .cronos-header-secondary-btn { width: 100%; margin: 10px 0 0 0; padding: 15px 20px; text-align: center; font-size: 19px; }
@@ -964,7 +1034,6 @@ class CronosHeader extends HTMLElement {
                     </div>
 
                     <nav class="cronos-custom-main-nav">
-                        ${mobileQuickStripHtml}
                         <ul class="cronos-custom-nav-list">${this._buildMobileNavList()}</ul>
                         <div class="cronos-header-action-buttons">
                             
@@ -1031,12 +1100,21 @@ class CronosHeader extends HTMLElement {
                             </svg>
                         </button>
                         <a href="javascript:void(0)" id="cronos-mobileTopLoginBtn" class="cronos-mobile-top-login-btn" data-i18n="${loginBtnConfig.i18nKey || 'btn-login'}">${this._getMsg(loginBtnConfig.i18nKey, loginBtnConfig.label)}</a>
+                        <button type="button" class="cronos-mobile-dots-trigger" id="cronos-mobileDotsTrigger" aria-label="Open quick links drawer" aria-expanded="false">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <circle cx="12" cy="5" r="2" />
+                                <circle cx="12" cy="12" r="2" />
+                                <circle cx="12" cy="19" r="2" />
+                            </svg>
+                        </button>
                         <button class="cronos-mobile-toggle" id="cronos-mobileMenuToggle" aria-label="Toggle navigation menu">
                             <span></span><span></span><span></span>
                         </button>
                     </div>
                 </div>
             </header>
+
+            ${mobileDotsDrawerHtml}
             
             <div class="cronos-mega-menu-container cronos-desktop-mega-menu" id="cronos-desktopMegaMenu">
                 ${this._buildDesktopMegaMenuPanels()}
@@ -1124,12 +1202,42 @@ class CronosHeader extends HTMLElement {
 
         const desktopDotsTrigger        = shadow.getElementById('cronos-dotsTrigger');
         const desktopDotsContainer      = shadow.getElementById('cronos-dotsDropdownContainer');
+        const mobileDotsTrigger         = shadow.getElementById('cronos-mobileDotsTrigger');
+        const mobileDotsDrawer          = shadow.getElementById('cronos-mobileDotsDrawer');
+        const mobileDotsBackdrop        = shadow.getElementById('cronos-mobileDotsBackdrop');
+        const mobileDotsCloseBtn        = shadow.getElementById('cronos-mobileDotsCloseBtn');
 
         const closeDesktopDotsMenu = () => {
             if (desktopDotsContainer) desktopDotsContainer.classList.remove('show');
             if (desktopDotsTrigger) {
                 desktopDotsTrigger.classList.remove('active');
                 desktopDotsTrigger.setAttribute('aria-expanded', 'false');
+            }
+        };
+
+        const closeMobileDotsDrawer = () => {
+            if (mobileDotsDrawer) mobileDotsDrawer.classList.remove('open');
+            if (mobileDotsBackdrop) mobileDotsBackdrop.classList.remove('open');
+            if (mobileDotsTrigger) {
+                mobileDotsTrigger.classList.remove('active');
+                mobileDotsTrigger.setAttribute('aria-expanded', 'false');
+            }
+        };
+
+        const openMobileDotsDrawer = () => {
+            closeDesktopDotsMenu();
+            if (cronosHeaderWrapper.classList.contains('cronos-mobile-menu-open')) {
+                cronosHeaderWrapper.classList.remove('cronos-mobile-menu-open');
+                closeSubpanel();
+            }
+            if (mobileSearchOverlay && mobileSearchOverlay.classList.contains('open')) {
+                closeMobileSearchOverlay();
+            }
+            if (mobileDotsDrawer) mobileDotsDrawer.classList.add('open');
+            if (mobileDotsBackdrop) mobileDotsBackdrop.classList.add('open');
+            if (mobileDotsTrigger) {
+                mobileDotsTrigger.classList.add('active');
+                mobileDotsTrigger.setAttribute('aria-expanded', 'true');
             }
         };
 
@@ -1150,6 +1258,10 @@ class CronosHeader extends HTMLElement {
         });
 
         document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileDotsDrawer && mobileDotsDrawer.classList.contains('open')) {
+                closeMobileDotsDrawer();
+                return;
+            }
             if (e.key === '/' && document.activeElement !== desktopSearchField && document.activeElement !== mobileSearchField) {
                 const isInputElement = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) || document.activeElement.isContentEditable;
                 if (!isInputElement) {
@@ -1272,6 +1384,9 @@ class CronosHeader extends HTMLElement {
             if (window.innerWidth > 1024 && mobileSearchOverlay.classList.contains('open')) {
                 closeMobileSearchOverlay();
             }
+            if (window.innerWidth > 1024) {
+                closeMobileDotsDrawer();
+            }
             closeDesktopDotsMenu();
         });
 
@@ -1296,6 +1411,7 @@ class CronosHeader extends HTMLElement {
         const handleLoginClick = (e) => {
             e.preventDefault();
             e.stopPropagation();
+            closeMobileDotsDrawer();
             setActiveMenu(null, null);
             if (cronosQrDropdownContent) cronosQrDropdownContent.classList.remove('show');
             closeDesktopDotsMenu();
@@ -1315,6 +1431,27 @@ class CronosHeader extends HTMLElement {
         }
         if (mobileTopLoginBtn) {
             mobileTopLoginBtn.addEventListener('click', handleLoginClick);
+        }
+
+        if (mobileDotsTrigger) {
+            mobileDotsTrigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (mobileDotsDrawer && mobileDotsDrawer.classList.contains('open')) {
+                    closeMobileDotsDrawer();
+                } else {
+                    openMobileDotsDrawer();
+                }
+            });
+        }
+        if (mobileDotsCloseBtn) {
+            mobileDotsCloseBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeMobileDotsDrawer();
+            });
+        }
+        if (mobileDotsBackdrop) {
+            mobileDotsBackdrop.addEventListener('click', closeMobileDotsDrawer);
         }
 
         if (desktopDotsTrigger && desktopDotsContainer) {
@@ -1355,6 +1492,12 @@ class CronosHeader extends HTMLElement {
             if (!clickedInsideDesktopDots) {
                 closeDesktopDotsMenu();
             }
+            const clickedInsideMobileDots =
+                (mobileDotsDrawer && path.includes(mobileDotsDrawer)) ||
+                (mobileDotsTrigger && path.includes(mobileDotsTrigger));
+            if (!clickedInsideMobileDots) {
+                closeMobileDotsDrawer();
+            }
         });
 
         const handleSearchFiltering = (inputElement, resultsElement, quicklinksElement) => {
@@ -1390,6 +1533,7 @@ class CronosHeader extends HTMLElement {
 
         const openMobileSearchOverlay = () => {
             closeDesktopDotsMenu();
+            closeMobileDotsDrawer();
             if (cronosHeaderWrapper.classList.contains('cronos-mobile-menu-open')) {
                 cronosHeaderWrapper.classList.remove('cronos-mobile-menu-open');
                 closeSubpanel();
@@ -1542,6 +1686,7 @@ class CronosHeader extends HTMLElement {
 
         cronosMobileMenuToggle.addEventListener('click', () => {
             closeDesktopDotsMenu();
+            closeMobileDotsDrawer();
             cronosHeaderWrapper.classList.toggle('cronos-mobile-menu-open');
             cronosBody.classList.toggle('cronos-mobile-menu-active');
             if (!cronosHeaderWrapper.classList.contains('cronos-mobile-menu-open')) {
@@ -1563,10 +1708,11 @@ class CronosHeader extends HTMLElement {
             }
         });
 
-        shadow.querySelectorAll('.cronos-custom-nav-list a, .cronos-mobile-overlay-body a, .cronos-mobile-quick-strip-link').forEach(link => {
+        shadow.querySelectorAll('.cronos-custom-nav-list a, .cronos-mobile-overlay-body a, .cronos-mobile-dots-drawer-link').forEach(link => {
             if (link.hasAttribute('data-cronos-megamenu-trigger')) return;
             link.addEventListener('click', () => {
                 closeDesktopDotsMenu();
+                closeMobileDotsDrawer();
                 if (window.innerWidth <= 1024) {
                     cronosHeaderWrapper.classList.remove('cronos-mobile-menu-open');
                     closeMobileSearchOverlay();

@@ -1,3 +1,3770 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
+    
+    <title>Cronos</title>
+
+    <!-- WEB TAB ICON -->
+    <link rel="icon" type="image/png" href="thumbnails/top-1.png">
+
+    <script src="header.js" defer></script>
+    <script src="footer.js" defer></script> 
+
+</head>
+<body>
+
+</body>
+</html>
+
+
+
+<style>
+ /* ==========================================================================
+   Circular Std + Product Sans ('T', 't') Mixed Font Family
+   ========================================================================== */
+
+/* --- Weight 400 (Book / Regular) --- */
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-Book.woff2') format('woff2'),
+       url('fonts/CircularStd-Book.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Regular.ttf') format('woff2'),
+       url('fonts/ProductSans-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-BookItalic.woff2') format('woff2'),
+       url('fonts/CircularStd-BookItalic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Italic.woff2') format('woff2'),
+       url('fonts/ProductSans-Italic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+/* --- Weight 500 (Medium) --- */
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-Medium.woff2') format('woff2'),
+       url('fonts/CircularStd-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Medium.ttf') format('woff2'),
+       url('fonts/ProductSans-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+/* --- Weight 700 (Bold) --- */
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-Bold.woff2') format('woff2'),
+       url('fonts/CircularStd-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Bold.woff2') format('woff2'),
+       url('fonts/ProductSans-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+/* --- Weight 900 (Black) --- */
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/CircularStd-Black.woff2') format('woff2'),
+       url('fonts/CircularStd-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CircularProductMix';
+  src: url('fonts/ProductSans-Black.woff2') format('woff2'),
+       url('fonts/ProductSans-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  unicode-range: U+0054, U+0074; /* T, t */
+  font-display: swap;
+}
+
+/* Apply across your page or Shadow DOM */
+:host,
+body, * {
+  font-family: 'CircularProductMix', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Retail Store Navbar</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #1d1d1f;
+            font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+
+        /* Offset demo stage below the fixed 55px navbar */
+        .demo-stage {
+            padding-top: 127px; /* 55px fixed navbar + 72px spacing */
+            padding-left: 24px;
+            padding-right: 24px;
+            min-height: 140vh;
+            background: linear-gradient(180deg, #fafafa 0%, #ffffff 35%);
+            text-align: center;
+        }
+
+        .demo-stage h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: #1d1d1f;
+        }
+
+        .demo-stage p {
+            margin: 0 auto;
+            max-width: 560px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            color: #6e6e73;
+        }
+    </style>
+</head>
+<body>
+
+    <croloft-store-navbar brand="Croloft IT" active="Devices"></croloft-store-navbar>
+
+    
+    <script>
+        class CroloftStoreNavbar extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._openFlyoutIndex = null;
+                this._activeDrawer = null; // 'search' | 'favourites' | 'bag' | 'mobile' | null
+                this._closeTimer = null;
+                this._unbindEvents = null;
+
+                this._favourites = [
+                    {
+                        id: 'fav-cpu-ryzen9',
+                        name: 'AMD Ryzen 9 16-Core Desktop CPU',
+                        subtitle: 'AM5 · Socket · In Stock',
+                        price: 549
+                    },
+                    {
+                        id: 'fav-m365-family',
+                        name: 'Microsoft 365 Family (12-Month Key)',
+                        subtitle: 'Digital Code · Up to 6 Users',
+                        price: 99
+                    },
+                    {
+                        id: 'fav-panel-156',
+                        name: '15.6" FHD IPS 144Hz Replacement Laptop Screen',
+                        subtitle: '40-Pin eDP · Matte Finish',
+                        price: 129
+                    }
+                ];
+
+                this._bagItems = [
+                    {
+                        id: 'ddr5-32gb-kit',
+                        name: '32GB (2×16GB) DDR5 6000MHz RAM Kit',
+                        subtitle: 'Low-Profile Desktop DIMM · Ships Today',
+                        price: 139,
+                        qty: 1
+                    },
+                    {
+                        id: 'google-play-card-50',
+                        name: 'Google Play Digital Gift Card ($50)',
+                        subtitle: 'Instant Code Delivery',
+                        price: 50,
+                        qty: 1
+                    }
+                ];
+            }
+
+            static get observedAttributes() {
+                return ['brand', 'active'];
+            }
+
+            get NAV_DATA() {
+                return [
+                    {
+                        label: 'Store',
+                        featuredTitle: 'Featured IT Catalog',
+                        featuredLinks: [
+                            { label: 'All Devices & Hardware', href: '#all-hardware' },
+                            { label: 'PC & Laptop Components', href: '#components', badge: 'Popular' },
+                            { label: 'Keyboards, Mice & Peripherals', href: '#peripherals' },
+                            { label: 'Microsoft 365 & Gift Cards', href: '#cards-licenses', badge: 'Instant' }
+                        ],
+                        quickTitle: 'Quick Links',
+                        quickLinks: [
+                            { label: 'Compare Models & Specs', href: '#compare' },
+                            { label: 'Custom PC & Upgrade Help', href: '#builds' },
+                            { label: 'Bulk & Business Orders', href: '#business' },
+                            { label: 'Track Order', href: '#orders' }
+                        ],
+                        promo: {
+                            eyebrow: 'HARDWARE & SOFTWARE',
+                            title: 'Everything for workstations & daily tech',
+                            desc: 'Screens, RAM, CPUs, phones, mice, keyboards, Microsoft 365, and store cards in one place.',
+                            cta: 'Browse catalog',
+                            href: '#all-hardware'
+                        }
+                    },
+                    {
+                        label: 'Devices',
+                        featuredTitle: 'Computing & Smart Devices',
+                        featuredLinks: [
+                            { label: 'Laptops & Ultrabooks', href: '#laptops' },
+                            { label: 'Desktop Towers & Mini PCs', href: '#desktops' },
+                            { label: 'Tablets & E-Readers', href: '#tablets' },
+                            { label: 'Smartwatches & Wearables', href: '#wearables' }
+                        ],
+                        quickTitle: 'Popular Picks',
+                        quickLinks: [
+                            { label: 'Developer & Creator Laptops', href: '#dev-laptops' },
+                            { label: 'Office & Student Systems', href: '#office-pcs' },
+                            { label: 'Refurbished & Certified', href: '#certified' }
+                        ],
+                        promo: {
+                            eyebrow: 'WORK & STUDY',
+                            title: 'Ready-to-ship devices',
+                            desc: 'Configured for clean performance, reliability, and everyday productivity.',
+                            cta: 'Explore devices',
+                            href: '#laptops'
+                        }
+                    },
+                    {
+                        label: 'Phones',
+                        featuredTitle: 'Smartphones & Mobility',
+                        featuredLinks: [
+                            { label: 'iPhone & iOS Lineup', href: '#iphone', badge: 'New' },
+                            { label: 'Android Flagships & Mid-Range', href: '#android' },
+                            { label: 'Foldable & Slim Phones', href: '#foldables' },
+                            { label: 'Phone Cases, Chargers & Glass', href: '#phone-accessories' }
+                        ],
+                        quickTitle: 'Compare & Buy',
+                        quickLinks: [
+                            { label: 'Compare Phone Models', href: '#compare' },
+                            { label: 'Unlocked & Dual-SIM Options', href: '#unlocked' },
+                            { label: 'Power Banks & GaN Chargers', href: '#chargers' }
+                        ],
+                        promo: {
+                            eyebrow: 'SIDE BY SIDE',
+                            title: 'Compare phones & features',
+                            desc: 'Check display sizes, processors, camera systems, storage tiers, and pricing.',
+                            cta: 'Compare phones',
+                            href: '#compare'
+                        }
+                    },
+                    {
+                        label: 'Components',
+                        featuredTitle: 'Internal IT & PC Parts',
+                        featuredLinks: [
+                            { label: 'CPUs & Processors', href: '#cpus', badge: 'In Stock' },
+                            { label: 'RAM (DDR4 & DDR5 Memory)', href: '#ram' },
+                            { label: 'Laptop Screens & Display Panels', href: '#laptop-screens' },
+                            { label: 'NVMe SSDs, GPUs & Power Supplies', href: '#storage-gpus' }
+                        ],
+                        quickTitle: 'Part Categories',
+                        quickLinks: [
+                            { label: 'Motherboards & Cooling', href: '#cooling' },
+                            { label: 'Laptop Hinges, Batteries & Keyboards', href: '#spares' },
+                            { label: 'Compatibility Guide', href: '#compatibility' }
+                        ],
+                        promo: {
+                            eyebrow: 'UPGRADE & REPAIR',
+                            title: 'Replacement screens, RAM & CPUs',
+                            desc: 'Genuine panels, high-speed memory kits, and desktop/laptop processors for builds and repairs.',
+                            cta: 'Shop components',
+                            href: '#components'
+                        }
+                    },
+                    {
+                        label: 'Peripherals',
+                        featuredTitle: 'Desk & Input Gear',
+                        featuredLinks: [
+                            { label: 'Mechanical & Wireless Keyboards', href: '#keyboards' },
+                            { label: 'Ergonomic & Gaming Mice', href: '#mice' },
+                            { label: 'Monitors, Docks & USB-C Hubs', href: '#monitors-hubs' },
+                            { label: 'Headsets, Webcams & Cables', href: '#audio-cables' }
+                            
+                        ],
+                        quickTitle: 'Desk Setup',
+                        quickLinks: [
+                            { label: 'Keyboard & Mouse Bundles', href: '#combos' },
+                            { label: 'Desk Mats & Monitor Arms', href: '#desk-gear' }
+                        ],
+                        promo: {
+                            eyebrow: 'TACTILE PRECISION',
+                            title: 'Keyboards, mouses & monitors',
+                            desc: 'Low-latency wireless mice, crisp mechanical switches, and clean multi-monitor hubs.',
+                            cta: 'Shop peripherals',
+                            href: '#peripherals'
+                        }
+                    },
+                    {
+                        label: '365 & Cards',
+                        featuredTitle: 'Subscriptions & Gift Cards',
+                        featuredLinks: [
+                            { label: 'Microsoft 365 Personal & Family', href: '#microsoft-365', badge: 'Instant' },
+                            { label: 'Apple Gift Cards', href: '#apple-cards' },
+                            { label: 'Google Play Gift Cards', href: '#google-cards' },
+                            { label: 'Antivirus & Productivity Keys', href: '#software-keys' }
+                        ],
+                        quickTitle: 'Digital Delivery',
+                        quickLinks: [
+                            { label: 'Redeem & Activation Help', href: '#redeem-help' },
+                            { label: 'Business 365 Seats', href: '#m365-business' }
+                        ],
+                        promo: {
+                            eyebrow: 'INSTANT CODES',
+                            title: 'Microsoft 365, Apple & Google cards',
+                            desc: 'Get Office apps, cloud storage, app credits, and digital gift cards fast.',
+                            cta: 'Shop 365 & cards',
+                            href: '#cards-licenses'
+                        }
+                    }
+                ];
+            }
+
+            get SEARCH_CATALOG() {
+                return [
+                    { label: 'Laptop Screens (14", 15.6", 17.3" FHD / IPS / OLED)', category: 'Components', href: '#laptop-screens' },
+                    { label: 'RAM Modules — DDR4 & DDR5 (8GB, 16GB, 32GB, 64GB)', category: 'Components', href: '#ram' },
+                    { label: 'CPUs — Desktop & Laptop Processors', category: 'Components', href: '#cpus' },
+                    { label: 'Keyboards — Mechanical, Wireless & Ergonomic', category: 'Peripherals', href: '#keyboards' },
+                    { label: 'Mice / Mouses — Wireless, Ergonomic & High-DPI', category: 'Peripherals', href: '#mice' },
+                    { label: 'Phones — iPhone, Android & Foldables Comparison', category: 'Phones', href: '#compare' },
+                    { label: 'Microsoft 365 — Personal, Family & Business Licenses', category: '365 & Cards', href: '#microsoft-365' },
+                    { label: 'Apple Gift Cards & Google Play Gift Cards', category: '365 & Cards', href: '#apple-cards' }
+                ];
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) this._unbindEvents();
+                if (this._closeTimer) clearTimeout(this._closeTimer);
+            }
+
+            attributeChangedCallback() {
+                if (this.shadowRoot && this.shadowRoot.innerHTML) {
+                    this._rerender();
+                }
+            }
+
+            _escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            _setFlyout(index) {
+                if (this._closeTimer) {
+                    clearTimeout(this._closeTimer);
+                    this._closeTimer = null;
+                }
+                if (this._openFlyoutIndex === index) return;
+                this._openFlyoutIndex = index;
+                this._activeDrawer = null;
+                this._syncInteractiveState();
+            }
+
+            _scheduleCloseFlyout() {
+                if (this._closeTimer) clearTimeout(this._closeTimer);
+                this._closeTimer = setTimeout(() => {
+                    this._openFlyoutIndex = null;
+                    this._syncInteractiveState();
+                }, 140);
+            }
+
+            _toggleDrawer(drawerName) {
+                this._openFlyoutIndex = null;
+                this._activeDrawer = this._activeDrawer === drawerName ? null : drawerName;
+                this._syncInteractiveState();
+
+                if (this._activeDrawer === 'search') {
+                    requestAnimationFrame(() => {
+                        const input = this.shadowRoot.getElementById('nbSearchInput');
+                        if (input) input.focus();
+                    });
+                }
+            }
+
+            _closeAll() {
+                this._openFlyoutIndex = null;
+                this._activeDrawer = null;
+                this._syncInteractiveState();
+            }
+
+            _syncInteractiveState() {
+                const root = this.shadowRoot;
+                const backdrop = root.getElementById('nbBackdrop');
+                const flyout = root.getElementById('nbFlyout');
+                const searchPanel = root.getElementById('nbSearchPanel');
+                const favDrawer = root.getElementById('nbFavDrawer');
+                const bagDrawer = root.getElementById('nbBagDrawer');
+                const mobileDrawer = root.getElementById('nbMobileDrawer');
+
+                root.querySelectorAll('[data-nav-idx]').forEach((btn) => {
+                    const idx = Number(btn.getAttribute('data-nav-idx'));
+                    const isOpen = idx === this._openFlyoutIndex;
+                    btn.classList.toggle('is-open', isOpen);
+                    btn.setAttribute('aria-expanded', String(isOpen));
+                });
+
+                if (this._openFlyoutIndex !== null && this.NAV_DATA[this._openFlyoutIndex]) {
+                    this._populateFlyout(this.NAV_DATA[this._openFlyoutIndex]);
+                    flyout.classList.add('is-open');
+                    flyout.setAttribute('aria-hidden', 'false');
+                } else {
+                    flyout.classList.remove('is-open');
+                    flyout.setAttribute('aria-hidden', 'true');
+                }
+
+                const isSearch = this._activeDrawer === 'search';
+                const isFav = this._activeDrawer === 'favourites';
+                const isBag = this._activeDrawer === 'bag';
+                const isMobile = this._activeDrawer === 'mobile';
+
+                searchPanel.classList.toggle('is-open', isSearch);
+                searchPanel.setAttribute('aria-hidden', String(!isSearch));
+
+                favDrawer.classList.toggle('is-open', isFav);
+                favDrawer.setAttribute('aria-hidden', String(!isFav));
+
+                bagDrawer.classList.toggle('is-open', isBag);
+                bagDrawer.setAttribute('aria-hidden', String(!isBag));
+
+                mobileDrawer.classList.toggle('is-open', isMobile);
+                mobileDrawer.setAttribute('aria-hidden', String(!isMobile));
+
+                const hasOverlay = this._openFlyoutIndex !== null || this._activeDrawer !== null;
+                backdrop.classList.toggle('is-visible', hasOverlay);
+            }
+
+            _populateFlyout(item) {
+                const inner = this.shadowRoot.getElementById('nbFlyoutInner');
+                if (!inner) return;
+
+                inner.innerHTML = `
+                    <div class="nb-flyout-col nb-flyout-col--primary">
+                        <span class="nb-flyout-eyebrow">${this._escapeHtml(item.featuredTitle)}</span>
+                        <ul class="nb-flyout-list nb-flyout-list--large">
+                            ${item.featuredLinks.map((link) => `
+                                <li>
+                                    <a href="${this._escapeHtml(link.href)}" class="nb-flyout-link-lg">
+                                        <span>${this._escapeHtml(link.label)}</span>
+                                        ${link.badge ? `<span class="nb-pill-badge">${this._escapeHtml(link.badge)}</span>` : ''}
+                                    </a>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="nb-flyout-col">
+                        <span class="nb-flyout-eyebrow">${this._escapeHtml(item.quickTitle)}</span>
+                        <ul class="nb-flyout-list">
+                            ${item.quickLinks.map((link) => `
+                                <li>
+                                    <a href="${this._escapeHtml(link.href)}" class="nb-flyout-link-sm">${this._escapeHtml(link.label)}</a>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="nb-flyout-promo">
+                        <span class="nb-promo-tag">${this._escapeHtml(item.promo.eyebrow)}</span>
+                        <h3 class="nb-promo-title">${this._escapeHtml(item.promo.title)}</h3>
+                        <p class="nb-promo-desc">${this._escapeHtml(item.promo.desc)}</p>
+                        <a href="${this._escapeHtml(item.promo.href)}" class="nb-promo-cta">
+                            <span>${this._escapeHtml(item.promo.cta)}</span>
+                            <span aria-hidden="true">&rsaquo;</span>
+                        </a>
+                    </div>
+                `;
+            }
+
+            _moveFavToBag(favId) {
+                const fav = this._favourites.find((f) => f.id === favId);
+                if (!fav) return;
+
+                const existing = this._bagItems.find((b) => b.name === fav.name);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    this._bagItems.push({
+                        id: 'bag-' + fav.id,
+                        name: fav.name,
+                        subtitle: fav.subtitle,
+                        price: fav.price,
+                        qty: 1
+                    });
+                }
+                this._rerender();
+                this._activeDrawer = 'bag';
+                this._syncInteractiveState();
+            }
+
+            _removeFav(favId) {
+                this._favourites = this._favourites.filter((f) => f.id !== favId);
+                this._rerender();
+                this._activeDrawer = 'favourites';
+                this._syncInteractiveState();
+            }
+
+            _updateBagQty(id, delta) {
+                const target = this._bagItems.find((i) => i.id === id);
+                if (!target) return;
+                target.qty += delta;
+                if (target.qty <= 0) {
+                    this._bagItems = this._bagItems.filter((i) => i.id !== id);
+                }
+                this._rerender();
+                this._activeDrawer = 'bag';
+                this._syncInteractiveState();
+            }
+
+            _bindEvents() {
+                const root = this.shadowRoot;
+                const navShell = root.getElementById('nbShell');
+                const flyout = root.getElementById('nbFlyout');
+
+                const onMouseOver = (e) => {
+                    const trigger = e.target.closest('[data-nav-idx]');
+                    if (trigger) {
+                        this._setFlyout(Number(trigger.getAttribute('data-nav-idx')));
+                    }
+                };
+
+                const onShellLeave = () => {
+                    this._scheduleCloseFlyout();
+                };
+
+                const onFlyoutEnter = () => {
+                    if (this._closeTimer) {
+                        clearTimeout(this._closeTimer);
+                        this._closeTimer = null;
+                    }
+                };
+
+                const onClick = (e) => {
+                    const navTrigger = e.target.closest('[data-nav-idx]');
+                    if (navTrigger) {
+                        const idx = Number(navTrigger.getAttribute('data-nav-idx'));
+                        this._setFlyout(this._openFlyoutIndex === idx ? null : idx);
+                        return;
+                    }
+
+                    const actionBtn = e.target.closest('[data-action]');
+                    if (actionBtn) {
+                        const action = actionBtn.getAttribute('data-action');
+                        if (action === 'toggle-search') this._toggleDrawer('search');
+                        if (action === 'toggle-favourites') this._toggleDrawer('favourites');
+                        if (action === 'toggle-bag') this._toggleDrawer('bag');
+                        if (action === 'toggle-mobile') this._toggleDrawer('mobile');
+                        if (action === 'close-all') this._closeAll();
+                        return;
+                    }
+
+                    const addBagBtn = e.target.closest('[data-fav-add]');
+                    if (addBagBtn) {
+                        this._moveFavToBag(addBagBtn.getAttribute('data-fav-add'));
+                        return;
+                    }
+
+                    const remFavBtn = e.target.closest('[data-fav-remove]');
+                    if (remFavBtn) {
+                        this._removeFav(remFavBtn.getAttribute('data-fav-remove'));
+                        return;
+                    }
+
+                    const qtyBtn = e.target.closest('[data-qty-id]');
+                    if (qtyBtn) {
+                        const id = qtyBtn.getAttribute('data-qty-id');
+                        const delta = Number(qtyBtn.getAttribute('data-qty-delta'));
+                        this._updateBagQty(id, delta);
+                        return;
+                    }
+
+                    if (e.target.closest('a')) {
+                        this._closeAll();
+                    }
+                };
+
+                const onInput = (e) => {
+                    if (e.target.id !== 'nbSearchInput') return;
+                    const q = e.target.value.trim().toLowerCase();
+                    const list = root.getElementById('nbSearchResults');
+                    if (!list) return;
+
+                    const filtered = q
+                        ? this.SEARCH_CATALOG.filter(
+                            (s) => s.label.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)
+                        )
+                        : this.SEARCH_CATALOG;
+
+                    list.innerHTML = filtered.length
+                        ? filtered.map((s) => `
+                            <li>
+                                <a href="${this._escapeHtml(s.href)}" class="nb-search-result-link">
+                                    <span class="nb-search-arrow" aria-hidden="true">&rarr;</span>
+                                    <span>${this._escapeHtml(s.label)}</span>
+                                    <span class="nb-search-cat">${this._escapeHtml(s.category)}</span>
+                                </a>
+                            </li>
+                        `).join('')
+                        : `<li class="nb-search-empty">No matches for &ldquo;${this._escapeHtml(e.target.value)}&rdquo;</li>`;
+                };
+
+                const onKeyDown = (e) => {
+                    if (e.key === 'Escape') {
+                        this._closeAll();
+                    }
+                    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                        e.preventDefault();
+                        this._toggleDrawer('search');
+                    }
+                };
+
+                navShell.addEventListener('mouseover', onMouseOver);
+                navShell.addEventListener('mouseleave', onShellLeave);
+                flyout.addEventListener('mouseenter', onFlyoutEnter);
+                flyout.addEventListener('mouseleave', onShellLeave);
+                root.addEventListener('click', onClick);
+                root.addEventListener('input', onInput);
+                window.addEventListener('keydown', onKeyDown);
+
+                this._unbindEvents = () => {
+                    navShell.removeEventListener('mouseover', onMouseOver);
+                    navShell.removeEventListener('mouseleave', onShellLeave);
+                    flyout.removeEventListener('mouseenter', onFlyoutEnter);
+                    flyout.removeEventListener('mouseleave', onShellLeave);
+                    root.removeEventListener('click', onClick);
+                    root.removeEventListener('input', onInput);
+                    window.removeEventListener('keydown', onKeyDown);
+                };
+            }
+
+            _rerender() {
+                if (this._unbindEvents) this._unbindEvents();
+                this.render();
+                this._bindEvents();
+            }
+
+            render() {
+                const brand = this.getAttribute('brand') || 'Croloft IT';
+                const activeCategory = (this.getAttribute('active') || '').toLowerCase();
+                const favCount = this._favourites.length;
+                const totalQty = this._bagItems.reduce((sum, item) => sum + item.qty, 0);
+                const subtotal = this._bagItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    :host {
+                        display: block;
+                        width: 100%;
+                        position: relative;
+                        z-index: 65;
+                        font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .nb-root,
+                    .nb-root * {
+                        box-sizing: border-box;
+                    }
+
+                    /* Fixed 55px Top Bar — Never Disappears on Scroll */
+                    .nb-bar {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        z-index: 70;
+                        width: 100%;
+                        height: 55px;
+                        background-color: #fff;   
+                    }
+
+                    .nb-inner {
+                        max-width: 1200px;
+                        height: 100%;
+                        margin: 0 auto;
+                        padding: 0 22px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 16px;
+                    }
+
+                    /* Left Group: Logo + Left-Aligned Links */
+                    .nb-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 22px;
+                        min-width: 0;
+                    }
+
+                    .nb-brand {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        text-decoration: none;
+                        color: #1d1d1f;
+                        font-size: 0.92rem;
+                        font-weight: 600;
+                        letter-spacing: -0.02em;
+                        padding: 6px 0;
+                        white-space: nowrap;
+                        transition: opacity 0.16s ease;
+                    }
+
+                    .nb-brand:hover {
+                        opacity: 0.72;
+                    }
+
+                    .nb-brand-mark {
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 6px;
+                        background: #1d1d1f;
+                        color: #ffffff;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .nb-links {
+                        display: flex;
+                        align-items: center;
+                        gap: 2px;
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                    }
+
+                    .nb-nav-btn {
+                        appearance: none;
+                        background: transparent;
+                        border: none;
+                        border-radius: 999px;
+                        padding: 6px 10px;
+                        font-family: inherit;
+                        font-size: 0.9rem;
+                        font-weight: 400;
+                        letter-spacing: -0.005em;
+                        color: #1d1d1f;
+                        cursor: pointer;
+                        position: relative;
+                        white-space: nowrap;
+                        transition: background-color 0.16s ease, color 0.16s ease;
+                    }
+
+                    .nb-nav-btn:hover,
+                    .nb-nav-btn.is-open {
+                        background-color: #fff;
+                        color: #000000;
+                    }
+
+                    /* Right Utility Actions: Favourites + Search + Bag */
+                    .nb-actions {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        flex-shrink: 0;
+                    }
+
+                    .nb-icon-btn {
+                        appearance: none;
+                        background: transparent;
+                        border: none;
+                        border-radius: 999px;
+                        height: 32px;
+                        padding: 0 9px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        color: #1d1d1f;
+                        cursor: pointer;
+                        font-family: inherit;
+                        font-size: 0.76rem;
+                        font-weight: 500;
+                        white-space: nowrap;
+                        transition: background-color 0.16s ease, color 0.16s ease;
+                    }
+
+                    .nb-icon-btn:hover {
+                        background-color: rgba(0, 0, 0, 0.05);
+                    }
+
+                    .nb-kbd {
+                        font-size: 0.66rem;
+                        font-weight: 500;
+                        color: #6e6e73;
+                        background: rgba(0, 0, 0, 0.045);
+                        border: 1px solid rgba(0, 0, 0, 0.08);
+                        border-radius: 5px;
+                        padding: 1px 5px;
+                    }
+
+                    .nb-count-badge {
+                        min-width: 17px;
+                        height: 17px;
+                        padding: 0 5px;
+                        border-radius: 999px;
+                        background-color: #0071e3;
+                        color: #ffffff;
+                        font-size: 0.68rem;
+                        font-weight: 600;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .nb-count-badge--fav {
+                        background-color: #1d1d1f;
+                    }
+
+                    .nb-mobile-toggle {
+                        display: none;
+                    }
+
+                    /* Backdrop */
+                    .nb-backdrop {
+                        position: fixed;
+                        inset: 0;
+                        z-index: 66;
+                        background-color: rgba(15, 17, 21, 0.28);
+                        backdrop-filter: blur(6px);
+                        -webkit-backdrop-filter: blur(6px);
+                        opacity: 0;
+                        pointer-events: none;
+                        transition: opacity 0.24s ease;
+                    }
+
+                    .nb-backdrop.is-visible {
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+
+                    /* Hover Mega Flyout Below 55px Header */
+                    .nb-flyout {
+                        position: fixed;
+                        top: 55px;
+                        left: 0;
+                        right: 0;
+                        z-index: 69;
+                        background-color: rgba(255, 255, 255, 0.98);
+                        backdrop-filter: saturate(180%) blur(24px);
+                        -webkit-backdrop-filter: saturate(180%) blur(24px);
+                        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+                        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
+                        transform: translateY(-10px);
+                        opacity: 0;
+                        pointer-events: none;
+                        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+                    }
+
+                    .nb-flyout.is-open {
+                        transform: translateY(0);
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+
+                    .nb-flyout-inner {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        padding: 34px 22px 42px;
+                        display: grid;
+                        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.1fr);
+                        gap: 36px;
+                    }
+
+                    .nb-flyout-eyebrow {
+                        display: block;
+                        font-size: 0.72rem;
+                        font-weight: 500;
+                        color: #6e6e73;
+                        margin-bottom: 14px;
+                    }
+
+                    .nb-flyout-list {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 10px;
+                    }
+
+                    .nb-flyout-list--large {
+                        gap: 12px;
+                    }
+
+                    .nb-flyout-link-lg {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px;
+                        font-size: 1.25rem;
+                        font-weight: 600;
+                        letter-spacing: -0.02em;
+                        color: #1d1d1f;
+                        text-decoration: none;
+                        transition: color 0.14s ease, transform 0.14s ease;
+                    }
+
+                    .nb-flyout-link-lg:hover {
+                        color: #0066cc;
+                        transform: translateX(3px);
+                    }
+
+                    .nb-pill-badge {
+                        font-size: 0.68rem;
+                        font-weight: 600;
+                        color: #bf4800;
+                        background: #fff2eb;
+                        border: 1px solid #ffd8c2;
+                        padding: 2px 7px;
+                        border-radius: 999px;
+                    }
+
+                    .nb-flyout-link-sm {
+                        font-size: 0.86rem;
+                        font-weight: 500;
+                        color: #1d1d1f;
+                        text-decoration: none;
+                        transition: color 0.14s ease;
+                    }
+
+                    .nb-flyout-link-sm:hover {
+                        color: #0066cc;
+                    }
+
+                    .nb-flyout-promo {
+                        
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                    }
+
+                    .nb-promo-tag {
+                        font-size: 0.66rem;
+                        font-weight: 700;
+                        letter-spacing: 0.06em;
+                        color: #bf4800;
+                        margin-bottom: 6px;
+                    }
+
+                    .nb-promo-title {
+                        margin: 0 0 8px;
+                        font-size: 1.12rem;
+                        font-weight: 600;
+                        letter-spacing: -0.015em;
+                        color: #1d1d1f;
+                    }
+
+                    .nb-promo-desc {
+                        margin: 0 0 18px;
+                        font-size: 0.84rem;
+                        line-height: 1.45;
+                        color: #6e6e73;
+                    }
+
+                    .nb-promo-cta {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 5px;
+                        font-size: 0.84rem;
+                        font-weight: 600;
+                        color: #0066cc;
+                        text-decoration: none;
+                    }
+
+                    .nb-promo-cta:hover {
+                        text-decoration: underline;
+                    }
+
+                    /* Search Drawer Panel */
+                    .nb-search-panel {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        z-index: 80;
+                        background-color: #ffffff;
+                        border-bottom: 1px solid #e5e5ea;
+                        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+                        transform: translateY(-105%);
+                        opacity: 0;
+                        pointer-events: none;
+                        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+                    }
+
+                    .nb-search-panel.is-open {
+                        transform: translateY(0);
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+
+                    .nb-search-inner {
+                        max-width: 760px;
+                        margin: 0 auto;
+                        padding: 26px 22px 34px;
+                    }
+
+                    .nb-search-bar-row {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        border-bottom: 1px solid #d2d2d7;
+                        padding-bottom: 12px;
+                        margin-bottom: 20px;
+                    }
+
+                    .nb-search-input {
+                        flex: 1;
+                        border: none;
+                        outline: none;
+                        background: transparent;
+                        font-family: inherit;
+                        font-size: 1.28rem;
+                        font-weight: 500;
+                        letter-spacing: -0.02em;
+                        color: #1d1d1f;
+                    }
+
+                    .nb-search-input::placeholder {
+                        color: #86868b;
+                    }
+
+                    .nb-close-circle {
+                        appearance: none;
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 50%;
+                        border: none;
+                        background: #f5f5f7;
+                        color: #1d1d1f;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 0.85rem;
+                    }
+
+                    .nb-close-circle:hover {
+                        background: #e8e8ed;
+                    }
+
+                    .nb-search-results {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
+                    }
+
+                    .nb-search-result-link {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        padding: 9px 12px;
+                        border-radius: 10px;
+                        font-size: 0.88rem;
+                        font-weight: 500;
+                        color: #1d1d1f;
+                        text-decoration: none;
+                        transition: background-color 0.14s ease, color 0.14s ease;
+                    }
+
+                    .nb-search-result-link:hover {
+                        background-color: #f5f5f7;
+                        color: #0066cc;
+                    }
+
+                    .nb-search-arrow {
+                        color: #86868b;
+                    }
+
+                    .nb-search-cat {
+                        margin-left: auto;
+                        font-size: 0.72rem;
+                        color: #6e6e73;
+                        background: #f5f5f7;
+                        padding: 2px 8px;
+                        border-radius: 999px;
+                    }
+
+                    .nb-search-empty {
+                        padding: 10px 12px;
+                        font-size: 0.86rem;
+                        color: #6e6e73;
+                    }
+
+                    /* Slide-Over Drawers (Favourites & Bag) */
+                    .nb-side-drawer {
+                        position: fixed;
+                        top: 0;
+                        right: 0;
+                        bottom: 0;
+                        z-index: 80;
+                        width: 100%;
+                        max-width: 400px;
+                        background-color: #ffffff;
+                        border-left: 1px solid #e5e5ea;
+                        box-shadow: -20px 0 48px rgba(0, 0, 0, 0.12);
+                        display: flex;
+                        flex-direction: column;
+                        transform: translateX(102%);
+                        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .nb-side-drawer.is-open {
+                        transform: translateX(0);
+                    }
+
+                    .nb-drawer-head {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 18px 22px;
+                        border-bottom: 1px solid #e5e5ea;
+                    }
+
+                    .nb-drawer-title {
+                        margin: 0;
+                        font-size: 1.05rem;
+                        font-weight: 600;
+                        letter-spacing: -0.015em;
+                    }
+
+                    .nb-drawer-body {
+                        flex: 1;
+                        overflow-y: auto;
+                        padding: 20px 22px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 14px;
+                    }
+
+                    .nb-item-card {
+                        padding: 14px 16px;
+                        border: 1px solid #e5e5ea;
+                        border-radius: 14px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 10px;
+                    }
+
+                    .nb-item-card-top {
+                        display: flex;
+                        justify-content: space-between;
+                        gap: 12px;
+                    }
+
+                    .nb-item-name {
+                        margin: 0 0 3px;
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        color: #1d1d1f;
+                    }
+
+                    .nb-item-sub {
+                        margin: 0;
+                        font-size: 0.76rem;
+                        color: #6e6e73;
+                    }
+
+                    .nb-item-price {
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        color: #1d1d1f;
+                        white-space: nowrap;
+                    }
+
+                    .nb-fav-actions {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+
+                    .nb-mini-pill {
+                        appearance: none;
+                        border: none;
+                        border-radius: 999px;
+                        padding: 5px 12px;
+                        background: #0071e3;
+                        color: #ffffff;
+                        font-family: inherit;
+                        font-size: 0.75rem;
+                        font-weight: 500;
+                        cursor: pointer;
+                    }
+
+                    .nb-mini-pill:hover {
+                        background: #0077ed;
+                    }
+
+                    .nb-mini-link {
+                        appearance: none;
+                        border: none;
+                        background: transparent;
+                        color: #6e6e73;
+                        font-family: inherit;
+                        font-size: 0.75rem;
+                        cursor: pointer;
+                        padding: 4px 6px;
+                    }
+
+                    .nb-mini-link:hover {
+                        color: #1d1d1f;
+                    }
+
+                    .nb-qty-row {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+
+                    .nb-qty-btn {
+                        appearance: none;
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 50%;
+                        border: 1px solid #d2d2d7;
+                        background: #ffffff;
+                        color: #1d1d1f;
+                        font-size: 0.85rem;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .nb-qty-btn:hover {
+                        border-color: #1d1d1f;
+                    }
+
+                    .nb-qty-val {
+                        font-size: 0.82rem;
+                        font-weight: 600;
+                        min-width: 14px;
+                        text-align: center;
+                    }
+
+                    .nb-drawer-footer {
+                        padding: 18px 22px 24px;
+                        border-top: 1px solid #e5e5ea;
+                        background: #fafafa;
+                    }
+
+                    .nb-subtotal-row {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: baseline;
+                        margin-bottom: 14px;
+                    }
+
+                    .nb-subtotal-label {
+                        font-size: 0.86rem;
+                        color: #6e6e73;
+                    }
+
+                    .nb-subtotal-val {
+                        font-size: 1.15rem;
+                        font-weight: 600;
+                        color: #1d1d1f;
+                    }
+
+                    .nb-checkout-btn {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 100%;
+                        height: 44px;
+                        border-radius: 999px;
+                        background-color: #0071e3;
+                        color: #ffffff;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        text-decoration: none;
+                        transition: background-color 0.16s ease;
+                    }
+
+                    .nb-checkout-btn:hover {
+                        background-color: #0077ed;
+                    }
+
+                    /* Mobile Full-Height Drawer */
+                    .nb-mobile-drawer {
+                        position: fixed;
+                        inset: 0;
+                        z-index: 80;
+                        background-color: #ffffff;
+                        display: flex;
+                        flex-direction: column;
+                        transform: translateY(-102%);
+                        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    .nb-mobile-drawer.is-open {
+                        transform: translateY(0);
+                    }
+
+                    .nb-mobile-list {
+                        list-style: none;
+                        margin: 0;
+                        padding: 20px 28px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 14px;
+                        overflow-y: auto;
+                    }
+
+                    .nb-mobile-link {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        font-size: 1.5rem;
+                        font-weight: 600;
+                        letter-spacing: -0.02em;
+                        color: #1d1d1f;
+                        text-decoration: none;
+                        padding: 4px 0;
+                    }
+
+                    @media (max-width: 980px) {
+                        .nb-links,
+                        .nb-kbd,
+                        .nb-fav-text {
+                            display: none;
+                        }
+
+                        .nb-mobile-toggle {
+                            display: inline-flex;
+                        }
+                    }
+                </style>
+
+                <div class="nb-root" id="nbShell">
+                    <!-- Fixed 55px Top Bar -->
+                    <header class="nb-bar">
+                        <div class="nb-inner">
+                            <div class="nb-left">
+                                <a href="#" class="nb-brand" aria-label="${this._escapeHtml(brand)} Home">
+                                    <span class="nb-brand-mark" aria-hidden="true">
+                                        <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M3 11L8 4l5 7"/>
+                                        </svg>
+                                    </span>
+                                    <span>${this._escapeHtml(brand)}</span>
+                                </a>
+
+                                <nav aria-label="Store categories">
+                                    <ul class="nb-links">
+                                        ${this.NAV_DATA.map((item, idx) => {
+                                            const isCurrent = item.label.toLowerCase() === activeCategory;
+                                            return `
+                                                <li>
+                                                    <button
+                                                        type="button"
+                                                        class="nb-nav-btn ${isCurrent ? 'is-current' : ''}"
+                                                        data-nav-idx="${idx}"
+                                                        aria-expanded="false"
+                                                    >
+                                                        ${this._escapeHtml(item.label)}
+                                                    </button>
+                                                </li>
+                                            `;
+                                        }).join('')}
+                                    </ul>
+                                </nav>
+                            </div>
+
+                            <div class="nb-actions">
+                                <button type="button" class="nb-icon-btn" data-action="toggle-favourites" aria-label="Favourites">
+                                    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M10 17.2s-6.8-4.3-6.8-9.2a4 4 0 0 1 6.8-2.8 4 4 0 0 1 6.8 2.8c0 4.9-6.8 9.2-6.8 9.2z"/>
+                                    </svg>
+                                    <span class="nb-fav-text">Favourites</span>
+                                    ${favCount > 0 ? `<span class="nb-count-badge nb-count-badge--fav">${favCount}</span>` : ''}
+                                </button>
+
+                                <button type="button" class="nb-icon-btn" data-action="toggle-search" aria-label="Search store">
+                                    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="9" cy="9" r="6.2"/>
+                                        <line x1="13.6" y1="13.6" x2="18" y2="18"/>
+                                    </svg>
+                                    <span class="nb-kbd">⌘K</span>
+                                </button>
+
+                                <button type="button" class="nb-icon-btn" data-action="toggle-bag" aria-label="Shopping bag">
+                                    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4.5 7h11l.8 10H3.7L4.5 7z"/>
+                                        <path d="M7.2 7V5.4a2.8 2.8 0 0 1 5.6 0V7"/>
+                                    </svg>
+                                    ${totalQty > 0 ? `<span class="nb-count-badge">${totalQty}</span>` : ''}
+                                </button>
+
+                                <button type="button" class="nb-icon-btn nb-mobile-toggle" data-action="toggle-mobile" aria-label="Open menu">
+                                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                                        <line x1="3" y1="7" x2="17" y2="7"/>
+                                        <line x1="3" y1="13" x2="17" y2="13"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mega Flyout Panel -->
+                        <div class="nb-flyout" id="nbFlyout" aria-hidden="true">
+                            <div class="nb-flyout-inner" id="nbFlyoutInner"></div>
+                        </div>
+                    </header>
+
+                    <!-- Shared Blur Backdrop -->
+                    <div class="nb-backdrop" id="nbBackdrop" data-action="close-all"></div>
+
+                    <!-- Command Search Drawer -->
+                    <div class="nb-search-panel" id="nbSearchPanel" role="dialog" aria-modal="true" aria-label="Search IT catalog" aria-hidden="true">
+                        <div class="nb-search-inner">
+                            <div class="nb-search-bar-row">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#86868b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="9" cy="9" r="6.2"/>
+                                    <line x1="13.6" y1="13.6" x2="18" y2="18"/>
+                                </svg>
+                                <input id="nbSearchInput" class="nb-search-input" type="search" placeholder="Search screens, RAM, CPUs, keyboards, mouses, 365, cards…" autocomplete="off">
+                                <button type="button" class="nb-close-circle" data-action="close-all" aria-label="Close search">✕</button>
+                            </div>
+
+                            <span class="nb-flyout-eyebrow">IT Catalog &amp; Quick Links</span>
+                            <ul class="nb-search-results" id="nbSearchResults">
+                                ${this.SEARCH_CATALOG.map((s) => `
+                                    <li>
+                                        <a href="${this._escapeHtml(s.href)}" class="nb-search-result-link">
+                                            <span class="nb-search-arrow" aria-hidden="true">&rarr;</span>
+                                            <span>${this._escapeHtml(s.label)}</span>
+                                            <span class="nb-search-cat">${this._escapeHtml(s.category)}</span>
+                                        </a>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Slide-Over Favourites Drawer -->
+                    <aside class="nb-side-drawer" id="nbFavDrawer" role="dialog" aria-modal="true" aria-label="Favourites" aria-hidden="true">
+                        <div class="nb-drawer-head">
+                            <h2 class="nb-drawer-title">Favourites (${favCount})</h2>
+                            <button type="button" class="nb-close-circle" data-action="close-all" aria-label="Close favourites">✕</button>
+                        </div>
+
+                        <div class="nb-drawer-body">
+                            ${this._favourites.length
+                                ? this._favourites.map((item) => `
+                                    <div class="nb-item-card">
+                                        <div class="nb-item-card-top">
+                                            <div>
+                                                <p class="nb-item-name">${this._escapeHtml(item.name)}</p>
+                                                <p class="nb-item-sub">${this._escapeHtml(item.subtitle)}</p>
+                                            </div>
+                                            <span class="nb-item-price">$${item.price.toLocaleString()}</span>
+                                        </div>
+                                        <div class="nb-fav-actions">
+                                            <button type="button" class="nb-mini-pill" data-fav-add="${this._escapeHtml(item.id)}">Add to Bag</button>
+                                            <button type="button" class="nb-mini-link" data-fav-remove="${this._escapeHtml(item.id)}">Remove</button>
+                                        </div>
+                                    </div>
+                                `).join('')
+                                : `<p style="color:#6e6e73; font-size:0.9rem;">No saved items in favourites yet.</p>`
+                            }
+                        </div>
+                    </aside>
+
+                    <!-- Slide-Over Shopping Bag Drawer -->
+                    <aside class="nb-side-drawer" id="nbBagDrawer" role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden="true">
+                        <div class="nb-drawer-head">
+                            <h2 class="nb-drawer-title">Your Bag (${totalQty})</h2>
+                            <button type="button" class="nb-close-circle" data-action="close-all" aria-label="Close bag">✕</button>
+                        </div>
+
+                        <div class="nb-drawer-body">
+                            ${this._bagItems.length
+                                ? this._bagItems.map((item) => `
+                                    <div class="nb-item-card">
+                                        <div class="nb-item-card-top">
+                                            <div>
+                                                <p class="nb-item-name">${this._escapeHtml(item.name)}</p>
+                                                <p class="nb-item-sub">${this._escapeHtml(item.subtitle)}</p>
+                                            </div>
+                                            <span class="nb-item-price">$${(item.price * item.qty).toLocaleString()}</span>
+                                        </div>
+                                        <div class="nb-qty-row">
+                                            <button type="button" class="nb-qty-btn" data-qty-id="${this._escapeHtml(item.id)}" data-qty-delta="-1" aria-label="Decrease quantity">&minus;</button>
+                                            <span class="nb-qty-val">${item.qty}</span>
+                                            <button type="button" class="nb-qty-btn" data-qty-id="${this._escapeHtml(item.id)}" data-qty-delta="1" aria-label="Increase quantity">+</button>
+                                        </div>
+                                    </div>
+                                `).join('')
+                                : `<p style="color:#6e6e73; font-size:0.9rem;">Your bag is currently empty.</p>`
+                            }
+                        </div>
+
+                        <div class="nb-drawer-footer">
+                            <div class="nb-subtotal-row">
+                                <span class="nb-subtotal-label">Estimated Total</span>
+                                <span class="nb-subtotal-val">$${subtotal.toLocaleString()}</span>
+                            </div>
+                            <a href="#checkout" class="nb-checkout-btn">Check Out</a>
+                        </div>
+                    </aside>
+
+                    <!-- Mobile Navigation Drawer -->
+                    <div class="nb-mobile-drawer" id="nbMobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile menu" aria-hidden="true">
+                        <div class="nb-drawer-head">
+                            <span class="nb-drawer-title">${this._escapeHtml(brand)}</span>
+                            <button type="button" class="nb-close-circle" data-action="close-all" aria-label="Close menu">✕</button>
+                        </div>
+                        <ul class="nb-mobile-list">
+                            ${this.NAV_DATA.map((item) => `
+                                <li>
+                                    <a href="${this._escapeHtml(item.featuredLinks[0]?.href || '#')}" class="nb-mobile-link">
+                                        <span>${this._escapeHtml(item.label)}</span>
+                                        <span style="color:#86868b; font-weight:400;" aria-hidden="true">&rsaquo;</span>
+                                    </a>
+                                </li>
+                            `).join('')}
+                            <li>
+                                <button type="button" class="nb-mobile-link" data-action="toggle-favourites" style="width:100%; background:none; border:none; font-family:inherit; cursor:pointer; text-align:left;">
+                                    <span>Favourites (${favCount})</span>
+                                    <span style="color:#86868b; font-weight:400;" aria-hidden="true">&rsaquo;</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-store-navbar')) {
+            customElements.define('croloft-store-navbar', CroloftStoreNavbar);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croloft Maker Spotlight</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0c0e;
+            color: #ffffff;
+            font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+
+    <croloft-maker-spotlight heading="Surface is made for makers" interval="7000"></croloft-maker-spotlight>
+
+    <script>
+        class CroloftMakerSpotlight extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._activeIndex = 0;
+                this._progress = 0;
+                this._rafId = null;
+                this._lastTime = null;
+                this._paused = false;
+                this._unbindEvents = null;
+            }
+
+            static get observedAttributes() {
+                return ['heading', 'interval'];
+            }
+
+            get _intervalMs() {
+                const raw = Number(this.getAttribute('interval'));
+                return Number.isFinite(raw) && raw >= 1500 ? raw : 7000;
+            }
+
+            get CONTENT() {
+                return {
+                    heading: this.getAttribute('heading') || 'Surface is made for makers',
+                    makers: [
+                        {
+                            name: 'Makayla Lysiak',
+                            handle: '@MakaylaLysiak, Surface sponsored partner',
+                            quote: '"All of my tools live on my Microsoft Surface Pro. I can take it with me wherever I want because of its great battery life."',
+                            avatar: 'thumbnails/pexels-safari-consoler-3290243-16850254.jpg',
+                            avatarBg: 'linear-gradient(135deg, #8b4538 0%, #3b2320 100%)',
+                            avatarInitials: 'ML',
+                            bgImage: 'thumbnails/pexels-safari-consoler-3290243-16850254.jpg',
+                            bgGradient: 'radial-gradient(circle at 74% 38%, rgba(168, 72, 68, 0.22), transparent 45%), radial-gradient(circle at 24% 65%, rgba(45, 58, 82, 0.25), transparent 55%), linear-gradient(90deg, #0b0c0e 0%, #151417 48%, #1d191b 100%)',
+                            product: {
+                                title: 'Surface Pro 12-inch',
+                                price: '$1,149.99',
+                                ctaLabel: 'Buy',
+                                href: '#buy-surface-pro-12',
+                                image: 'thumbnails/pexels-safari-consoler-3290243-16850254.jpg',
+                                variant: 'pro'
+                            }
+                        },
+                        {
+                            name: 'Devon Brooks',
+                            handle: '@DevonBrooks, Industrial & 3D Designer',
+                            quote: '"Sketching concepts directly on the screen and testing assemblies in real time keeps my whole studio flow moving without friction."',
+                            avatar: '',
+                            avatarBg: 'linear-gradient(135deg, #2d4f6c 0%, #142230 100%)',
+                            avatarInitials: 'DB',
+                            bgImage: 'thumbnails/pexels-ayush-kumar-907951968-23466423.jpg',
+                            bgGradient: 'radial-gradient(circle at 70% 42%, rgba(37, 99, 145, 0.28), transparent 48%), radial-gradient(circle at 20% 70%, rgba(18, 28, 42, 0.35), transparent 55%), linear-gradient(90deg, #090b0f 0%, #0f1621 52%, #172233 100%)',
+                            product: {
+                                title: 'Surface Laptop 13.8-inch',
+                                price: '$1,299.99',
+                                ctaLabel: 'Buy',
+                                href: '#buy-surface-laptop-13-8',
+                                image: '',
+                                variant: 'laptop'
+                            }
+                        },
+                        {
+                            name: 'Nadia Patel',
+                            handle: '@NadiaPatel, Editorial Illustrator',
+                            quote: '"From rough thumbnails on the train to final color passes at my desk, the pen response feels natural the second I pick it up."',
+                            avatar: '',
+                            avatarBg: 'linear-gradient(135deg, #6b4c7a 0%, #2a1d33 100%)',
+                            avatarInitials: 'NP',
+                            bgImage: 'thumbnails/pexels-divinetechygirl-1181318.jpg',
+                            bgGradient: 'radial-gradient(circle at 72% 40%, rgba(126, 78, 148, 0.24), transparent 48%), linear-gradient(90deg, #0a090d 0%, #14111c 50%, #1e1829 100%)',
+                            product: {
+                                title: 'Surface Pro 13-inch',
+                                price: '$999.99',
+                                ctaLabel: 'Buy',
+                                href: '#buy-surface-pro-13',
+                                image: '',
+                                variant: 'pro'
+                            }
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._startLoop();
+            }
+
+            attributeChangedCallback() {
+                if (this.shadowRoot && this.shadowRoot.innerHTML) {
+                    this._stopLoop();
+                    if (this._unbindEvents) this._unbindEvents();
+                    this._activeIndex = 0;
+                    this._progress = 0;
+                    this.render();
+                    this._bindEvents();
+                    this._startLoop();
+                }
+            }
+
+            disconnectedCallback() {
+                this._stopLoop();
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _startLoop() {
+                this._stopLoop();
+                this._lastTime = performance.now();
+
+                const tick = (now) => {
+                    const dt = now - (this._lastTime || now);
+                    this._lastTime = now;
+
+                    if (!this._paused && !document.hidden) {
+                        this._progress += dt / this._intervalMs;
+                        if (this._progress >= 1) {
+                            const total = this.CONTENT.makers.length;
+                            this._activeIndex = (this._activeIndex + 1) % total;
+                            this._progress = 0;
+                            this._applyActiveMaker();
+                        } else {
+                            this._syncProgressBar();
+                        }
+                    }
+
+                    this._rafId = window.requestAnimationFrame(tick);
+                };
+
+                this._rafId = window.requestAnimationFrame(tick);
+            }
+
+            _stopLoop() {
+                if (this._rafId) {
+                    window.cancelAnimationFrame(this._rafId);
+                    this._rafId = null;
+                }
+            }
+
+            _selectMaker(index) {
+                const total = this.CONTENT.makers.length;
+                if (index < 0 || index >= total) return;
+                this._activeIndex = index;
+                this._progress = 0;
+                this._lastTime = performance.now();
+                this._applyActiveMaker();
+            }
+
+            _syncProgressBar() {
+                const bar = this.shadowRoot.getElementById('msProgressBar');
+                if (!bar) return;
+                const pct = Math.max(0, Math.min(100, this._progress * 100));
+                bar.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+            }
+
+            _applyActiveMaker() {
+                const makers = this.CONTENT.makers;
+                const maker = makers[this._activeIndex];
+                if (!maker) return;
+
+                // 1. Update background layers
+                const bgLayers = this.shadowRoot.querySelectorAll('.ms-bg-layer');
+                bgLayers.forEach((layer, idx) => {
+                    layer.classList.toggle('is-active', idx === this._activeIndex);
+                });
+
+                // 2. Update avatar active state
+                const avatarBtns = this.shadowRoot.querySelectorAll('.ms-avatar-btn');
+                avatarBtns.forEach((btn, idx) => {
+                    const isActive = idx === this._activeIndex;
+                    btn.classList.toggle('is-active', isActive);
+                    btn.setAttribute('aria-pressed', String(isActive));
+                });
+
+                // 3. Crossfade quote & product text/card
+                const quoteText = this.shadowRoot.getElementById('msQuoteText');
+                const handleText = this.shadowRoot.getElementById('msHandleText');
+                const prodTitle = this.shadowRoot.getElementById('msProductTitle');
+                const prodPrice = this.shadowRoot.getElementById('msProductPrice');
+                const prodBuy = this.shadowRoot.getElementById('msProductBuy');
+                const prodThumb = this.shadowRoot.getElementById('msProductThumb');
+
+                if (quoteText) quoteText.textContent = maker.quote;
+                if (handleText) handleText.textContent = maker.handle;
+                if (prodTitle) prodTitle.textContent = maker.product.title;
+                if (prodPrice) prodPrice.textContent = maker.product.price;
+                if (prodBuy) {
+                    prodBuy.textContent = maker.product.ctaLabel;
+                    prodBuy.setAttribute('href', maker.product.href);
+                }
+                if (prodThumb) {
+                    prodThumb.className = `ms-product-thumb ${maker.product.variant === 'laptop' ? 'is-laptop' : 'is-pro'}`;
+                    if (maker.product.image) {
+                        prodThumb.innerHTML = `<img src="${this._escapeHtml(maker.product.image)}" alt="${this._escapeHtml(maker.product.title)}">`;
+                    } else {
+                        prodThumb.innerHTML = `<div class="ms-device-mock ${maker.product.variant === 'laptop' ? 'is-laptop' : ''}" aria-hidden="true"></div>`;
+                    }
+                }
+
+                this._syncProgressBar();
+            }
+
+            _bindEvents() {
+                const avatarBtns = Array.from(this.shadowRoot.querySelectorAll('.ms-avatar-btn'));
+                const cardsArea = this.shadowRoot.getElementById('msCardsStack');
+
+                const onAvatarClick = (e) => {
+                    const btn = e.currentTarget;
+                    const idx = Number(btn.getAttribute('data-index'));
+                    if (Number.isFinite(idx)) {
+                        this._selectMaker(idx);
+                    }
+                };
+
+                const onMouseEnter = () => {
+                    this._paused = true;
+                };
+
+                const onMouseLeave = () => {
+                    this._paused = false;
+                    this._lastTime = performance.now();
+                };
+
+                avatarBtns.forEach((btn) => btn.addEventListener('click', onAvatarClick));
+                if (cardsArea) {
+                    cardsArea.addEventListener('mouseenter', onMouseEnter);
+                    cardsArea.addEventListener('mouseleave', onMouseLeave);
+                }
+
+                this._unbindEvents = () => {
+                    avatarBtns.forEach((btn) => btn.removeEventListener('click', onAvatarClick));
+                    if (cardsArea) {
+                        cardsArea.removeEventListener('mouseenter', onMouseEnter);
+                        cardsArea.removeEventListener('mouseleave', onMouseLeave);
+                    }
+                };
+            }
+
+            _escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            render() {
+                const { heading, makers } = this.CONTENT;
+                const current = makers[this._activeIndex] || makers[0];
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #0b0c0e;
+                        color: #ffffff;
+                        font-family: 'Circular Std', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .ms-root,
+                    .ms-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .ms-root {
+                        position: relative;
+                        width: 100%;
+                        min-height: clamp(500px, 56vw, 100vh);
+                        overflow: hidden;
+                        display: flex;
+                        align-items: stretch;
+                    }
+
+                    /* Background Layers with Smooth Crossfade */
+                    .ms-bg-layer {
+                        position: absolute;
+                        inset: 0;
+                        opacity: 0;
+                        transition: opacity 0.65s ease;
+                        background-size: cover;
+                        background-position: center;
+                        pointer-events: none;
+                        z-index: 0;
+                    }
+
+                    .ms-bg-layer.is-active {
+                        opacity: 1;
+                    }
+
+                    .ms-bg-scrim {
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(
+                            90deg,
+                            rgba(9, 10, 13, 0.78) 0%,
+                            rgba(9, 10, 13, 0.44) 48%,
+                            rgba(9, 10, 13, 0.16) 100%
+                        );
+                        z-index: 1;
+                        pointer-events: none;
+                    }
+
+                    /* Right-side visual scene artwork when bgImage is not provided */
+                    .ms-scene-visual {
+                        position: absolute;
+                        right: clamp(24px, 8vw, 130px);
+                        top: 50%;
+                        transform: translateY(-46%);
+                        width: clamp(260px, 34vw, 440px);
+                        height: clamp(280px, 38vw, 460px);
+                        z-index: 1;
+                        pointer-events: none;
+                        opacity: 0.42;
+                        border-radius: 28px;
+                        background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 70%);
+                        border: 1px solid rgba(255, 255, 255, 0.08);
+                    }
+
+                    .ms-container {
+                        position: relative;
+                        z-index: 2;
+                        width: 100%;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        padding: clamp(36px, 5vw, 88px) clamp(18px, 3vw, 24px);
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        gap: 32px;
+                    }
+
+                    /* Top Heading & Avatars */
+                    .ms-top {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 16px;
+                    }
+
+                    .ms-heading {
+                        margin: 0;
+                        font-size: clamp(1.7rem, 3vw, 2.5rem);
+                        font-weight: 400;
+                        letter-spacing: -0.025em;
+                        line-height: 1.15;
+                        color: #ffffff;
+                    }
+
+                    .ms-avatars {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+
+                    .ms-avatar-btn {
+                        appearance: none;
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 50%;
+                        padding: 0;
+                        border: 2px solid rgba(255, 255, 255, 0.35);
+                        background: #22252a;
+                        color: #ffffff;
+                        font-family: inherit;
+                        font-size: 0.72rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        overflow: hidden;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        opacity: 0.68;
+                        transition: transform 0.16s ease, opacity 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+                    }
+
+                    .ms-avatar-btn:hover {
+                        opacity: 0.95;
+                        transform: translateY(-1px);
+                    }
+
+                    .ms-avatar-btn.is-active {
+                        opacity: 1;
+                        border-color: #ffffff;
+                        box-shadow: 0 0 0 2px rgba(0, 145, 255, 0.55);
+                    }
+
+                    .ms-avatar-btn img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    /* Bottom-Left Glass Stack */
+                    .ms-cards-stack {
+                        width: 100%;
+                        max-width: 440px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                    }
+
+                    .ms-quote-card {
+                        position: relative;
+                        border-radius: 10px;
+                        overflow: hidden;
+                        background: rgba(24, 26, 31, 0.72);
+                        backdrop-filter: blur(18px);
+                        -webkit-backdrop-filter: blur(18px);
+                        border: 1px solid rgba(255, 255, 255, 0.12);
+                        padding: 20px 22px 18px;
+                    }
+
+                    /* Animated Blue Progress Line at Top of Quote Card */
+                    .ms-progress-line {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        height: 2px;
+                        background: rgba(255, 255, 255, 0.12);
+                        overflow: hidden;
+                    }
+
+                    .ms-progress-fill {
+                        width: 100%;
+                        height: 100%;
+                        background: #2f80ed;
+                        transform-origin: left center;
+                        transform: scaleX(0);
+                        will-change: transform;
+                    }
+
+                    .ms-quote-text {
+                        margin: 0 0 12px 0;
+                        font-size: 0.92rem;
+                        font-weight: 400;
+                        line-height: 1.48;
+                        color: #f3f4f6;
+                    }
+
+                    .ms-quote-handle {
+                        margin: 0;
+                        font-size: 0.74rem;
+                        font-weight: 400;
+                        color: rgba(255, 255, 255, 0.72);
+                    }
+
+                    /* Attached Product Card */
+                    .ms-product-card {
+                        border-radius: 10px;
+                        background: rgba(24, 26, 31, 0.72);
+                        backdrop-filter: blur(18px);
+                        -webkit-backdrop-filter: blur(18px);
+                        border: 1px solid rgba(255, 255, 255, 0.12);
+                        padding: 12px 14px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 14px;
+                    }
+
+                    .ms-product-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 14px;
+                        min-width: 0;
+                    }
+
+                    .ms-product-thumb {
+                        width: 126px;
+                        height: 94px;
+                        border-radius: 6px;
+                        background: rgba(255, 255, 255, 0.06);
+                        overflow: hidden;
+                        flex-shrink: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .ms-product-thumb img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    .ms-device-mock {
+                        width: 46px;
+                        height: 32px;
+                        border-radius: 4px;
+                        background: linear-gradient(135deg, #4b5563 0%, #1f2937 100%);
+                        border: 1px solid rgba(255, 255, 255, 0.25);
+                    }
+
+                    .ms-device-mock.is-laptop {
+                        width: 52px;
+                        height: 30px;
+                        border-radius: 4px 4px 2px 2px;
+                    }
+
+                    .ms-product-info {
+                        min-width: 0;
+                    }
+
+                    .ms-product-title {
+                        margin: 0 0 3px 0;
+                        font-size: 0.86rem;
+                        font-weight: 500;
+                        color: #ffffff;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    .ms-product-price {
+                        margin: 0;
+                        font-size: 0.76rem;
+                        color: rgba(255, 255, 255, 0.76);
+                    }
+
+                    .ms-buy-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 6px 16px;
+                        border-radius: 60px;
+                        background-color: #1877f2;
+                        color: #ffffff;
+                        font-size: 0.8rem;
+                        font-weight: 400;
+                        letter-spacing: 0.02em;
+                        text-decoration: none;
+                        flex-shrink: 0;
+                        transition: background-color 0.15s ease;
+                    }
+
+                    .ms-buy-btn:hover {
+                        background-color: #1264d1;
+                    }
+
+                    @media (max-width: 768px) {
+                        .ms-root {
+                            min-height: 540px;
+                        }
+
+                        .ms-scene-visual {
+                            display: none;
+                        }
+
+                        .ms-cards-stack {
+                            max-width: 100%;
+                        }
+                    }
+                </style>
+
+                <section class="ms-root" aria-label="${this._escapeHtml(heading)}">
+                    ${makers.map((m, idx) => {
+                        const style = m.bgImage
+                            ? `background-image: url('${this._escapeHtml(m.bgImage)}');`
+                            : `background: ${m.bgGradient};`;
+                        return `<div class="ms-bg-layer ${idx === this._activeIndex ? 'is-active' : ''}" style="${style}" aria-hidden="true"></div>`;
+                    }).join('')}
+
+                    <div class="ms-bg-scrim" aria-hidden="true"></div>
+                    <div class="ms-scene-visual" aria-hidden="true"></div>
+
+                    <div class="ms-container">
+                        <div class="ms-top">
+                            <h2 class="ms-heading">${this._escapeHtml(heading)}</h2>
+
+                            <div class="ms-avatars" role="group" aria-label="Select featured creator">
+                                ${makers.map((m, idx) => {
+                                    const isActive = idx === this._activeIndex;
+                                    return `
+                                        <button
+                                            type="button"
+                                            class="ms-avatar-btn ${isActive ? 'is-active' : ''}"
+                                            data-index="${idx}"
+                                            aria-label="Show ${this._escapeHtml(m.name)}"
+                                            aria-pressed="${isActive ? 'true' : 'false'}"
+                                            style="background: ${m.avatarBg};"
+                                        >
+                                            ${m.avatar
+                                                ? `<img src="${this._escapeHtml(m.avatar)}" alt="${this._escapeHtml(m.name)}">`
+                                                : `<span>${this._escapeHtml(m.avatarInitials)}</span>`
+                                            }
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="ms-cards-stack" id="msCardsStack">
+                            <div class="ms-quote-card">
+                                <div class="ms-progress-line" aria-hidden="true">
+                                    <div class="ms-progress-fill" id="msProgressBar"></div>
+                                </div>
+                                <p class="ms-quote-text" id="msQuoteText">${this._escapeHtml(current.quote)}</p>
+                                <p class="ms-quote-handle" id="msHandleText">${this._escapeHtml(current.handle)}</p>
+                            </div>
+
+                            <div class="ms-product-card">
+                                <div class="ms-product-left">
+                                    <div class="ms-product-thumb ${current.product.variant === 'laptop' ? 'is-laptop' : 'is-pro'}" id="msProductThumb">
+                                        ${current.product.image
+                                            ? `<img src="${this._escapeHtml(current.product.image)}" alt="${this._escapeHtml(current.product.title)}">`
+                                            : `<div class="ms-device-mock ${current.product.variant === 'laptop' ? 'is-laptop' : ''}" aria-hidden="true"></div>`
+                                        }
+                                    </div>
+                                    <div class="ms-product-info">
+                                        <p class="ms-product-title" id="msProductTitle">${this._escapeHtml(current.product.title)}</p>
+                                        <p class="ms-product-price" id="msProductPrice">${this._escapeHtml(current.product.price)}</p>
+                                    </div>
+                                </div>
+                                <a class="ms-buy-btn" id="msProductBuy" href="${this._escapeHtml(current.product.href)}">${this._escapeHtml(current.product.ctaLabel)}</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-maker-spotlight')) {
+            customElements.define('croloft-maker-spotlight', CroloftMakerSpotlight);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare iPhone Models</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #1d1d1f;
+            font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+
+        /* Mock spacer before and after to test scrolling & disappearing */
+        .page-spacer {
+            padding: 60px 24px;
+            background-color: #f5f5f7;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #6e6e73;
+            border-bottom: 1px solid #e5e5ea;
+        }
+
+        .page-spacer--bottom {
+            border-top: 1px solid #e5e5ea;
+            border-bottom: none;
+            padding: 120px 24px;
+        }
+    </style>
+</head>
+<body>
+
+   
+
+    <croloft-model-compare></croloft-model-compare>
+
+    <script>
+        class CroloftModelCompare extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._selectedIds = ['iphone-duo', 'iphone-air', 'iphone-18-pro-max'];
+                this._selectedColors = {
+                    'iphone-duo': 0,
+                    'iphone-air': 0,
+                    'iphone-18-pro-max': 0,
+                    'iphone-18-pro': 0,
+                    'iphone-18': 0
+                };
+                this._isStickyVisible = false;
+                this._unbindEvents = null;
+            }
+
+            get MODELS() {
+                return [
+                    {
+                        id: 'iphone-duo',
+                        name: 'iPhone Duo',
+                        badge: 'New',
+                        pricingLines: [
+                            'From $1999 or $83.29/mo.',
+                            'for 24 mo.*',
+                            'Lease from $57.99/mo. for 24 mo.',
+                            'with Apple Upgrade◊'
+                        ],
+                        buyHref: '#buy-iphone-duo',
+                        learnHref: '#learn-iphone-duo',
+                        image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc.jpeg',
+                        colors: [
+                            { name: 'Star White', swatch: '#f5f5f7', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc (2).jpeg' },
+                            { name: 'Obsidian', swatch: '#38393d', image: 'epaeH05yCW.jpg' }
+                        ],
+                        summary: {
+                            size: '7.6″',
+                            lines: [
+                                '7.6-inch Super Retina XDR folding display with nano-texture¹',
+                                '5.4-inch Super Retina XDR outer display¹',
+                                'ProMotion technology',
+                                'Always-On display',
+                                'Dynamic Island'
+                            ]
+                        },
+                        capacity: [
+                            { size: '256GB', price: 'From $1999' },
+                            { size: '512GB', price: 'From $2199' },
+                            { size: '1TB', price: 'From $2599' },
+                            { size: '2TB', price: 'From $3199' }
+                        ],
+                        chip: [
+                            'A20 Pro chip',
+                            '6-core CPU with 2 super cores and 4 efficiency cores',
+                            '7-core GPU with Neural Accelerators',
+                            'Dual 16-core Neural Engine',
+                            'Hardware-accelerated ray tracing'
+                        ],
+                        camera: [
+                            'Pro dual-camera system',
+                            '48MP Fusion Main | 48MP Ultra Wide',
+                            'Super-high-resolution photos (24MP and 48MP)',
+                            'Next-generation portraits with Focus and Depth Control',
+                            '4K Dolby Vision video recording up to 120 fps'
+                        ],
+                        battery: [
+                            'Up to 32 hours video playback²',
+                            'Up to 28 hours streamed video playback²',
+                            'Fast-charge capable: up to 50% charge in 25 minutes³'
+                        ],
+                        dimensions: [
+                            'Unfolded: 158.4 × 141.2 × 4.6 mm',
+                            'Folded: 158.4 × 72.8 × 9.4 mm',
+                            'Weight: 248 grams'
+                        ]
+                    },
+                    {
+                        id: 'iphone-air',
+                        name: 'iPhone Air',
+                        badge: '',
+                        pricingLines: [
+                            'From $1099 or $45.79/mo. for 24 mo.*',
+                            'Lease from $31.99/mo. for 24 mo.',
+                            'with Apple Upgrade◊'
+                        ],
+                        buyHref: '#buy-iphone-air',
+                        learnHref: '#learn-iphone-air',
+                        image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc (2).jpeg',
+                        colors: [
+                            { name: 'Sky Blue', swatch: '#e5f0fa', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc (1).jpeg' },
+                            { name: 'Light Gold', swatch: '#f6f1e6', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc (2).jpeg' },
+                            { name: 'Cloud White', swatch: '#f7f7f8', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc.jpeg' },
+                            { name: 'Space Black', swatch: '#1c1c1e', image: 'available_items_385788_0.jpg' }
+                        ],
+                        summary: {
+                            size: '6.5″',
+                            lines: [
+                                'Super Retina XDR display¹',
+                                '—',
+                                'ProMotion technology',
+                                'Always-On display',
+                                'Dynamic Island'
+                            ]
+                        },
+                        capacity: [
+                            { size: '256GB', price: 'From $1099' },
+                            { size: '512GB', price: 'From $1299' },
+                            { size: '1TB', price: 'From $1699' }
+                        ],
+                        chip: [
+                            'A19 Pro chip',
+                            '6-core CPU with 2 performance and 4 efficiency cores',
+                            '5-core GPU with Neural Accelerators',
+                            '16-core Neural Engine',
+                            'Hardware-accelerated ray tracing'
+                        ],
+                        camera: [
+                            '48MP Fusion camera system',
+                            '48MP Fusion Main with 2x Optical-quality Telephoto',
+                            'Super-high-resolution photos (24MP and 48MP)',
+                            'Next-generation portraits with Focus and Depth Control',
+                            '4K Dolby Vision video recording up to 60 fps'
+                        ],
+                        battery: [
+                            'Up to 27 hours video playback²',
+                            'Up to 22 hours streamed video playback²',
+                            'Fast-charge capable: up to 50% charge in 30 minutes³'
+                        ],
+                        dimensions: [
+                            'Height: 156.2 mm | Width: 74.7 mm',
+                            'Depth: 5.64 mm ultra-thin titanium frame',
+                            'Weight: 165 grams'
+                        ]
+                    },
+                    {
+                        id: 'iphone-18-pro-max',
+                        name: 'iPhone 18 Pro Max',
+                        badge: 'New',
+                        pricingLines: [
+                            'From $1299 or $54.12/mo. for 24 mo.*',
+                            'Lease from $37.99/mo. for 24 mo.',
+                            'with Apple Upgrade◊'
+                        ],
+                        buyHref: '#buy-iphone-18-pro-max',
+                        learnHref: '#learn-iphone-18-pro-max',
+                        image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc (2).jpeg',
+                        colors: [
+                            { name: 'Burgundy', swatch: '#4a1c24', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc.jpeg' },
+                            { name: 'Mist Blue', swatch: '#dce6f5', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc (1).jpeg' },
+                            { name: 'Silver', swatch: '#f2f2f4', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc.jpeg' },
+                            { name: 'Graphite', swatch: '#3a3b3e', image: '3xjpgx0ffed8.jpg' }
+                        ],
+                        summary: {
+                            size: '6.9″',
+                            lines: [
+                                'Super Retina XDR display¹',
+                                '—',
+                                'ProMotion technology',
+                                'Always-On display',
+                                'Dynamic Island'
+                            ]
+                        },
+                        capacity: [
+                            { size: '256GB', price: 'From $1299' },
+                            { size: '512GB', price: 'From $1499' },
+                            { size: '1TB', price: 'From $1899' },
+                            { size: '2TB', price: 'From $2499' }
+                        ],
+                        chip: [
+                            'A20 Pro chip',
+                            '6-core CPU with 2 super cores and 4 efficiency cores',
+                            '7-core GPU with Neural Accelerators',
+                            'Dual 16-core Neural Engine',
+                            'Hardware-accelerated ray tracing'
+                        ],
+                        camera: [
+                            'Pro triple-camera system',
+                            '48MP Fusion Main | 48MP Ultra Wide | 48MP Telephoto',
+                            '5x optical zoom in, 2x optical zoom out; 10x optical zoom range',
+                            'ProRAW and Apple Log 2 video recording',
+                            '4K Dolby Vision video recording up to 120 fps'
+                        ],
+                        battery: [
+                            'Up to 37 hours video playback²',
+                            'Up to 33 hours streamed video playback²',
+                            'Fast-charge capable: up to 50% charge in 25 minutes³'
+                        ],
+                        dimensions: [
+                            'Height: 163.0 mm | Width: 77.6 mm',
+                            'Depth: 8.25 mm',
+                            'Weight: 227 grams'
+                        ]
+                    },
+                    {
+                        id: 'iphone-18-pro',
+                        name: 'iPhone 18 Pro',
+                        badge: 'New',
+                        pricingLines: [
+                            'From $1099 or $45.79/mo. for 24 mo.*',
+                            'Lease from $31.99/mo. for 24 mo.',
+                            'with Apple Upgrade◊'
+                        ],
+                        buyHref: '#buy-iphone-18-pro',
+                        learnHref: '#learn-iphone-18-pro',
+                        image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc.jpeg',
+                        colors: [
+                            { name: 'Graphite', swatch: '#3a3b3e', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc.jpeg' },
+                            { name: 'Burgundy', swatch: '#4a1c24', image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc.jpeg' },
+                            { name: 'Silver', swatch: '#f2f2f4', image: '913513329901829895.jpg' }
+                        ],
+                        summary: {
+                            size: '6.3″',
+                            lines: [
+                                'Super Retina XDR display¹',
+                                '—',
+                                'ProMotion technology',
+                                'Always-On display',
+                                'Dynamic Island'
+                            ]
+                        },
+                        capacity: [
+                            { size: '256GB', price: 'From $1099' },
+                            { size: '512GB', price: 'From $1299' },
+                            { size: '1TB', price: 'From $1699' }
+                        ],
+                        chip: [
+                            'A20 Pro chip',
+                            '6-core CPU with 2 super cores and 4 efficiency cores',
+                            '7-core GPU with Neural Accelerators',
+                            'Dual 16-core Neural Engine',
+                            'Hardware-accelerated ray tracing'
+                        ],
+                        camera: [
+                            'Pro triple-camera system',
+                            '48MP Fusion Main | 48MP Ultra Wide | 48MP Telephoto',
+                            '5x optical zoom in, 2x optical zoom out; 10x optical zoom range',
+                            'ProRAW and Apple Log 2 video recording',
+                            '4K Dolby Vision video recording up to 120 fps'
+                        ],
+                        battery: [
+                            'Up to 31 hours video playback²',
+                            'Up to 27 hours streamed video playback²',
+                            'Fast-charge capable: up to 50% charge in 25 minutes³'
+                        ],
+                        dimensions: [
+                            'Height: 149.6 mm | Width: 71.5 mm',
+                            'Depth: 8.25 mm',
+                            'Weight: 199 grams'
+                        ]
+                    },
+                    {
+                        id: 'iphone-18',
+                        name: 'iPhone 18',
+                        badge: '',
+                        pricingLines: [
+                            'From $799 or $33.29/mo. for 24 mo.*',
+                            'Lease from $24.99/mo. for 24 mo.',
+                            'with Apple Upgrade◊'
+                        ],
+                        buyHref: '#buy-iphone-18',
+                        learnHref: '#learn-iphone-18',
+                        image: 'thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc.jpeg',
+                        colors: [
+                            { name: 'Ultramarine', swatch: '#6c87d9', image: 'available_items_385788_0.jpg' },
+                            { name: 'Teal', swatch: '#6da8a6', image: 'available_items_385788_0.jpg' },
+                            { name: 'White', swatch: '#f5f5f7', image: 'available_items_385788_0.jpg' },
+                            { name: 'Black', swatch: '#242528', image: 'available_items_385788_0.jpg' }
+                        ],
+                        summary: {
+                            size: '6.1″',
+                            lines: [
+                                'Super Retina XDR display¹',
+                                '—',
+                                '—',
+                                '—',
+                                'Dynamic Island'
+                            ]
+                        },
+                        capacity: [
+                            { size: '128GB', price: 'From $799' },
+                            { size: '256GB', price: 'From $899' },
+                            { size: '512GB', price: 'From $1099' }
+                        ],
+                        chip: [
+                            'A19 chip',
+                            '6-core CPU with 2 performance and 4 efficiency cores',
+                            '5-core GPU with Neural Accelerators',
+                            '16-core Neural Engine',
+                            'Hardware-accelerated ray tracing'
+                        ],
+                        camera: [
+                            'Advanced dual-camera system',
+                            '48MP Fusion Main | 12MP Ultra Wide',
+                            'Super-high-resolution photos (24MP and 48MP)',
+                            'Next-generation portraits with Focus and Depth Control',
+                            '4K Dolby Vision video recording up to 60 fps'
+                        ],
+                        battery: [
+                            'Up to 26 hours video playback²',
+                            'Up to 21 hours streamed video playback²',
+                            'Fast-charge capable: up to 50% charge in 30 minutes³'
+                        ],
+                        dimensions: [
+                            'Height: 147.6 mm | Width: 71.6 mm',
+                            'Depth: 7.80 mm',
+                            'Weight: 170 grams'
+                        ]
+                    }
+                ];
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._syncStickyHeader();
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _getModelById(id) {
+                return this.MODELS.find((m) => m.id === id) || this.MODELS[0];
+            }
+
+            _syncStickyHeader() {
+                const sentinel = this.shadowRoot.getElementById('mcStickyTrigger');
+                const section = this.shadowRoot.getElementById('mcSectionRoot');
+                const stickyBar = this.shadowRoot.getElementById('mcStickyBar');
+                if (!sentinel || !section || !stickyBar) return;
+
+                const sRect = sentinel.getBoundingClientRect();
+                const secRect = section.getBoundingClientRect();
+
+                // Sticky reveals after scrolling past sentinel, AND hides when scrolling past the bottom of comparison section
+                const pastSentinel = sRect.top <= 0;
+                const insideSection = secRect.bottom > stickyBar.offsetHeight;
+                const shouldShow = pastSentinel && insideSection;
+
+                if (shouldShow !== this._isStickyVisible) {
+                    this._isStickyVisible = shouldShow;
+                    stickyBar.classList.toggle('is-visible', shouldShow);
+                    stickyBar.setAttribute('aria-hidden', String(!shouldShow));
+                }
+            }
+
+            _bindEvents() {
+                const root = this.shadowRoot;
+
+                const onChange = (e) => {
+                    const select = e.target.closest('select[data-col-index]');
+                    if (!select) return;
+                    const colIdx = Number(select.getAttribute('data-col-index'));
+                    if (!Number.isFinite(colIdx)) return;
+
+                    this._selectedIds[colIdx] = select.value;
+                    this._rerenderPreserveScroll();
+                };
+
+                const onClick = (e) => {
+                    const swatchBtn = e.target.closest('button[data-swatch-model]');
+                    if (!swatchBtn) return;
+                    const modelId = swatchBtn.getAttribute('data-swatch-model');
+                    const colorIdx = Number(swatchBtn.getAttribute('data-swatch-index'));
+                    if (!modelId || !Number.isFinite(colorIdx)) return;
+
+                    this._selectedColors[modelId] = colorIdx;
+                    this._rerenderPreserveScroll();
+                };
+
+                const onScroll = () => this._syncStickyHeader();
+
+                root.addEventListener('change', onChange);
+                root.addEventListener('click', onClick);
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', onScroll, { passive: true });
+
+                this._unbindEvents = () => {
+                    root.removeEventListener('change', onChange);
+                    root.removeEventListener('click', onClick);
+                    window.removeEventListener('scroll', onScroll);
+                    window.removeEventListener('resize', onScroll);
+                };
+            }
+
+            _rerenderPreserveScroll() {
+                const scrollY = window.scrollY;
+                if (this._unbindEvents) this._unbindEvents();
+                this.render();
+                this._bindEvents();
+                window.scrollTo({ top: scrollY, behavior: 'auto' });
+                this._syncStickyHeader();
+            }
+
+            _escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            _renderSelect(selectedId, colIdx, compact = false) {
+                return `
+                    <div class="mc-select-wrap ${compact ? 'is-compact' : ''}">
+                        <select class="mc-select" data-col-index="${colIdx}" aria-label="Select model for column ${colIdx + 1}">
+                            ${this.MODELS.map((m) => `
+                                <option value="${this._escapeHtml(m.id)}" ${m.id === selectedId ? 'selected' : ''}>
+                                    ${this._escapeHtml(m.name)}
+                                </option>
+                            `).join('')}
+                        </select>
+                        <span class="mc-select-arrow" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="4 6 8 10 12 6"/>
+                            </svg>
+                        </span>
+                    </div>
+                `;
+            }
+
+            render() {
+                const activeModels = this._selectedIds.map((id) => this._getModelById(id));
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #1d1d1f;
+                        font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                    }
+
+                    .mc-root,
+                    .mc-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .mc-root {
+                        position: relative;
+                    }
+
+                    /* Sticky Comparison Header Revealed on Scroll */
+                    .mc-sticky-bar {
+                        position: fixed;
+                        top: 55px;
+                        left: 0;
+                        right: 0;
+                        z-index: 60;
+                        background-color: rgba(255, 255, 255, 0.96);
+                        backdrop-filter: blur(16px);
+                        -webkit-backdrop-filter: blur(16px);
+                        border-bottom: 1px solid #e5e5ea;
+                        transform: translateY(-105%);
+                        opacity: 0;
+                        pointer-events: none;
+                        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+                    }
+
+                    .mc-sticky-bar.is-visible {
+                        transform: translateY(0);
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+
+                    .mc-sticky-inner {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        padding: 14px 24px 16px;
+                        display: grid;
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                        gap: 28px;
+                    }
+
+                    .mc-sticky-col {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+
+                    .mc-sticky-pricing {
+                        margin: 10px 0 12px;
+                        font-size: 0.78rem;
+                        font-weight: 500;
+                        line-height: 1.38;
+                        color: #1d1d1f;
+                        min-height: 44px;
+                    }
+
+                    .mc-sticky-pricing p {
+                        margin: 0;
+                    }
+
+                    .mc-sticky-actions {
+                        display: flex;
+                        align-items: center;
+                        gap: 14px;
+                    }
+
+                    /* Main Container */
+                    .mc-container {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        padding: clamp(48px, 6.5vw, 76px) 24px clamp(72px, 9vw, 120px);
+                    }
+
+                    /* Hero Heading */
+                    .mc-hero-header {
+                        text-align: left;
+                        margin-bottom: clamp(32px, 4.5vw, 48px);
+                    }
+
+                    .mc-main-title {
+                        margin: 0 0 14px 0;
+                        font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+                        font-weight: 600;
+                        letter-spacing: -0.025em;
+                        line-height: 1.1;
+                        color: #1d1d1f;
+                    }
+
+                    .mc-hero-link {
+                        display: inline-block;
+                        font-size: 1.05rem;
+                        font-weight: 400;
+                        color: #0066cc;
+                        text-decoration: none;
+                        margin-bottom: 10px;
+                    }
+
+                    .mc-hero-link:hover {
+                        text-decoration: underline;
+                    }
+
+                    .mc-hero-sub {
+                        margin: 0;
+                        font-size: 0.94rem;
+                        color: #1d1d1f;
+                    }
+
+                    .mc-hero-sub a {
+                        color: #0066cc;
+                        text-decoration: none;
+                    }
+
+                    .mc-hero-sub a:hover {
+                        text-decoration: underline;
+                    }
+
+                    /* 3-Column Grid Shared Across Hero & Specs */
+                    .mc-cols {
+                        display: grid;
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                        gap: 28px;
+                    }
+
+                    /* Dropdown Select */
+                    .mc-select-wrap {
+                        position: relative;
+                        width: 100%;
+                    }
+
+                    .mc-select {
+                        appearance: none;
+                        -webkit-appearance: none;
+                        width: 100%;
+                        height: 44px;
+                        padding: 0 36px 0 14px;
+                        border: 2px solid #d2d2d7;
+                        border-radius: 10px;
+                        background-color: #ffffff;
+                        font-family: inherit;
+                        font-size: 0.94rem;
+                        font-weight: 600;
+                        color: #1d1d1f;
+                        cursor: pointer;
+                        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+                    }
+
+                    .mc-select:hover {
+                        border-color: #86868b;
+                    }
+
+                    .mc-select:focus {
+                        outline: none;
+                        border-color: #0071e3;
+                        box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.18);
+                    }
+
+                    .mc-select-arrow {
+                        position: absolute;
+                        right: 12px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        color: #0066cc;
+                        pointer-events: none;
+                        display: inline-flex;
+                    }
+
+                    /* Hero Model Column */
+                    .mc-hero-col {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                    }
+
+                    .mc-device-stage {
+                        width: 100%;
+                        height: 500px;
+                        display: flex;
+                        align-items: flex-end;
+                        justify-content: center;
+                        padding-top: 14px;
+                        margin-bottom: 18px;
+                    }
+
+                    .mc-device-stage img {
+                        max-width: 100%;
+                        max-height: 100%;
+                        width: auto;
+                        height: auto;
+                        object-fit: contain;
+                        display: block;
+                    }
+
+                    /* Color Swatches */
+                    .mc-swatches {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 10px;
+                        margin-bottom: 8px;
+                    }
+
+                    .mc-swatch-btn {
+                        appearance: none;
+                        width: 22px;
+                        height: 22px;
+                        border-radius: 50%;
+                        padding: 0;
+                        border: 1px solid rgba(0, 0, 0, 0.18);
+                        cursor: pointer;
+                        position: relative;
+                        transition: transform 0.14s ease;
+                    }
+
+                    .mc-swatch-btn:hover {
+                        transform: scale(1.08);
+                    }
+
+                    .mc-swatch-btn.is-active {
+                        box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #0071e3;
+                    }
+
+                    .mc-color-label {
+                        font-size: 0.72rem;
+                        color: #1d1d1f;
+                        min-height: 18px;
+                        margin-bottom: 24px;
+                    }
+
+                    /* Hero Pricing & CTAs */
+                    .mc-hero-pricing-box {
+                        width: 100%;
+                        border-top: 1px solid #d2d2d7;
+                        padding-top: 18px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                    }
+
+                    .mc-badge {
+                        font-size: 0.72rem;
+                        font-weight: 500;
+                        color: #bf4800;
+                        min-height: 16px;
+                        margin-bottom: 4px;
+                    }
+
+                    .mc-hero-pricing {
+                        font-size: 0.92rem;
+                        font-weight: 600;
+                        line-height: 1.38;
+                        color: #1d1d1f;
+                        min-height: 76px;
+                        margin-bottom: 16px;
+                    }
+
+                    .mc-hero-pricing p {
+                        margin: 0;
+                    }
+
+                    .mc-buy-pill {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 6px 15px;
+                        border-radius: 999px;
+                        background-color: #0071e3;
+                        color: #ffffff;
+                        font-size: 0.82rem;
+                        font-weight: 400;
+                        text-decoration: none;
+                        transition: background-color 0.15s ease;
+                    }
+
+                    .mc-buy-pill:hover {
+                        background-color: #0077ed;
+                    }
+
+                    .mc-learn-link {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 4px;
+                        margin-top: 12px;
+                        font-size: 0.84rem;
+                        color: #0066cc;
+                        text-decoration: none;
+                    }
+
+                    .mc-learn-link--inline {
+                        margin-top: 0;
+                        font-size: 0.8rem;
+                    }
+
+                    .mc-learn-link:hover {
+                        text-decoration: underline;
+                    }
+
+                    /* Spec Sections */
+                    .mc-spec-section {
+                        margin-top: 52px;
+                    }
+
+                    .mc-spec-heading {
+                        margin: 0 0 14px 0;
+                        font-size: 1.55rem;
+                        font-weight: 600;
+                        letter-spacing: -0.02em;
+                        color: #1d1d1f;
+                    }
+
+                    .mc-spec-heading sup {
+                        font-size: 0.6em;
+                        font-weight: 500;
+                    }
+
+                    .mc-spec-divider {
+                        height: 1px;
+                        background-color: #e5e5ea;
+                        margin-bottom: 32px;
+                    }
+
+                    /* Summary Centered Layout */
+                    .mc-summary-col {
+                        text-align: center;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        gap: 16px;
+                    }
+
+                    .mc-summary-size {
+                        font-size: clamp(2.1rem, 3.6vw, 2.75rem);
+                        font-weight: 600;
+                        letter-spacing: -0.03em;
+                        line-height: 1.05;
+                        color: #1d1d1f;
+                        margin-bottom: 4px;
+                    }
+
+                    .mc-summary-line {
+                        margin: 0;
+                        max-width: 240px;
+                        font-size: 0.84rem;
+                        font-weight: 500;
+                        line-height: 1.42;
+                        color: #1d1d1f;
+                    }
+
+                    /* Left-Aligned Spec Stacks (Capacity, Chip, Camera, Battery, Dimensions) */
+                    .mc-spec-list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 18px;
+                    }
+
+                    .mc-cap-size {
+                        margin: 0 0 2px 0;
+                        font-size: 0.94rem;
+                        font-weight: 500;
+                        color: #1d1d1f;
+                    }
+
+                    .mc-cap-price {
+                        margin: 0;
+                        font-size: 0.78rem;
+                        color: #6e6e73;
+                    }
+
+                    .mc-spec-text {
+                        margin: 0;
+                        font-size: 0.86rem;
+                        font-weight: 500;
+                        line-height: 1.45;
+                        color: #1d1d1f;
+                        max-width: 265px;
+                    }
+
+                    @media (max-width: 820px) {
+                        .mc-sticky-inner,
+                        .mc-cols {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                            gap: 18px;
+                        }
+
+                        .mc-sticky-col:nth-child(3),
+                        .mc-hero-col:nth-child(3),
+                        .mc-summary-col:nth-child(3),
+                        .mc-spec-list:nth-child(3) {
+                            display: none;
+                        }
+                    }
+
+                    @media (max-width: 540px) {
+                        .mc-container,
+                        .mc-sticky-inner {
+                            padding-left: 16px;
+                            padding-right: 16px;
+                        }
+
+                        .mc-select {
+                            font-size: 0.84rem;
+                            height: 40px;
+                        }
+                    }
+                </style>
+
+                <div class="mc-root" id="mcSectionRoot">
+                    <!-- Sticky Header Revealed When Scrolling Specs, Hidden When Scrolled Past Section -->
+                    <div class="mc-sticky-bar" id="mcStickyBar" aria-hidden="true">
+                        <div class="mc-sticky-inner">
+                            ${activeModels.map((model, idx) => `
+                                <div class="mc-sticky-col">
+                                    ${this._renderSelect(model.id, idx, true)}
+                                    <div class="mc-sticky-pricing">
+                                        ${model.pricingLines.map((line) => `<p>${this._escapeHtml(line)}</p>`).join('')}
+                                    </div>
+                                    <div class="mc-sticky-actions">
+                                        <a class="mc-buy-pill" href="${this._escapeHtml(model.buyHref)}">Buy</a>
+                                        <a class="mc-learn-link mc-learn-link--inline" href="${this._escapeHtml(model.learnHref)}">Learn more &rsaquo;</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mc-container">
+                        <!-- Top Title & Sublinks -->
+                        <header class="mc-hero-header">
+                            <h1 class="mc-main-title">Compare iPhone models</h1>
+                            <a class="mc-hero-link" href="#shop-iphone">Shop iPhone &rsaquo;</a>
+                            <p class="mc-hero-sub">Get help choosing. <a href="#specialist">Chat with a Specialist &rsaquo;</a></p>
+                        </header>
+
+                        <!-- 3-Column Selector, Artwork, Swatches & Pricing -->
+                        <div class="mc-cols">
+                            ${activeModels.map((model, colIdx) => {
+                                const colorIdx = this._selectedColors[model.id] || 0;
+                                const activeColor = model.colors[colorIdx] || model.colors[0];
+                                return `
+                                    <div class="mc-hero-col">
+                                        ${this._renderSelect(model.id, colIdx, false)}
+
+                                        <div class="mc-device-stage">
+                                            <img src="${this._escapeHtml(activeColor.image)}" alt="${this._escapeHtml(model.name)} in ${this._escapeHtml(activeColor.name)}">
+                                        </div>
+
+                                        <div class="mc-swatches" role="group" aria-label="Finish options for ${this._escapeHtml(model.name)}">
+                                            ${model.colors.map((c, cIdx) => `
+                                                <button
+                                                    type="button"
+                                                    class="mc-swatch-btn ${cIdx === colorIdx ? 'is-active' : ''}"
+                                                    data-swatch-model="${this._escapeHtml(model.id)}"
+                                                    data-swatch-index="${cIdx}"
+                                                    aria-label="${this._escapeHtml(c.name)}"
+                                                    aria-pressed="${cIdx === colorIdx ? 'true' : 'false'}"
+                                                    style="background-color: ${c.swatch};"
+                                                ></button>
+                                            `).join('')}
+                                        </div>
+                                        <div class="mc-color-label">${this._escapeHtml(activeColor.name)}</div>
+
+                                        <div class="mc-hero-pricing-box">
+                                            <div class="mc-badge">${this._escapeHtml(model.badge)}</div>
+                                            <div class="mc-hero-pricing">
+                                                ${model.pricingLines.map((line) => `<p>${this._escapeHtml(line)}</p>`).join('')}
+                                            </div>
+                                            <a class="mc-buy-pill" href="${this._escapeHtml(model.buyHref)}">Buy</a>
+                                            <a class="mc-learn-link" href="${this._escapeHtml(model.learnHref)}">Learn more &rsaquo;</a>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Scroll Sentinel: Sticky Header Appears Once Scrolled Past Here -->
+                        <div id="mcStickyTrigger" aria-hidden="true"></div>
+
+                        <!-- Section 1: Summary -->
+                        <section class="mc-spec-section" aria-labelledby="sec-summary">
+                            <h2 class="mc-spec-heading" id="sec-summary">Summary</h2>
+                            <div class="mc-spec-divider"></div>
+                            <div class="mc-cols">
+                                ${activeModels.map((model) => `
+                                    <div class="mc-summary-col">
+                                        <div class="mc-summary-size">${this._escapeHtml(model.summary.size)}</div>
+                                        ${model.summary.lines.map((line) => `<p class="mc-summary-line">${this._escapeHtml(line)}</p>`).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- Section 2: Capacity -->
+                        <section class="mc-spec-section" aria-labelledby="sec-capacity">
+                            <h2 class="mc-spec-heading" id="sec-capacity">Capacity<sup>14</sup></h2>
+                            <div class="mc-spec-divider"></div>
+                            <div class="mc-cols">
+                                ${activeModels.map((model) => `
+                                    <div class="mc-spec-list">
+                                        ${model.capacity.map((cap) => `
+                                            <div>
+                                                <p class="mc-cap-size">${this._escapeHtml(cap.size)}</p>
+                                                <p class="mc-cap-price">${this._escapeHtml(cap.price)}</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- Section 3: Chip -->
+                        <section class="mc-spec-section" aria-labelledby="sec-chip">
+                            <h2 class="mc-spec-heading" id="sec-chip">Chip</h2>
+                            <div class="mc-spec-divider"></div>
+                            <div class="mc-cols">
+                                ${activeModels.map((model) => `
+                                    <div class="mc-spec-list">
+                                        ${model.chip.map((line) => `<p class="mc-spec-text">${this._escapeHtml(line)}</p>`).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- Section 4: Camera -->
+                        <section class="mc-spec-section" aria-labelledby="sec-camera">
+                            <h2 class="mc-spec-heading" id="sec-camera">Camera</h2>
+                            <div class="mc-spec-divider"></div>
+                            <div class="mc-cols">
+                                ${activeModels.map((model) => `
+                                    <div class="mc-spec-list">
+                                        ${model.camera.map((line) => `<p class="mc-spec-text">${this._escapeHtml(line)}</p>`).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- Section 5: Power and Battery -->
+                        <section class="mc-spec-section" aria-labelledby="sec-battery">
+                            <h2 class="mc-spec-heading" id="sec-battery">Power and Battery</h2>
+                            <div class="mc-spec-divider"></div>
+                            <div class="mc-cols">
+                                ${activeModels.map((model) => `
+                                    <div class="mc-spec-list">
+                                        ${model.battery.map((line) => `<p class="mc-spec-text">${this._escapeHtml(line)}</p>`).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- Section 6: Dimensions and Weight -->
+                        <section class="mc-spec-section" aria-labelledby="sec-dimensions">
+                            <h2 class="mc-spec-heading" id="sec-dimensions">Dimensions and Weight</h2>
+                            <div class="mc-spec-divider"></div>
+                            <div class="mc-cols">
+                                ${activeModels.map((model) => `
+                                    <div class="mc-spec-list">
+                                        ${model.dimensions.map((line) => `<p class="mc-spec-text">${this._escapeHtml(line)}</p>`).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-model-compare')) {
+            customElements.define('croloft-model-compare', CroloftModelCompare);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Drop this snippet right before your closing </body> tag -->
+<style>
+  /* Scoped Reset & Container */
+  x-promo-spotlight-94x {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999999;
+    display: block;
+    width: calc(100vw - 32px);
+    max-width: 530px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  x-promo-spotlight-94x.xps94-hidden {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    pointer-events: none;
+  }
+
+  x-promo-spotlight-94x *,
+  x-promo-spotlight-94x *::before,
+  x-promo-spotlight-94x *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Main Card Surface */
+  .xps94-card {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background-color: #141414;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.18);
+    min-height: 235px;
+  }
+
+  /* Left Content Column */
+  .xps94-content {
+    flex: 1 1 62%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px 22px 26px 26px;
+    z-index: 2;
+  }
+
+  .xps94-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e4e4e7;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .xps94-headline {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    margin-bottom: 22px;
+  }
+
+  .xps94-cta-wrap {
+    margin-top: auto;
+  }
+
+  .xps94-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #dcdcdc;
+    color: #111111;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.15s ease;
+  }
+
+  .xps94-cta:hover {
+    background-color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .xps94-cta:active {
+    transform: translateY(0);
+  }
+
+  /* Right Visual Media Column */
+  .xps94-media {
+    position: relative;
+    flex: 0 0 38%;
+    min-width: 175px;
+    background-color: #262626;
+    overflow: hidden;
+  }
+
+  .xps94-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* Top-Right Circular Close Button */
+  .xps94-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.15s ease;
+  }
+
+  .xps94-close:hover {
+    background-color: #000000;
+    transform: scale(1.06);
+  }
+
+  .xps94-close svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 520px) {
+    x-promo-spotlight-94x {
+      right: 16px;
+      bottom: 16px;
+    }
+
+    .xps94-card {
+      flex-direction: column-reverse;
+      min-height: auto;
+    }
+
+    .xps94-media {
+      flex: none;
+      width: 100%;
+      height: 145px;
+    }
+
+    .xps94-content {
+      padding: 20px;
+    }
+
+    .xps94-headline {
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+  }
+</style>
+
+<x-promo-spotlight-94x id="xps94-widget" role="region" aria-label="Feature Announcement">
+  <div class="xps94-card">
+    <button type="button" class="xps94-close" id="xps94-dismiss-btn" aria-label="Dismiss announcement">
+      <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M1 1L13 13M13 1L1 13" />
+      </svg>
+    </button>
+
+    <div class="xps94-content">
+      <div>
+        <div class="xps94-eyebrow">NEW IN FIREFLY</div>
+        <h2 class="xps94-headline">Firefly Image: edit any image your way and change just the part you want.</h2>
+      </div>
+      <div class="xps94-cta-wrap">
+        <a href="#try-now" class="xps94-cta">Try now</a>
+      </div>
+    </div>
+
+    <div class="xps94-media">
+      <!-- Replace the src URL below with your own image path -->
+      <img
+        class="xps94-img"
+        src="thumbnails/Gemini_Generated_Image_8lbcwd8lbcwd8lbc (2).jpeg"
+        alt="Feature preview"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</x-promo-spotlight-94x>
+
+<script>
+  (function () {
+    const widget = document.getElementById('xps94-widget');
+    const closeBtn = document.getElementById('xps94-dismiss-btn');
+
+    if (!widget || !closeBtn) return;
+
+    // Optional: Uncomment the lines below to keep it dismissed during the user's browser session
+    // if (sessionStorage.getItem('xps94_dismissed') === '1') {
+    //   widget.remove();
+    //   return;
+    // }
+
+    closeBtn.addEventListener('click', function () {
+      widget.classList.add('xps94-hidden');
+      // sessionStorage.setItem('xps94_dismissed', '1');
+      setTimeout(function () {
+        widget.remove();
+      }, 260);
+    });
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -331,7 +4098,7 @@
 .btc-product-showcase .btc-section-title {
   font-size: 2.2rem;
   font-weight: 600;
-  text-align: center;
+  text-align: left;
   margin-bottom: 32px;
   letter-spacing: -0.02em;
 }
@@ -1080,6 +4847,459 @@
 
 
 
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croloft Deals Carousel</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #16171a;
+            font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+    </style>
+</head>
+<body>
+
+    <croloft-deals-carousel heading="Save on Surface deals"></croloft-deals-carousel>
+
+    <script>
+        class CroloftDealsCarousel extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._unbindEvents = null;
+            }
+
+            static get observedAttributes() {
+                return ['heading'];
+            }
+
+            get CONTENT() {
+                return {
+                    heading: this.getAttribute('heading') || 'Save on Surface deals',
+                    items: [
+                        {
+                            title: 'Surface Pro, 13-inch (12th Edition)',
+                            summary: 'Up to $700 off. Offer ends 12/20/2026.',
+                            ctaLabel: 'Shop now',
+                            href: '#deal-surface-pro-13',
+                            image: 'thumbnails/MacBook_Mockup_1.jpg',
+                            alt: 'Surface Pro, 13-inch (12th Edition)'
+                        },
+                        {
+                            title: 'Surface Laptop, 13.8-inch (8th Edition)',
+                            summary: 'Up to $900 off. Offer ends 12/20/2026.',
+                            ctaLabel: 'Shop now',
+                            href: '#deal-surface-laptop-13-8',
+                            image: 'thumbnails/MacBook_Mockup_1.jpg',
+                            alt: 'Surface Laptop, 13.8-inch (8th Edition)'
+                        },
+                        {
+                            title: 'Surface Pro, 13-inch (11th Edition)',
+                            summary: 'Up to $550 off. Offer ends 12/20/2026.',
+                            ctaLabel: 'Shop now',
+                            href: '#deal-surface-pro-11',
+                            image: '',
+                            alt: 'Surface Pro, 13-inch (11th Edition)'
+                        },
+                        {
+                            title: 'Surface Laptop, 15-inch (7th Edition)',
+                            summary: 'Up to $650 off. Offer ends 12/20/2026.',
+                            ctaLabel: 'Shop now',
+                            href: '#deal-surface-laptop-15',
+                            image: '',
+                            alt: 'Surface Laptop, 15-inch (7th Edition)'
+                        }
+                    ]
+                };
+            }
+
+            connectedCallback() {
+                this.render();
+                this._bindEvents();
+                this._updateProgress();
+            }
+
+            attributeChangedCallback() {
+                if (this.shadowRoot && this.shadowRoot.innerHTML) {
+                    if (this._unbindEvents) this._unbindEvents();
+                    this.render();
+                    this._bindEvents();
+                    this._updateProgress();
+                }
+            }
+
+            disconnectedCallback() {
+                if (this._unbindEvents) {
+                    this._unbindEvents();
+                }
+            }
+
+            _getStepSize() {
+                const track = this.shadowRoot.getElementById('dcTrack');
+                if (!track) return 392;
+                const firstCard = track.querySelector('.dc-card');
+                if (!firstCard) return 392;
+                const styles = window.getComputedStyle(track);
+                const gap = parseFloat(styles.columnGap || styles.gap || '24') || 24;
+                return firstCard.getBoundingClientRect().width + gap;
+            }
+
+            _updateProgress() {
+                const track = this.shadowRoot.getElementById('dcTrack');
+                const bar = this.shadowRoot.getElementById('dcProgressBar');
+                const prevBtn = this.shadowRoot.getElementById('dcPrevBtn');
+                const nextBtn = this.shadowRoot.getElementById('dcNextBtn');
+                if (!track || !bar) return;
+
+                const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                const ratio = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
+                const thumbWidthPct = maxScroll > 0
+                    ? Math.max(24, Math.min(100, (track.clientWidth / track.scrollWidth) * 100))
+                    : 100;
+                const maxOffsetPct = 100 - thumbWidthPct;
+
+                bar.style.width = `${thumbWidthPct}%`;
+                bar.style.transform = `translateX(${(ratio * maxOffsetPct).toFixed(2)}%)`;
+
+                if (prevBtn) prevBtn.disabled = track.scrollLeft <= 2;
+                if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+            }
+
+            _bindEvents() {
+                const track = this.shadowRoot.getElementById('dcTrack');
+                const prevBtn = this.shadowRoot.getElementById('dcPrevBtn');
+                const nextBtn = this.shadowRoot.getElementById('dcNextBtn');
+
+                const onPrev = () => {
+                    if (!track) return;
+                    track.scrollBy({ left: -this._getStepSize(), behavior: 'smooth' });
+                };
+
+                const onNext = () => {
+                    if (!track) return;
+                    track.scrollBy({ left: this._getStepSize(), behavior: 'smooth' });
+                };
+
+                const onScroll = () => this._updateProgress();
+                const onResize = () => this._updateProgress();
+
+                if (prevBtn) prevBtn.addEventListener('click', onPrev);
+                if (nextBtn) nextBtn.addEventListener('click', onNext);
+                if (track) track.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', onResize, { passive: true });
+
+                this._unbindEvents = () => {
+                    if (prevBtn) prevBtn.removeEventListener('click', onPrev);
+                    if (nextBtn) nextBtn.removeEventListener('click', onNext);
+                    if (track) track.removeEventListener('scroll', onScroll);
+                    window.removeEventListener('resize', onResize);
+                };
+            }
+
+            _escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            render() {
+                const { heading, items } = this.CONTENT;
+
+                this.shadowRoot.innerHTML = `
+                <style>
+                    :host {
+                        display: block;
+                        width: 100%;
+                        background-color: #ffffff;
+                        color: #16171a;
+                        font-family: 'Circular Std', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+                        -webkit-font-smoothing: antialiased;
+                        overflow-x: clip;
+                    }
+
+                    .dc-root,
+                    .dc-root * {
+                        box-sizing: border-box;
+                    }
+
+                    .dc-root {
+                        width: 100%;
+                        padding: 150px 0;
+                        overflow-x: clip;
+                    }
+
+                    .dc-container {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        padding: 0 clamp(18px, 3vw, 24px);
+                    }
+
+                    .dc-heading {
+                        margin: 0 0 clamp(22px, 2.8vw, 32px) 0;
+                        font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+                        font-weight: 400;
+                        letter-spacing: -0.025em;
+                        line-height: 1.2;
+                        color: #16171a;
+                    }
+
+                    /* Aligned to 1200px container on the left; bleeds flush to the right screen edge */
+                    .dc-track {
+                        display: grid;
+                        grid-auto-flow: column;
+                        grid-auto-columns: calc((1200px - 48px) / 3);
+                        gap: 24px;
+                        margin-right: calc(50% - 50vw);
+                        padding-right: 0;
+                        overflow-x: auto;
+                        scroll-snap-type: x mandatory;
+                        scrollbar-width: none;
+                        -webkit-overflow-scrolling: touch;
+                    }
+
+                    .dc-track::-webkit-scrollbar {
+                        display: none;
+                    }
+
+                    .dc-card {
+                        scroll-snap-align: start;
+                        display: flex;
+                        flex-direction: column;
+                        background-color: #f4f5f6;
+                        border-radius: 16px;
+                        overflow: hidden;
+                        min-height: 550px;
+                    }
+
+                    /* Upper block completely filled by image/artwork */
+                    .dc-media {
+                        position: relative;
+                        width: 100%;
+                        height: 300px;
+                        background-color: #e6e8ec;
+                        overflow: hidden;
+                        flex-shrink: 0;
+                    }
+
+                    .dc-media img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: center;
+                        display: block;
+                    }
+
+                    .dc-upper-fill {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                    }
+
+                    .dc-upper-fill--pro {
+                        background: linear-gradient(160deg, #eceef1 0%, #dfe2e7 52%, #d4d8df 100%);
+                        position: relative;
+                    }
+
+                    .dc-upper-fill--pro::after {
+                        content: '';
+                        position: absolute;
+                        left: 50%;
+                        top: 50%;
+                        transform: translate(-50%, -50%);
+                        width: 62%;
+                        height: 68%;
+                        border-radius: 8px;
+                        background: radial-gradient(circle at 68% 42%, #c98652 0%, #6b3f22 45%, #121316 82%);
+                        border: 2px solid #c59b76;
+                    }
+
+                    .dc-upper-fill--laptop {
+                        background: linear-gradient(160deg, #eceef1 0%, #dfe2e7 52%, #d4d8df 100%);
+                        position: relative;
+                    }
+
+                    .dc-upper-fill--laptop::after {
+                        content: '';
+                        position: absolute;
+                        left: 50%;
+                        top: 50%;
+                        transform: translate(-50%, -48%);
+                        width: 66%;
+                        height: 66%;
+                        border-radius: 8px 8px 4px 4px;
+                        background: radial-gradient(circle at 68% 46%, #8fa892 0%, #2c3d2f 48%, #101214 85%);
+                        border-bottom: 5px solid #596e5c;
+                    }
+
+                    .dc-body {
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        padding: 22px 24px 24px;
+                    }
+
+                    .dc-title {
+                        margin: 0 0 10px 0;
+                        font-size: 1.08rem;
+                        font-weight: 500;
+                        letter-spacing: -0.015em;
+                        line-height: 1.3;
+                        color: #16171a;
+                    }
+
+                    .dc-summary {
+                        margin: 0 0 24px 0;
+                        font-size: 0.94rem;
+                        font-weight: 400;
+                        line-height: 1.45;
+                        color: #26292e;
+                    }
+
+                    .dc-cta {
+                        align-self: flex-start;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        color: #16171a;
+                        text-decoration: none;
+                        margin-top: auto;
+                    }
+
+                    .dc-cta:hover {
+                        text-decoration: underline;
+                    }
+
+                    .dc-controls {
+                        margin-top: 24px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 18px;
+                    }
+
+                    .dc-nav-btn {
+                        appearance: none;
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 50%;
+                        border: 1px solid #e5e7eb;
+                        background-color: #f3f4f6;
+                        color: #374151;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        transition: background-color 0.15s ease, opacity 0.15s ease;
+                    }
+
+                    .dc-nav-btn:hover:not(:disabled) {
+                        background-color: #e5e7eb;
+                    }
+
+                    .dc-nav-btn:disabled {
+                        opacity: 0.35;
+                        cursor: default;
+                    }
+
+                    .dc-progress-track {
+                        position: relative;
+                        width: 96px;
+                        height: 2px;
+                        background-color: #d1d5db;
+                        overflow: hidden;
+                    }
+
+                    .dc-progress-bar {
+                        height: 100%;
+                        width: 50%;
+                        background-color: #374151;
+                        transition: transform 0.16s ease, width 0.16s ease;
+                    }
+
+                    @media (max-width: 1240px) {
+                        .dc-track {
+                            grid-auto-columns: calc((100vw - 96px) / 3);
+                        }
+                    }
+
+                    @media (max-width: 900px) {
+                        .dc-track {
+                            grid-auto-columns: minmax(280px, 82vw);
+                            gap: 16px;
+                        }
+                    }
+                </style>
+
+                <section class="dc-root" aria-label="${this._escapeHtml(heading)}">
+                    <div class="dc-container">
+                        <h2 class="dc-heading">${this._escapeHtml(heading)}</h2>
+
+                        <div class="dc-track" id="dcTrack" role="region" aria-label="Featured deals">
+                            ${items.map((item, idx) => `
+                                <article class="dc-card">
+                                    <div class="dc-media">
+                                        ${item.image
+                                            ? `<img src="${this._escapeHtml(item.image)}" alt="${this._escapeHtml(item.alt || item.title)}">`
+                                            : `<div class="dc-upper-fill ${idx % 2 === 1 ? 'dc-upper-fill--laptop' : 'dc-upper-fill--pro'}" aria-hidden="true"></div>`
+                                        }
+                                    </div>
+                                    <div class="dc-body">
+                                        <div>
+                                            <h3 class="dc-title">${this._escapeHtml(item.title)}</h3>
+                                            <p class="dc-summary">${this._escapeHtml(item.summary)}</p>
+                                        </div>
+                                        <a class="dc-cta" href="${this._escapeHtml(item.href)}">
+                                            <span>${this._escapeHtml(item.ctaLabel)}</span>
+                                            <span aria-hidden="true">&rsaquo;</span>
+                                        </a>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+
+                        <div class="dc-controls">
+                            <button type="button" class="dc-nav-btn" id="dcPrevBtn" aria-label="Previous deals">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 3 5 8 10 13"/></svg>
+                            </button>
+                            <div class="dc-progress-track" aria-hidden="true">
+                                <div class="dc-progress-bar" id="dcProgressBar"></div>
+                            </div>
+                            <button type="button" class="dc-nav-btn" id="dcNextBtn" aria-label="Next deals">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 11 8 6 13"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        }
+
+        if (!customElements.get('croloft-deals-carousel')) {
+            customElements.define('croloft-deals-carousel', CroloftDealsCarousel);
+        }
+    </script>
+</body>
+</html>
 
 
 

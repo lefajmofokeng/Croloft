@@ -53,6 +53,227 @@
 
 
 
+
+
+
+
+
+
+
+<!-- Component 2: Laptop Spotlight (Full-Bleed Image Background) -->
+<cronos-laptop-spotlight-82m id="lsu82-widget"></cronos-laptop-spotlight-82m>
+
+<script>
+  (function () {
+    const TAG_NAME = 'cronos-laptop-spotlight-82m';
+    if (customElements.get(TAG_NAME)) return;
+
+    class CronosLaptopSpotlight extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+      }
+
+      connectedCallback() {
+        this.render();
+      }
+
+      render() {
+        // Replace backgroundImageUrl with your own full-bleed background image URL when ready
+        const backgroundImageUrl =
+          'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1800&q=85';
+
+        this.shadowRoot.innerHTML = `
+          <style>
+            @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Book.woff2') format('woff2'),url('fonts/CircularStd-Book.woff') format('woff'); font-weight:400; font-style:normal; font-display:swap; }
+            @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Medium.woff2') format('woff2'),url('fonts/CircularStd-Medium.woff') format('woff'); font-weight:500; font-style:normal; font-display:swap; }
+            @font-face { font-family:'Circular Std'; src:url('fonts/CircularStd-Bold.woff2') format('woff2'),url('fonts/CircularStd-Bold.woff') format('woff'); font-weight:600; font-style:normal; font-display:swap; }
+
+            :host {
+              display: block;
+              width: 100%;
+              font-family: 'Circular Std', 'Segoe UI', system-ui, -apple-system, sans-serif;
+              -webkit-font-smoothing: antialiased;
+            }
+
+            *, *::before, *::after {
+              box-sizing: border-box;
+              margin: 0;
+              padding: 0;
+            }
+
+            .lsu82-section {
+              position: relative;
+              width: 100%;
+              min-height: 100vh;
+              background-color: #16181c;
+              background-image: url('${backgroundImageUrl}');
+              background-size: cover;
+              background-position: center center;
+              background-repeat: no-repeat;
+              color: #ffffff;
+              overflow: hidden;
+              display: flex;
+              align-items: flex-start;
+            }
+
+            /* Top scrim to keep left and right text sharp over the full-bleed image */
+            .lsu82-section::before {
+              content: '';
+              position: absolute;
+              inset: 0;
+              background: linear-gradient(
+                180deg,
+                rgba(10, 12, 15, 0.56) 0%,
+                rgba(10, 12, 15, 0.18) 52%,
+                rgba(10, 12, 15, 0.28) 100%
+              );
+              pointer-events: none;
+              z-index: 1;
+            }
+
+            .lsu82-inner {
+              position: relative;
+              z-index: 2;
+              width: 100%;
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 130px 48px 64px;
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              gap: 36px;
+            }
+
+            .lsu82-title {
+              font-size: clamp(2rem, 3.4vw, 3.1rem);
+              font-weight: 400;
+              line-height: 1.15;
+              letter-spacing: -0.025em;
+              color: #ffffff;
+              max-width: 460px;
+            }
+
+            .lsu82-aside {
+              max-width: 360px;
+              width: 100%;
+              padding-top: 6px;
+            }
+
+            .lsu82-lead {
+              font-size: 1.05rem;
+              font-weight: 400;
+              line-height: 1.42;
+              color: #ffffff;
+              margin-bottom: 18px;
+            }
+
+            .lsu82-sub {
+              font-size: 0.92rem;
+              font-weight: 400;
+              line-height: 1.48;
+              color: rgba(255, 255, 255, 0.88);
+              margin-bottom: 14px;
+            }
+
+            .lsu82-link {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              color: #ffffff;
+              font-size: 0.92rem;
+              font-weight: 400;
+              text-decoration: none;
+              transition: opacity 0.2s ease;
+            }
+
+            .lsu82-link:hover {
+              opacity: 0.85;
+              text-decoration: underline;
+              text-underline-offset: 4px;
+            }
+
+            .lsu82-chevron {
+              font-size: 1rem;
+              line-height: 1;
+              transition: transform 0.2s ease;
+            }
+
+            .lsu82-link:hover .lsu82-chevron {
+              transform: translateX(3px);
+            }
+
+            @media (max-width: 900px) {
+              .lsu82-inner {
+                flex-direction: column;
+                padding: 36px 24px 48px;
+                gap: 24px;
+              }
+
+              .lsu82-aside {
+                max-width: 100%;
+              }
+            }
+
+            @media (max-width: 600px) {
+              .lsu82-section {
+                min-height: 480px;
+              }
+
+              .lsu82-lead {
+                font-size: 0.96rem;
+              }
+
+              .lsu82-sub {
+                font-size: 0.86rem;
+              }
+            }
+          </style>
+
+          <section class="lsu82-section" aria-label="Laptop spotlight">
+            <div class="lsu82-inner">
+              <h2 class="lsu82-title">Meet the new Studio Laptop Pro</h2>
+
+              <div class="lsu82-aside">
+                <p class="lsu82-lead">
+                  Made for the professionals and creatives who push beyond limits.
+                </p>
+                <p class="lsu82-sub">
+                  Bring bold ideas to life with powerful performance in a laptop ready to move.
+                </p>
+                <a href="#laptop-spotlight" class="lsu82-link">
+                  <span>Learn more</span>
+                  <span class="lsu82-chevron" aria-hidden="true">&rsaquo;</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    customElements.define(TAG_NAME, CronosLaptopSpotlight);
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <style>
   .it-global-section {
     --max-width: 1200px;
